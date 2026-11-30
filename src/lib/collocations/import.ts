@@ -13,7 +13,7 @@ const vietnamese =
 export function previewPaste(
   text: string,
   existing: Collocation[],
-  order: Order = "auto",
+  order: Order = "en-vi",
 ): PasteRow[] {
   const lines = text.split(/\r?\n/);
   if (lines.length > 1000) throw Error("Mỗi lần dán tối đa 1.000 dòng.");
@@ -34,13 +34,13 @@ export function previewPaste(
           meaning_vi: value,
           english: [],
           error:
-            "Cần đúng hai cột Việt–Anh. Dùng tab, =, : hoặc dấu - có khoảng trắng.",
+            "Cần đúng hai cột Anh–Việt. Dùng tab, =, : hoặc dấu - có khoảng trắng.",
         },
       ];
     let [vi, en] = pair.map((part) => part.trim());
     if (
       order === "en-vi" ||
-      (order === "auto" && !vietnamese.test(vi) && vietnamese.test(en))
+      (order === "auto" && !(vietnamese.test(vi) && !vietnamese.test(en)))
     )
       [vi, en] = [en, vi];
     const parsed = collocationInputSchema.safeParse({

@@ -16,6 +16,7 @@ it("recognizes multiline, numbered pairs, spreadsheet tabs and reversed English-
   const rows = previewPaste(
     "1. mưa to = heavy rain\n• make a decision : đưa ra quyết định\n\ntập trung\tpay attention | focus\ntiết kiệm thời gian - save time",
     [],
+    "auto",
   );
   expect(rows).toHaveLength(4);
   expect(rows.every((r) => !r.error)).toBe(true);
@@ -25,15 +26,20 @@ it("recognizes multiline, numbered pairs, spreadsheet tabs and reversed English-
   expect(previewPaste("heavy rain = mua to", [], "en-vi")[0].english).toEqual([
     "heavy rain",
   ]);
-  expect(previewPaste("mua to = heavy rain", [])[0].meaning_vi).toBe("mua to");
+  expect(previewPaste("mua to = heavy rain", [], "vi-en")[0].meaning_vi).toBe(
+    "mua to",
+  );
 });
 it("reports missing, ambiguous, duplicate and oversized rows instead of guessing", () => {
   const rows = previewPaste(
     "mưa to\nmưa to = \nmưa to = heavy rain\nmưa to = torrential rain\na = b = c",
     [],
+    "auto",
   );
   expect(rows.filter((r) => r.error)).toHaveLength(4);
-  expect(previewPaste(`mưa to = ${"x".repeat(501)}`, [])[0].error).toBeTruthy();
+  expect(
+    previewPaste(`mưa to = ${"x".repeat(501)}`, [], "vi-en")[0].error,
+  ).toBeTruthy();
   expect(() => previewPaste("\n".repeat(1001), [])).toThrow("1.000");
 });
 it("previews updates, skips identical pairs, preserves stable IDs/history and commits atomically", async () => {
@@ -47,12 +53,12 @@ it("previews updates, skips identical pairs, preserves stable IDs/history and co
   });
   const run = createRun([old], 1);
   await saveCollocationRun(run);
-  expect(previewPaste("MƯA TO = HEAVY RAIN", [old])[0].action).toBe(
+  expect(previewPaste("MƯA TO = HEAVY RAIN", [old], "vi-en")[0].action).toBe(
     "duplicate",
   );
   const pasted =
     "mưa to = torrential rain\nđưa ra quyết định = make a decision";
-  expect(previewPaste(pasted, [old]).map((r) => r.action)).toEqual([
+  expect(previewPaste(pasted, [old], "vi-en").map((r) => r.action)).toEqual([
     "update",
     "add",
   ]);
@@ -76,4 +82,16 @@ it("previews updates, skips identical pairs, preserves stable IDs/history and co
     saved: 0,
     skipped: 2,
   });
+});
+
+it("defaults to English-left, including unaccented Vietnamese and alternatives", () => {
+  const row = previewPaste(
+    "make a decision | reach a decision = dua ra quyet dinh",
+    [],
+  )[0];
+  expect(row.meaning_vi).toBe("dua ra quyet dinh");
+  expect(row.english).toEqual(["make a decision", "reach a decision"]);
+  expect(previewPaste("heavy rain = mua to", [], "auto")[0].english).toEqual([
+    "heavy rain",
+  ]);
 });

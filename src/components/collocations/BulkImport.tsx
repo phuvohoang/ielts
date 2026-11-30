@@ -29,7 +29,7 @@ export function BulkImport({
   reload: () => Promise<unknown>;
 }) {
   const [text, setText] = useState(""),
-    [order, setOrder] = useState<Order>("auto"),
+    [order, setOrder] = useState<Order>("en-vi"),
     [rows, setRows] = useState<PasteRow[]>(),
     [message, setMessage] = useState(""),
     [busy, setBusy] = useState(false);
@@ -40,10 +40,10 @@ export function BulkImport({
   return (
     <PracticePanel
       title="Thêm hàng loạt"
-      description="Dán nhiều dòng hoặc hai cột từ Excel/Google Sheets. Mỗi dòng một cặp; các đáp án tiếng Anh thay thế ngăn bằng |."
+      description="Dán nhiều dòng hoặc hai cột từ Excel/Google Sheets. Tiếng Anh bên trái, tiếng Việt bên phải; các đáp án tiếng Anh thay thế ngăn bằng |."
     >
       <Text as="p">
-        Ví dụ: mưa to = heavy rain. Có thể dùng tab, dấu =, : hoặc dấu - có
+        Ví dụ: heavy rain = mưa to. Có thể dùng tab, dấu =, : hoặc dấu - có
         khoảng trắng.
       </Text>
       <NativeSelect
@@ -56,9 +56,9 @@ export function BulkImport({
           setMessage("");
         }}
       >
-        <option value="auto">Tự nhận diện (không có dấu: Việt bên trái)</option>
-        <option value="vi-en">Việt → Anh</option>
         <option value="en-vi">Anh → Việt</option>
+        <option value="auto">Tự nhận diện (mặc định Anh bên trái)</option>
+        <option value="vi-en">Việt → Anh</option>
       </NativeSelect>
       <Textarea
         aria-label="Dán nhiều collocations"
@@ -67,7 +67,7 @@ export function BulkImport({
         value={text}
         disabled={busy}
         placeholder={
-          "mưa to = heavy rain\nđưa ra quyết định = make a decision | reach a decision"
+          "heavy rain = mưa to\nmake a decision | reach a decision = đưa ra quyết định"
         }
         onChange={(e) => {
           setText(e.target.value);
@@ -123,8 +123,8 @@ export function BulkImport({
               <TableHeader>
                 <TableRow>
                   <TableHead>Dòng</TableHead>
-                  <TableHead>Tiếng Việt</TableHead>
                   <TableHead>English</TableHead>
+                  <TableHead>Tiếng Việt</TableHead>
                   <TableHead>Trạng thái</TableHead>
                 </TableRow>
               </TableHeader>
@@ -132,8 +132,8 @@ export function BulkImport({
                 {rows.map((row) => (
                   <TableRow key={row.line}>
                     <TableCell>{row.line}</TableCell>
-                    <TableCell>{row.meaning_vi}</TableCell>
                     <TableCell lang="en">{row.english.join(" / ")}</TableCell>
+                    <TableCell>{row.meaning_vi}</TableCell>
                     <TableCell>
                       {row.error ??
                         (row.action === "add"
