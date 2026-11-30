@@ -1,3 +1,4 @@
+import { previewPaste } from "./import";
 import { db } from "../db";
 import {
   collocationInputSchema,
@@ -48,3 +49,32 @@ export async function saveCollocation(input: unknown, id?: string) {
 }
 export const saveCollocationRun = (run: CollocationRun) =>
   db.collocationRuns.put(collocationRunSchema.parse(run));
+
+/** Recheck against current storage and commit the reviewed batch atomically. */
+export async function importCollocations(
+  text: string,
+  order: import("./import").Order,
+) {
+  return db.transaction("rw", db.collocations, async () => {
+    const current = await db.collocations.toArray();
+    const rows = previewPaste(text, current, order);
+    if (!rows.length || rows.some((row) => row.error))
+      throw Error("Hãy sửa các dòng báo lỗi trước khi nhập.");
+    const byMeaning = new Map(
+      current.map((item) => [normalize(item.meaning_vi), item]),
+    );
+    const changed = rows
+      .filter((row) => row.action !== "duplicate")
+      .map((row) =>
+        collocationSchema.parse({
+          meaning_vi: row.meaning_vi,
+          english: row.english,
+          id:
+            byMeaning.get(normalize(row.meaning_vi))?.id ?? crypto.randomUUID(),
+          updatedAt: Date.now(),
+        }),
+      );
+    await db.collocations.bulkPut(changed);
+    return { saved: changed.length, skipped: rows.length - changed.length };
+  });
+}
