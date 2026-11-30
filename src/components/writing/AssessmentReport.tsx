@@ -1,3 +1,6 @@
+import { VStack } from "@astryxdesign/core/VStack";
+import { Text } from "../astryx/typography";
+import { Heading as UIHeading } from "../astryx/typography";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { PracticePanel } from "../practice/PracticePanel";
@@ -5,8 +8,8 @@ import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 import { NativeSelect } from "../ui/native-select";
-import { Badge } from "../reui/badge";
-import { Alert, AlertDescription } from "../reui/alert";
+import { Badge } from "../astryx/feedback";
+import { Alert, AlertDescription } from "../astryx/feedback";
 import { db } from "../../lib/db";
 import { decideIssue, saveAssessment } from "../../lib/writing/persistence";
 import type { Assessment, Issue } from "../../lib/writing/schema";
@@ -37,7 +40,7 @@ export function AssessmentReport({ assessment }: { assessment: Assessment }) {
     (i) => i.kind === "error" && i.status === "pending",
   );
   return (
-    <div className="writing-stack">
+    <VStack className="writing-stack">
       <PracticePanel
         title="Writing Assessment"
         description="Ước lượng luyện tập, không phải kết quả thi IELTS chính thức"
@@ -47,16 +50,16 @@ export function AssessmentReport({ assessment }: { assessment: Assessment }) {
           </Badge>
         }
       >
-        <h2>
+        <UIHeading level={2}>
           {value.bandEstimate === null
             ? "Cần xem lại độ tin cậy của đánh giá"
             : `Band ước lượng: ${value.bandEstimate.toFixed(1)}`}
-        </h2>
-        <p>{value.summaryVi}</p>
-        <div className="writing-criteria">
+        </UIHeading>
+        <Text as="p">{value.summaryVi}</Text>
+        <VStack className="writing-criteria">
           {Object.entries(value.criteria).map(([key, c]) => (
             <section key={key}>
-              <h3>
+              <UIHeading level={3}>
                 {
                   {
                     task:
@@ -68,13 +71,13 @@ export function AssessmentReport({ assessment }: { assessment: Assessment }) {
                     grammar: "Grammatical Range & Accuracy",
                   }[key]
                 }
-              </h3>
+              </UIHeading>
               <strong>{c.band.toFixed(1)}</strong>
-              <p>{c.feedbackVi}</p>
+              <Text as="p">{c.feedbackVi}</Text>
             </section>
           ))}
-        </div>
-        <h3>Điểm mạnh</h3>
+        </VStack>
+        <UIHeading level={3}>Điểm mạnh</UIHeading>
         <ul>
           {value.strengthsVi.map((s, i) => (
             <li key={i}>{s}</li>
@@ -90,16 +93,16 @@ export function AssessmentReport({ assessment }: { assessment: Assessment }) {
         </details>
         {value.omissions.length > 0 && (
           <section className="writing-stack">
-            <h3>Thiếu ý / chưa đáp ứng đề bài</h3>
-            <p className="muted">
+            <UIHeading level={3}>Thiếu ý / chưa đáp ứng đề bài</UIHeading>
+            <Text className="muted" as="p">
               Đây là yêu cầu nội dung, được tách khỏi lỗi ngôn ngữ.
-            </p>
+            </Text>
             {value.omissions.map((o, i) => (
-              <div key={i}>
+              <VStack key={i}>
                 <strong>{o.requirement}</strong>
-                <p>{o.explanationVi}</p>
-                <p>{o.suggestionVi}</p>
-              </div>
+                <Text as="p">{o.explanationVi}</Text>
+                <Text as="p">{o.suggestionVi}</Text>
+              </VStack>
             ))}
           </section>
         )}
@@ -123,10 +126,10 @@ export function AssessmentReport({ assessment }: { assessment: Assessment }) {
           </Alert>
         )}
         {value.quarantined > 0 && (
-          <p role="status">
+          <Text role="status" as="p">
             {value.quarantined} trích dẫn không đủ căn cứ đã được loại khỏi ngân
             hàng lỗi.
-          </p>
+          </Text>
         )}
         {value.issues
           .filter((i) => i.kind === "error")
@@ -139,10 +142,10 @@ export function AssessmentReport({ assessment }: { assessment: Assessment }) {
             />
           ))}
         {!value.issues.some((i) => i.kind === "error") && (
-          <p>
+          <Text as="p">
             Không có lỗi ngôn ngữ có căn cứ được trích xuất. Bạn vẫn có thể xem
             góp ý về nội dung và cách viết.
-          </p>
+          </Text>
         )}
         <Button asChild>
           <Link to="/writing-review">Mở Writing Review</Link>
@@ -150,22 +153,22 @@ export function AssessmentReport({ assessment }: { assessment: Assessment }) {
       </PracticePanel>
       {value.issues.some((i) => i.kind === "style") && (
         <PracticePanel title="Gợi ý phong cách — không phải lỗi">
-          <p>
+          <Text as="p">
             Đây là cách viết khác để tham khảo, không được đưa vào ngân hàng lỗi
             hoặc tính là lỗi sai.
-          </p>
+          </Text>
           {value.issues
             .filter((i) => i.kind === "style")
             .map((i) => (
-              <div key={i.id}>
+              <VStack key={i.id}>
                 <blockquote>{i.original}</blockquote>
-                <p>{i.correction}</p>
-                <p>{i.explanationVi}</p>
-              </div>
+                <Text as="p">{i.correction}</Text>
+                <Text as="p">{i.explanationVi}</Text>
+              </VStack>
             ))}
         </PracticePanel>
       )}
-    </div>
+    </VStack>
   );
 }
 function IssueReview({
@@ -216,7 +219,7 @@ function IssueReview({
   }
   return (
     <section className="writing-issue" aria-label={`Lỗi: ${issue.original}`}>
-      <div className="writing-row">
+      <VStack className="writing-row">
         <Badge variant="outline">{categoryLabels[issue.category]}</Badge>
         <Badge
           variant={issue.status === "accepted" ? "success-light" : "outline"}
@@ -229,24 +232,26 @@ function IssueReview({
                 ? "Cần kiểm tra thêm"
                 : "Chờ duyệt"}
         </Badge>
-        <span className="muted">
+        <Text className="muted" type="inherit">
           {issue.severity === "major" ? "Ảnh hưởng lớn" : "Nhẹ"}
-        </span>
-      </div>
+        </Text>
+      </VStack>
       <blockquote className="essay-text">{issue.original}</blockquote>
-      <p>
+      <Text as="p">
         <strong>Sửa:</strong> {issue.correction}
-      </p>
-      <p>{issue.explanationVi}</p>
-      <p>
+      </Text>
+      <Text as="p">{issue.explanationVi}</Text>
+      <Text as="p">
         <strong>Mẫu học:</strong> {issue.targetPattern}
-      </p>
+      </Text>
       {!!issue.alternatives.length && (
-        <p>Cách khác được chấp nhận: {issue.alternatives.join(" / ")}</p>
+        <Text as="p">
+          Cách khác được chấp nhận: {issue.alternatives.join(" / ")}
+        </Text>
       )}
       {editing && (
-        <div className="writing-stack">
-          <label>
+        <VStack className="writing-stack">
+          <VStack>
             Bản sửa
             <Input
               aria-label="Bản sửa"
@@ -254,35 +259,39 @@ function IssueReview({
               maxLength={2400}
               onChange={(e) => setCorrection(e.target.value)}
             />
-          </label>
-          <label>
+          </VStack>
+          <VStack>
             Cách khác (mỗi dòng một cách)
             <Textarea
               value={alternatives}
               onChange={(e) => setAlternatives(e.target.value)}
+              aria-label={"C\xE1ch kh\xE1c (m\u1ED7i d\xF2ng m\u1ED9t c\xE1ch)"}
             />
-          </label>
-          <label>
+          </VStack>
+          <VStack>
             Giải thích tiếng Việt
             <Textarea
               value={explanation}
               maxLength={2400}
               onChange={(e) => setExplanation(e.target.value)}
+              aria-label={"Gi\u1EA3i th\xEDch ti\u1EBFng Vi\u1EC7t"}
             />
-          </label>
-          <label>
+          </VStack>
+          <VStack>
             Mẫu cần học
             <Input
               value={target}
               maxLength={2400}
               onChange={(e) => setTarget(e.target.value)}
+              aria-label={"M\u1EABu c\u1EA7n h\u1ECDc"}
             />
-          </label>
-          <label>
+          </VStack>
+          <VStack>
             Nhóm lỗi
             <NativeSelect
               value={category}
               onChange={(e) => setCategory(e.target.value as typeof category)}
+              aria-label={"Nh\xF3m l\u1ED7i"}
             >
               {Object.entries(categoryLabels).map(([id, name]) => (
                 <option key={id} value={id}>
@@ -290,12 +299,16 @@ function IssueReview({
                 </option>
               ))}
             </NativeSelect>
-          </label>
-        </div>
+          </VStack>
+        </VStack>
       )}
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <Text role="alert" as="p">
+          {error}
+        </Text>
+      )}
       {issue.status === "pending" && (
-        <div className="writing-row">
+        <VStack className="writing-row">
           <Button
             type="button"
             disabled={busy || issue.confidence < 0.8}
@@ -319,7 +332,7 @@ function IssueReview({
           >
             Bỏ qua
           </Button>
-        </div>
+        </VStack>
       )}
     </section>
   );

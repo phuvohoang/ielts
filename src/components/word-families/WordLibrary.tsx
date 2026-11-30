@@ -1,3 +1,7 @@
+import { HStack } from "@astryxdesign/core/HStack";
+import { Grid } from "@astryxdesign/core/Grid";
+import { VStack } from "@astryxdesign/core/VStack";
+import { Text } from "../astryx/typography";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PracticePanel } from "../practice/PracticePanel";
 import { Button } from "../ui/button";
@@ -11,18 +15,10 @@ import {
   TableHeader,
   TableRow,
 } from "../ui/table";
-import { Alert, AlertDescription } from "../reui/alert";
-import { Badge } from "../reui/badge";
-import {
-  AlertDialog,
-  AlertDialogContent,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogCancel,
-  AlertDialogAction,
-} from "../ui/alert-dialog";
+import { Alert, AlertDescription } from "../astryx/feedback";
+import { Badge } from "../astryx/feedback";
+import { AlertDialog } from "@astryxdesign/core/AlertDialog";
+import { FileInput } from "@astryxdesign/core/FileInput";
 import {
   parts,
   labels,
@@ -44,9 +40,19 @@ import {
   setFamilySelection,
   clearFamilySelection,
 } from "../../lib/word-families/storage";
-const empty = { meaning_vi: "", noun: "", adjective: "", adverb: "", verb: "" };
+const empty = {
+  meaning_vi: "",
+  noun: "",
+  adjective: "",
+  adverb: "",
+  verb: "",
+};
 function download(name: string, text: string, type: string) {
-  const url = URL.createObjectURL(new Blob([text], { type }));
+  const url = URL.createObjectURL(
+    new Blob([text], {
+      type,
+    }),
+  );
   const a = document.createElement("a");
   a.href = url;
   a.download = name;
@@ -71,7 +77,10 @@ export function WordLibrary({
 }) {
   const [search, setSearch] = useState(""),
     [page, setPage] = useState(0),
-    [editor, setEditor] = useState<{ id?: string; fields: typeof empty }>(),
+    [editor, setEditor] = useState<{
+      id?: string;
+      fields: typeof empty;
+    }>(),
     [deleting, setDeleting] = useState<Family>(),
     [rows, setRows] = useState<ImportRows>(),
     [busy, setBusy] = useState(false),
@@ -90,7 +99,9 @@ export function WordLibrary({
       block: "center",
       behavior: "instant",
     });
-    meaningInput.current?.focus({ preventScroll: true });
+    meaningInput.current?.focus({
+      preventScroll: true,
+    });
   }, [editorRequest]);
   const preview = useMemo(
     () =>
@@ -178,14 +189,14 @@ export function WordLibrary({
     });
   }
   return (
-    <div className="flex min-w-0 flex-col gap-6">
+    <VStack className="flex min-w-0 flex-col" gap={6}>
       {error && (
         <Alert variant="destructive" role="alert">
           <AlertDescription>
             {error}
-            <p>
+            <Text as="p">
               Sửa dữ liệu rồi thực hiện lại thao tác, hoặc tải lại thư viện.
-            </p>
+            </Text>
             <Button
               type="button"
               size="sm"
@@ -198,8 +209,16 @@ export function WordLibrary({
           </AlertDescription>
         </Alert>
       )}
-      {notice && <p role="status">{notice}</p>}
-      {busy && <p role="status">Đang xử lý dữ liệu…</p>}
+      {notice && (
+        <Text role="status" as="p">
+          {notice}
+        </Text>
+      )}
+      {busy && (
+        <Text role="status" as="p">
+          Đang xử lý dữ liệu…
+        </Text>
+      )}
       {editor && (
         <PracticePanel
           title={editor.id ? "Sửa word family" : "Thêm word family"}
@@ -228,7 +247,7 @@ export function WordLibrary({
               });
             }}
           >
-            <label className="flex flex-col gap-2">
+            <VStack className="flex flex-col" gap={2}>
               Nghĩa tiếng Việt
               <Input
                 ref={meaningInput}
@@ -238,15 +257,19 @@ export function WordLibrary({
                 onChange={(e) =>
                   setEditor({
                     ...editor,
-                    fields: { ...editor.fields, meaning_vi: e.target.value },
+                    fields: {
+                      ...editor.fields,
+                      meaning_vi: e.target.value,
+                    },
                   })
                 }
                 disabled={busy}
+                aria-label={"Ngh\u0129a ti\u1EBFng Vi\u1EC7t"}
               />
-            </label>
-            <div className="grid gap-4 sm:grid-cols-2">
+            </VStack>
+            <Grid className="grid sm:grid-cols-2" gap={4}>
               {parts.map((p) => (
-                <label key={p} className="flex flex-col gap-2">
+                <VStack key={p} className="flex flex-col" gap={2}>
                   {labels[p]}
                   <Input
                     value={editor.fields[p]}
@@ -255,14 +278,18 @@ export function WordLibrary({
                     onChange={(e) =>
                       setEditor({
                         ...editor,
-                        fields: { ...editor.fields, [p]: e.target.value },
+                        fields: {
+                          ...editor.fields,
+                          [p]: e.target.value,
+                        },
                       })
                     }
+                    aria-label={labels[p]}
                   />
-                </label>
+                </VStack>
               ))}
-            </div>
-            <div className="flex gap-2">
+            </Grid>
+            <HStack className="flex" gap={2}>
               <Button type="submit" size="sm" disabled={busy}>
                 Lưu word family
               </Button>
@@ -275,7 +302,7 @@ export function WordLibrary({
               >
                 Hủy chỉnh sửa
               </Button>
-            </div>
+            </HStack>
           </form>
         </PracticePanel>
       )}
@@ -283,12 +310,18 @@ export function WordLibrary({
         title="Word Library"
         description={`${families.length} word families · Dữ liệu lưu trên thiết bị này và có trong Sao lưu & cài đặt.`}
       >
-        <div className="flex flex-wrap gap-2">
+        <HStack className="flex flex-wrap" gap={2}>
           <Button
             type="button"
             size="sm"
             disabled={busy}
-            onClick={() => openEditor({ fields: { ...empty } })}
+            onClick={() =>
+              openEditor({
+                fields: {
+                  ...empty,
+                },
+              })
+            }
           >
             Thêm word family
           </Button>
@@ -366,26 +399,29 @@ export function WordLibrary({
           >
             Xuất CSV
           </Button>
-        </div>
-        <label className="flex flex-col gap-2">
+        </HStack>
+        <VStack className="flex flex-col" gap={2}>
           Nhập JSON hoặc CSV
-          <Input
-            type="file"
+          <FileInput
+            label="Nhập JSON hoặc CSV"
+            isLabelHidden
+            value={null}
             accept=".json,.csv,application/json,text/csv"
-            disabled={busy}
-            onChange={(e) => {
-              void readFile(e.target.files?.[0]);
-              e.target.value = "";
-            }}
+            isDisabled={busy}
+            onChange={(selected) =>
+              void readFile(
+                Array.isArray(selected) ? selected[0] : (selected ?? undefined),
+              )
+            }
           />
-        </label>
-        <p className="text-muted-foreground">
+        </VStack>
+        <Text className="text-muted-foreground" as="p">
           CSV dùng năm cột meaning_vi, noun, adjective, adverb, verb; các đáp án
           trong một ô ngăn bằng |. Các mục trùng nghĩa hoặc trùng toàn bộ dạng
           từ sẽ được ghi đè sau khi bạn duyệt bản xem trước. Các mục khác vẫn
           được giữ.
-        </p>
-        <label className="flex flex-col gap-2">
+        </Text>
+        <VStack className="flex flex-col" gap={2}>
           Tìm từ hoặc nghĩa tiếng Việt
           <Input
             type="search"
@@ -394,10 +430,13 @@ export function WordLibrary({
               setSearch(e.target.value);
               setPage(0);
             }}
+            aria-label={
+              "T\xECm t\u1EEB ho\u1EB7c ngh\u0129a ti\u1EBFng Vi\u1EC7t"
+            }
           />
-        </label>
-        <div className="flex flex-wrap items-center gap-3">
-          <label className="flex flex-col gap-2">
+        </VStack>
+        <HStack className="flex flex-wrap items-center" gap={3}>
+          <VStack className="flex flex-col" gap={2}>
             Hiển thị
             <NativeSelect
               aria-label="Library selection filter"
@@ -412,8 +451,10 @@ export function WordLibrary({
               <option value="selected">Selected words</option>
               <option value="unselected">Unselected words</option>
             </NativeSelect>
-          </label>
-          <p role="status">{selectedIds.size} word families đã chọn</p>
+          </VStack>
+          <Text role="status" as="p">
+            {selectedIds.size} word families đã chọn
+          </Text>
           <Button
             type="button"
             size="sm"
@@ -431,24 +472,30 @@ export function WordLibrary({
           >
             Practice selected words ({selectedIds.size})
           </Button>
-        </div>
+        </HStack>
         {!families.length ? (
-          <div>
-            <p>
+          <VStack>
+            <Text as="p">
               Thư viện trống. Nhập file của bạn hoặc thêm word family đầu tiên.
-            </p>
+            </Text>
             <Button
               type="button"
               size="sm"
               variant="outline"
-              onClick={() => openEditor({ fields: { ...empty } })}
+              onClick={() =>
+                openEditor({
+                  fields: {
+                    ...empty,
+                  },
+                })
+              }
             >
               Thêm từ đầu tiên
             </Button>
-          </div>
+          </VStack>
         ) : !filtered.length ? (
-          <div>
-            <p>Không tìm thấy kết quả.</p>
+          <VStack>
+            <Text as="p">Không tìm thấy kết quả.</Text>
             <Button
               type="button"
               size="sm"
@@ -460,16 +507,20 @@ export function WordLibrary({
             >
               Xóa tìm kiếm
             </Button>
-          </div>
+          </VStack>
         ) : (
           <>
             <Table aria-label="Word Library">
               <TableHeader>
                 <TableRow>
                   <TableHead>
-                    <input
+                    <Input
                       ref={selectAll}
                       type="checkbox"
+                      indeterminate={
+                        filteredSelected > 0 &&
+                        filteredSelected < filtered.length
+                      }
                       className="accent-primary"
                       aria-label="Select all filtered words"
                       aria-checked={
@@ -511,7 +562,7 @@ export function WordLibrary({
                       }
                     >
                       <TableCell>
-                        <input
+                        <Input
                           type="checkbox"
                           className="accent-primary"
                           aria-label={`Select ${f.data.meaning_vi}`}
@@ -536,7 +587,7 @@ export function WordLibrary({
                         </TableCell>
                       ))}
                       <TableCell>
-                        <div className="flex gap-2">
+                        <HStack className="flex" gap={2}>
                           <Button
                             type="button"
                             size="sm"
@@ -570,13 +621,13 @@ export function WordLibrary({
                           >
                             Xóa
                           </Button>
-                        </div>
+                        </HStack>
                       </TableCell>
                     </TableRow>
                   ))}
               </TableBody>
             </Table>
-            <div className="flex flex-wrap items-center gap-3">
+            <HStack className="flex flex-wrap items-center" gap={3}>
               <Button
                 type="button"
                 size="sm"
@@ -586,9 +637,9 @@ export function WordLibrary({
               >
                 Trang trước
               </Button>
-              <span>
+              <Text type="inherit">
                 Trang {currentPage + 1}/{pages} · {filtered.length} kết quả
-              </span>
+              </Text>
               <Button
                 type="button"
                 size="sm"
@@ -598,7 +649,7 @@ export function WordLibrary({
               >
                 Trang sau
               </Button>
-            </div>
+            </HStack>
           </>
         )}
       </PracticePanel>
@@ -607,12 +658,12 @@ export function WordLibrary({
           title="Xem trước dữ liệu nhập"
           description={`${preview.filter((r) => r.data && !r.duplicate).length} mục mới · ${preview.filter((r) => r.duplicate).length} lượt ghi đè · ${preview.filter((r) => r.error).length} dòng lỗi. Chưa có dữ liệu nào được lưu.`}
         >
-          <p>
+          <Text as="p">
             Chỉ xác nhận khi file không còn dòng lỗi. Mục trùng được thay toàn
             bộ nghĩa và dạng từ, giữ ID và lựa chọn. Nếu file có nhiều dòng
             trùng, dòng sau ghi đè dòng trước. Các mục khác và lịch sử luyện giữ
             nguyên.
-          </p>
+          </Text>
           <Table aria-label="Xem trước nhập">
             <TableHeader>
               <TableRow>
@@ -636,7 +687,7 @@ export function WordLibrary({
                   ))}
                   <TableCell>
                     {row.error ? (
-                      <span>{row.error}</span>
+                      <Text type="inherit">{row.error}</Text>
                     ) : (
                       <Badge
                         variant={
@@ -652,12 +703,12 @@ export function WordLibrary({
             </TableBody>
           </Table>
           {preview.length > 100 && (
-            <p>
+            <Text as="p">
               Hiển thị 100 dòng đầu; toàn bộ {preview.length} dòng đã được kiểm
               tra.
-            </p>
+            </Text>
           )}
-          <div className="flex gap-2">
+          <HStack className="flex" gap={2}>
             <Button
               type="button"
               size="sm"
@@ -689,45 +740,27 @@ export function WordLibrary({
             >
               Hủy nhập
             </Button>
-          </div>
+          </HStack>
         </PracticePanel>
       )}
       <AlertDialog
-        open={!!deleting}
+        isOpen={!!deleting}
         onOpenChange={(open) => {
           if (!open && !busy) setDeleting(undefined);
         }}
-      >
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Xóa word family?</AlertDialogTitle>
-            <AlertDialogDescription>
-              {deleting?.data.meaning_vi}. Mục này sẽ rời thư viện và danh sách
-              điểm yếu; lịch sử các phiên cũ vẫn giữ nguyên.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel type="button" disabled={busy}>
-              Hủy
-            </AlertDialogCancel>
-            <AlertDialogAction
-              variant="destructive"
-              type="button"
-              disabled={busy}
-              onClick={(e) => {
-                e.preventDefault();
-                void action(async () => {
-                  await deleteFamily(deleting!.id);
-                  setDeleting(undefined);
-                  setNotice("Đã xóa word family.");
-                });
-              }}
-            >
-              Xác nhận xóa
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </div>
+        title="Xóa word family?"
+        description={`${deleting?.data.meaning_vi ?? ""}. Mục này sẽ rời thư viện và danh sách điểm yếu; lịch sử các phiên cũ vẫn giữ nguyên.`}
+        actionLabel="Xác nhận xóa"
+        cancelLabel="Hủy"
+        isActionLoading={busy}
+        onAction={() =>
+          action(async () => {
+            await deleteFamily(deleting!.id);
+            setDeleting(undefined);
+            setNotice("Đã xóa word family.");
+          })
+        }
+      />
+    </VStack>
   );
 }

@@ -1,3 +1,6 @@
+import { VStack } from "@astryxdesign/core/VStack";
+import { Text } from "./astryx/typography";
+import { Heading as UIHeading } from "./astryx/typography";
 import type { Question } from "../lib/content";
 export function QuestionPrompt({ question }: { question: Question }) {
   const prompt = question.tokens
@@ -5,18 +8,19 @@ export function QuestionPrompt({ question }: { question: Question }) {
     : question.prompt;
   return (
     <>
-      <h2>{<HighlightedText text={prompt} />}</h2>
+      <UIHeading level={2}>{<HighlightedText text={prompt} />}</UIHeading>
       {question.tokens && (
-        <div className="token-list" aria-label="Sentence tokens">
+        <VStack className="token-list" aria-label="Sentence tokens">
           {question.tokens.map((token, i) => (
-            <span key={i}>{token}</span>
+            <Text key={i} type="inherit">
+              {token}
+            </Text>
           ))}
-        </div>
+        </VStack>
       )}
     </>
   );
 }
-
 export function HighlightedText({ text }: { text: string }) {
   return (
     <>

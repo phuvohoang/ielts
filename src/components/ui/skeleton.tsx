@@ -1,13 +1,8 @@
-import { cn } from "cn"
-
-function Skeleton({ className, ...props }: React.ComponentProps<"div">) {
-  return (
-    <div
-      data-slot="skeleton"
-      className={cn("animate-pulse rounded-md bg-muted", className)}
-      {...props}
-    />
-  )
+import { Skeleton as AstryxSkeleton } from "@astryxdesign/core/Skeleton";
+import type { ComponentProps } from "react";
+export function Skeleton({
+  height = "1em",
+  ...props
+}: ComponentProps<typeof AstryxSkeleton>) {
+  return <AstryxSkeleton {...props} height={height} />;
 }
-
-export { Skeleton }

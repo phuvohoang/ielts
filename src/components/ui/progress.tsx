@@ -1,31 +1,15 @@
-"use client"
-
-import * as React from "react"
-import { cn } from "cn"
-import { Progress as ProgressPrimitive } from "radix-ui"
-
-function Progress({
-  className,
+import { ProgressBar } from "@astryxdesign/core/ProgressBar";
+import type { ComponentProps } from "react";
+export function Progress({
   value,
   ...props
-}: React.ComponentProps<typeof ProgressPrimitive.Root>) {
+}: Omit<ComponentProps<typeof ProgressBar>, "label">) {
   return (
-    <ProgressPrimitive.Root
-      value={value}
-      data-slot="progress"
-      className={cn(
-        "relative flex h-1.5 w-full items-center overflow-x-hidden rounded-full bg-muted",
-        className
-      )}
+    <ProgressBar
       {...props}
-    >
-      <ProgressPrimitive.Indicator
-        data-slot="progress-indicator"
-        className="size-full flex-1 bg-primary transition-all"
-        style={{ transform: `translateX(-${100 - (value || 0)}%)` }}
-      />
-    </ProgressPrimitive.Root>
-  )
+      label={props["aria-label"] || "Tiến độ"}
+      isLabelHidden
+      value={value ?? 0}
+    />
+  );
 }
-
-export { Progress }

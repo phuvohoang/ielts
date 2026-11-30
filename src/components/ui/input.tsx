@@ -1,18 +1,82 @@
-import * as React from "react"
-import { cn } from "cn"
-
-function Input({ className, type, ...props }: React.ComponentProps<"input">) {
+import { useState, type ComponentProps } from "react";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { CheckboxInput } from "@astryxdesign/core/CheckboxInput";
+type Props = ComponentProps<"input"> & {
+  showLabel?: boolean;
+  indeterminate?: boolean;
+};
+export function Input({
+  type = "text",
+  showLabel = false,
+  indeterminate = false,
+  value,
+  defaultValue,
+  onChange,
+  disabled,
+  readOnly,
+  required,
+  name,
+  autoFocus,
+  spellCheck,
+  className,
+  title,
+  autoCapitalize,
+  size: _nativeSize,
+  ...props
+}: Props) {
+  const [local, setLocal] = useState(String(defaultValue ?? ""));
+  const label = (
+    props["aria-label"] ||
+    title ||
+    props.placeholder ||
+    "Câu trả lời"
+  ).trim();
+  if (type === "checkbox")
+    return (
+      <CheckboxInput
+        {...props}
+        label={label}
+        value={indeterminate ? "indeterminate" : (props.checked ?? false)}
+        isLabelHidden={!showLabel}
+        isDisabled={disabled}
+        htmlName={name}
+        isRequired={required}
+        onChange={(_checked, e) => onChange?.(e)}
+        className={className}
+      />
+    );
   return (
-    <input
-      type={type}
-      data-slot="input"
-      className={cn(
-        "h-9 w-full min-w-0 rounded-md border border-input bg-transparent px-2.5 py-1 text-base shadow-xs transition-[color,box-shadow] outline-none file:inline-flex file:h-7 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
-        className
-      )}
+    <TextInput
       {...props}
+      autoCapitalize={
+        autoCapitalize as ComponentProps<typeof TextInput>["autoCapitalize"]
+      }
+      label={label}
+      isLabelHidden
+      value={value === undefined ? local : String(value)}
+      type={type as "text"}
+      onChange={(next, e) => {
+        setLocal(next);
+        onChange?.(e);
+      }}
+      isDisabled={disabled}
+      isReadOnly={readOnly}
+      isRequired={required}
+      htmlName={name}
+      hasAutoFocus={autoFocus}
+      hasSpellCheck={
+        spellCheck === undefined
+          ? undefined
+          : spellCheck === true || spellCheck === "true"
+      }
+      width="100%"
+      containerClassName="min-w-0"
+      controlClassName={className}
+      status={
+        props["aria-invalid"] === true || props["aria-invalid"] === "true"
+          ? { type: "error" }
+          : undefined
+      }
     />
-  )
+  );
 }
-
-export { Input }

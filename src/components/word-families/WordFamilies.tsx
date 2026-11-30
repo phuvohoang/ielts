@@ -1,10 +1,13 @@
+import { Text } from "../astryx/typography";
+import { Heading as UIHeading } from "../astryx/typography";
+import { VStack } from "@astryxdesign/core/VStack";
 import { ContextPractice } from "./ContextPractice";
 import { NativeSelect } from "../ui/native-select";
 import { PracticePanel } from "../practice/PracticePanel";
 import { loadContextRuns } from "../../lib/word-families/context-storage";
 import { useEffect, useState } from "react";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../ui/tabs";
-import { Alert, AlertDescription } from "../reui/alert";
+import { Alert, AlertDescription } from "../astryx/feedback";
 import { Button } from "../ui/button";
 import { PracticeLoading } from "../practice/PracticePanel";
 import { loadWordFamilies } from "../../lib/word-families/storage";
@@ -49,15 +52,15 @@ export function WordFamilies() {
     })();
   }, []);
   return (
-    <div className="flex min-w-0 flex-col gap-6 text-sm">
-      <div className="heading">
-        <div className="eyebrow">WORD FORMATION · LOCAL PRACTICE</div>
-        <h1>Word Families</h1>
-        <p>
+    <VStack className="flex min-w-0 flex-col text-sm" gap={6}>
+      <VStack className="heading">
+        <VStack className="eyebrow">WORD FORMATION · LOCAL PRACTICE</VStack>
+        <UIHeading level={1}>Word Families</UIHeading>
+        <Text as="p">
           Nhập từ của bạn, luyện các dạng từ và xem lại điểm yếu. Chấm trực tiếp
           trên thiết bị.
-        </p>
-      </div>
+        </Text>
+      </VStack>
       {error && (
         <Alert variant="destructive" role="alert">
           <AlertDescription>
@@ -104,7 +107,7 @@ export function WordFamilies() {
             className="flex flex-col gap-6 data-[state=inactive]:hidden"
           >
             <PracticePanel title="Loại bài tập">
-              <label className="flex flex-col gap-2">
+              <VStack className="flex flex-col" gap={2}>
                 Chọn loại bài
                 <NativeSelect
                   aria-label="Loại bài tập"
@@ -114,17 +117,17 @@ export function WordFamilies() {
                   <option value="recall">Word Family Recall</option>
                   <option value="context">Word Formation in Context</option>
                 </NativeSelect>
-              </label>
+              </VStack>
             </PracticePanel>
-            <div hidden={exercise !== "recall"}>
+            <VStack hidden={exercise !== "recall"}>
               <FamilyPractice
                 {...data}
                 selectedPracticeRequest={selectedPracticeRequest}
                 reload={reload}
                 openLibrary={() => setTab("library")}
               />
-            </div>
-            <div hidden={exercise !== "context"}>
+            </VStack>
+            <VStack hidden={exercise !== "context"}>
               <ContextPractice
                 families={data.families}
                 selections={data.selections}
@@ -132,10 +135,10 @@ export function WordFamilies() {
                 active={tab === "practice" && exercise === "context"}
                 openLibrary={() => setTab("library")}
               />
-            </div>
+            </VStack>
           </TabsContent>
         </Tabs>
       )}
-    </div>
+    </VStack>
   );
 }

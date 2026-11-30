@@ -1,3 +1,6 @@
+import { VStack } from "@astryxdesign/core/VStack";
+import { Text } from "../astryx/typography";
+import { Heading as UIHeading } from "../astryx/typography";
 // Clock reads below are for due-date/expiry decisions and persisted review timestamps.
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -17,8 +20,8 @@ import { Button } from "../ui/button";
 import { NativeSelect } from "../ui/native-select";
 import { Textarea } from "../ui/textarea";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "../ui/tabs";
-import { Badge } from "../reui/badge";
-import { Alert, AlertDescription } from "../reui/alert";
+import { Badge } from "../astryx/feedback";
+import { Alert, AlertDescription } from "../astryx/feedback";
 const views = {
   daily: "Daily Review",
   mistakes: "My Mistakes",
@@ -83,7 +86,10 @@ export function WritingReview() {
       const e = await getReviewExercise(pattern, level);
       setExercise(e);
       setResult(undefined);
-      setParams({ view, exercise: e.id });
+      setParams({
+        view,
+        exercise: e.id,
+      });
     } catch (e) {
       setError(e instanceof Error ? e.message : "Chưa tạo được bài ôn.");
     } finally {
@@ -94,7 +100,9 @@ export function WritingReview() {
   function back() {
     setExercise(undefined);
     setResult(undefined);
-    setParams({ view });
+    setParams({
+      view,
+    });
   }
   const due = patterns.filter((p) => p.dueAt <= Date.now());
   const reviewable = patterns.filter((p) => p.status !== "mastered");
@@ -107,13 +115,13 @@ export function WritingReview() {
           ? patterns.filter((p) => p.status === "mastered")
           : reviewable;
   return (
-    <div className="writing-stack">
-      <div className="heading">
-        <h1>Writing Review</h1>
-        <p>
+    <VStack className="writing-stack">
+      <VStack className="heading">
+        <UIHeading level={1}>Writing Review</UIHeading>
+        <Text as="p">
           Ôn lại từ lỗi đã duyệt. Viết trong ngữ cảnh mới để ghi nhớ lâu dài.
-        </p>
-      </div>
+        </Text>
+      </VStack>
       {error && (
         <Alert variant="destructive">
           <AlertDescription>
@@ -149,16 +157,23 @@ export function WritingReview() {
       ) : (
         loaded && (
           <>
-            <div className="writing-review-summary">
-              <span>{due.length} mẫu đến hạn</span>
-              <span>
+            <VStack className="writing-review-summary">
+              <Text type="inherit">{due.length} mẫu đến hạn</Text>
+              <Text type="inherit">
                 {patterns.filter((p) => p.status === "mastered").length}{" "}
                 mastered
-              </span>
-              <span>{outcomes.length} lượt ôn đã lưu</span>
-            </div>
-            <Tabs value={view} onValueChange={(v) => setParams({ view: v })}>
-              <div className="writing-tabs-scroll">
+              </Text>
+              <Text type="inherit">{outcomes.length} lượt ôn đã lưu</Text>
+            </VStack>
+            <Tabs
+              value={view}
+              onValueChange={(v) =>
+                setParams({
+                  view: v,
+                })
+              }
+            >
+              <VStack className="writing-tabs-scroll">
                 <TabsList aria-label="Writing Review sections">
                   {Object.entries(views).map(([id, label]) => (
                     <TabsTrigger key={id} value={id}>
@@ -166,17 +181,17 @@ export function WritingReview() {
                     </TabsTrigger>
                   ))}
                 </TabsList>
-              </div>
+              </VStack>
               {Object.keys(views).map((id) => (
                 <TabsContent key={id} value={id}>
                   {id === "progress" ? (
                     <PracticePanel title="Review progress">
                       <dl className="workspace-metrics">
-                        <div>
+                        <VStack>
                           <dt>Mẫu đang học</dt>
                           <dd>{reviewable.length}</dd>
-                        </div>
-                        <div>
+                        </VStack>
+                        <VStack>
                           <dt>Mastered</dt>
                           <dd>
                             {
@@ -184,8 +199,8 @@ export function WritingReview() {
                                 .length
                             }
                           </dd>
-                        </div>
-                        <div>
+                        </VStack>
+                        <VStack>
                           <dt>Lượt đúng</dt>
                           <dd>
                             {
@@ -194,8 +209,8 @@ export function WritingReview() {
                               ).length
                             }
                           </dd>
-                        </div>
-                        <div>
+                        </VStack>
+                        <VStack>
                           <dt>Cần kiểm tra thêm</dt>
                           <dd>
                             {
@@ -204,21 +219,22 @@ export function WritingReview() {
                               ).length
                             }
                           </dd>
-                        </div>
+                        </VStack>
                       </dl>
-                      <p>
+                      <Text as="p">
                         Mastery cần ít nhất 3 ngữ cảnh độc lập ở Level 3–4,
                         trong ít nhất 2 ngày UTC khác nhau, có một bài Level 4
                         đạt yêu cầu. Câu nhớ máy móc chưa đủ.
-                      </p>
-                      <p>
+                      </Text>
+                      <Text as="p">
                         Lịch ôn theo chuỗi 1, 3, 7, 14, 30, 60 ngày. Trả lời sai
                         quay lại 1 ngày; phản hồi chưa chắc chắn không thay đổi
-                        mức học. Luyện trước hạn được lưu nhưng không tăng lịch ôn hay mastery.
-                      </p>
+                        mức học. Luyện trước hạn được lưu nhưng không tăng lịch
+                        ôn hay mastery.
+                      </Text>
                     </PracticePanel>
                   ) : (
-                    <div className="writing-stack">
+                    <VStack className="writing-stack">
                       {!rows.length && (
                         <PracticePanel
                           title={
@@ -227,11 +243,11 @@ export function WritingReview() {
                               : "Chưa có mẫu trong mục này"
                           }
                         >
-                          <p>
+                          <Text as="p">
                             {patterns.length
                               ? "Các mẫu chưa đến hạn vẫn có trong My Mistakes. Bạn có thể chủ động luyện thêm."
                               : "Chấm một bài viết và duyệt lỗi để bắt đầu lịch ôn cá nhân."}
-                          </p>
+                          </Text>
                           <Button asChild>
                             <Link to="/writing-assessment">Chấm bài viết</Link>
                           </Button>
@@ -246,12 +262,14 @@ export function WritingReview() {
                             all={patterns}
                             busy={busy}
                             selectedLevel={selectedLevels.current[pattern.id]}
-                            onLevelChange={(level) => { selectedLevels.current[pattern.id] = level; }}
+                            onLevelChange={(level) => {
+                              selectedLevels.current[pattern.id] = level;
+                            }}
                             onStart={start}
                             onRefresh={load}
                           />
                         ))}
-                    </div>
+                    </VStack>
                   )}
                 </TabsContent>
               ))}
@@ -261,16 +279,16 @@ export function WritingReview() {
                 <Link to="/writing-assessment">Chấm bài viết mới</Link>
               </Button>
               {assessments.length ? (
-                <div className="practice-history-list">
+                <VStack className="practice-history-list">
                   {assessments.map((a) => (
                     <Link key={a.id} to={`/writing-assessment?id=${a.id}`}>
-                      <span>
+                      <Text type="inherit">
                         {a.task === "task1" ? "Task 1" : "Task 2"} ·{" "}
                         {a.bandEstimate === null
                           ? "Chưa chắc chắn"
                           : `Band ${a.bandEstimate.toFixed(1)}`}{" "}
                         · {new Date(a.createdAt).toLocaleDateString("vi-VN")}
-                      </span>
+                      </Text>
                       <small>
                         {
                           a.issues.filter(
@@ -281,15 +299,15 @@ export function WritingReview() {
                       </small>
                     </Link>
                   ))}
-                </div>
+                </VStack>
               ) : (
-                <p>Chưa có assessment nào được lưu.</p>
+                <Text as="p">Chưa có assessment nào được lưu.</Text>
               )}
             </PracticePanel>
           </>
         )
       )}
-    </div>
+    </VStack>
   );
 }
 function PatternCard({
@@ -309,7 +327,9 @@ function PatternCard({
   onStart: (p: Pattern, level: number) => Promise<void>;
   onRefresh: () => Promise<void>;
 }) {
-  const [level, setLevel] = useState(selectedLevel ?? Math.min(pattern.streak + 1, 4)),
+  const [level, setLevel] = useState(
+      selectedLevel ?? Math.min(pattern.streak + 1, 4),
+    ),
     [merge, setMerge] = useState(""),
     [error, setError] = useState("");
   return (
@@ -323,13 +343,13 @@ function PatternCard({
         </Badge>
       }
     >
-      <div className="writing-row">
+      <VStack className="writing-row">
         <Badge variant="outline">{categoryLabels[pattern.category]}</Badge>
-        <span className="muted">
+        <Text className="muted" type="inherit">
           Ôn tiếp: {new Date(pattern.dueAt).toLocaleString("vi-VN")}
-        </span>
-      </div>
-      <p>{pattern.explanationVi}</p>
+        </Text>
+      </VStack>
+      <Text as="p">{pattern.explanationVi}</Text>
       <details>
         <summary>
           {pattern.evidenceIds.length} ví dụ gốc · {pattern.essayIds.length} bài
@@ -340,21 +360,25 @@ function PatternCard({
             {original}
           </blockquote>
         ))}
-        <p>Bản sửa tham khảo: {pattern.correction}</p>
-        <p>Cách khác: {pattern.alternatives.join(" / ")}</p>
+        <Text as="p">Bản sửa tham khảo: {pattern.correction}</Text>
+        <Text as="p">Cách khác: {pattern.alternatives.join(" / ")}</Text>
         {pattern.essayIds.map((id) => (
-          <p key={id}>
+          <Text key={id} as="p">
             <Link to={`/writing-assessment?id=${id}`}>Mở bài viết nguồn</Link>
-          </p>
+          </Text>
         ))}
       </details>
-      <label>
+      <VStack>
         Cấp độ bài ôn
         <NativeSelect
           aria-label={`Cấp độ ${pattern.id}`}
           value={level}
           disabled={busy}
-          onChange={(e) => { const next = Number(e.target.value); setLevel(next); onLevelChange(next); }}
+          onChange={(e) => {
+            const next = Number(e.target.value);
+            setLevel(next);
+            onLevelChange(next);
+          }}
         >
           {levels.map((name, i) => (
             <option key={name} value={i + 1}>
@@ -362,7 +386,7 @@ function PatternCard({
             </option>
           ))}
         </NativeSelect>
-      </label>
+      </VStack>
       <Button
         type="button"
         disabled={busy}
@@ -373,10 +397,10 @@ function PatternCard({
       {all.length > 1 && (
         <details>
           <summary>Gộp với mẫu cùng quy tắc</summary>
-          <p>
+          <Text as="p">
             Chọn khi hai mục thực sự là cùng mẫu học. Giữ mọi ví dụ nguồn; đánh
             giá mastery sẽ bắt đầu lại.
-          </p>
+          </Text>
           <NativeSelect
             aria-label={`Gộp ${pattern.id}`}
             value={merge}
@@ -404,7 +428,11 @@ function PatternCard({
           >
             Gộp mẫu
           </Button>
-          {error && <p role="alert">{error}</p>}
+          {error && (
+            <Text role="alert" as="p">
+              {error}
+            </Text>
+          )}
         </details>
       )}
     </PracticePanel>
@@ -426,7 +454,6 @@ function ReviewWork({
     [error, setError] = useState("");
   const queue = useRef<Promise<unknown>>(Promise.resolve());
   const lock = useRef(false);
-
   const expired = exercise.expiresAt <= Date.now();
   async function submit() {
     if (lock.current) return;
@@ -452,10 +479,10 @@ function ReviewWork({
           : `Bài ôn cá nhân — Level ${exercise.level}`
       }
     >
-      <p>{exercise.promptVi}</p>
-      {exercise.promptEn && <p>{exercise.promptEn}</p>}
-      <p>{exercise.context}</p>
-      <label>
+      <Text as="p">{exercise.promptVi}</Text>
+      {exercise.promptEn && <Text as="p">{exercise.promptEn}</Text>}
+      <Text as="p">{exercise.context}</Text>
+      <VStack>
         Câu trả lời tiếng Anh
         <Textarea
           aria-label="Câu trả lời ôn viết"
@@ -470,12 +497,14 @@ function ReviewWork({
             queue.current = queue.current
               .catch(() => undefined)
               .then(() =>
-                db.writingExercises.update(exercise.id, { draftAnswer: value }),
+                db.writingExercises.update(exercise.id, {
+                  draftAnswer: value,
+                }),
               )
               .catch(() => setError("Chưa lưu được bản nháp."));
           }}
         />
-      </label>
+      </VStack>
       {error && (
         <Alert variant="destructive">
           <AlertDescription>{error}</AlertDescription>
@@ -491,43 +520,45 @@ function ReviewWork({
         </Button>
       )}
       {busy && (
-        <p role="status">
+        <Text role="status" as="p">
           Đang đối chiếu ngữ nghĩa và ngữ pháp; bài làm đã được giữ.
-        </p>
+        </Text>
       )}
       {expired && !result && (
-        <p role="alert">
+        <Text role="alert" as="p">
           Bài này đã hết thời hạn chấm. Quay lại ngân hàng để tạo bài ôn mới.
-        </p>
+        </Text>
       )}
       {result && (
         <section className="writing-stack" role="status">
-          <h3>
+          <UIHeading level={3}>
             {result.status === "correct"
               ? "Đúng"
               : result.status === "incorrect"
                 ? "Cần sửa"
                 : "Cần xem lại — chưa tính sai"}
-          </h3>
-          <p>{result.feedbackVi}</p>
-          <p>
+          </UIHeading>
+          <Text as="p">{result.feedbackVi}</Text>
+          <Text as="p">
             <strong>Bài gốc:</strong> {result.answer}
-          </p>
-          <p>
+          </Text>
+          <Text as="p">
             <strong>Bản sửa / cách viết hợp lệ:</strong> {result.correction}
-          </p>
-          <p>Các cách khác: {result.alternatives.join(" / ")}</p>
+          </Text>
+          <Text as="p">Các cách khác: {result.alternatives.join(" / ")}</Text>
           <details>
             <summary>Ví dụ tham khảo sau khi nộp</summary>
             {result.referenceAnswers.map((r, i) => (
-              <p key={i}>{r}</p>
+              <Text key={i} as="p">
+                {r}
+              </Text>
             ))}
           </details>
-          <p>
+          <Text as="p">
             {result.contextualEvidence && exercise.level >= 3
               ? "Bài này có bằng chứng dùng mẫu trong ngữ cảnh mới; mastery chỉ tăng ở lượt ôn đến hạn."
               : "Chưa có đủ bằng chứng chuyển mẫu sang ngữ cảnh mới để xét mastery."}
-          </p>
+          </Text>
         </section>
       )}
       <Button type="button" variant="outline" disabled={busy} onClick={onBack}>

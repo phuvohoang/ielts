@@ -1,3 +1,8 @@
+import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Text } from "../astryx/typography";
+import { Heading as UIHeading } from "../astryx/typography";
+import { VStack } from "@astryxdesign/core/VStack";
 import { Skeleton } from "../ui/skeleton";
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
@@ -13,8 +18,8 @@ import { PracticePanel, PracticeLoading } from "../practice/PracticePanel";
 import { Button } from "../ui/button";
 import { NativeSelect } from "../ui/native-select";
 import { Textarea } from "../ui/textarea";
-import { Badge } from "../reui/badge";
-import { Alert, AlertDescription } from "../reui/alert";
+import { Badge } from "../astryx/feedback";
+import { Alert, AlertDescription } from "../astryx/feedback";
 const statuses = {
   correct: "Đúng",
   partially_correct: "Đúng một phần",
@@ -52,7 +57,10 @@ export function PresentTensesLesson() {
     void load();
   }, []);
   function change(value: string) {
-    const next = { ...drafts, [q.id]: value };
+    const next = {
+      ...drafts,
+      [q.id]: value,
+    };
     setDrafts(next);
     try {
       writeGuidedDrafts(next);
@@ -71,7 +79,10 @@ export function PresentTensesLesson() {
     try {
       writeGuidedDrafts(drafts);
       const report = await gradeGuided(q.id, answer);
-      setResults((old) => ({ ...old, [q.id]: report }));
+      setResults((old) => ({
+        ...old,
+        [q.id]: report,
+      }));
     } catch (e) {
       setError(
         e instanceof Error
@@ -91,13 +102,13 @@ export function PresentTensesLesson() {
     (q) => results[q.id]?.status === "correct",
   ).length;
   return (
-    <div className="flex min-w-0 flex-col gap-6 text-sm">
-      <div className="heading">
-        <div className="eyebrow">GRAMMAR · BÀI MẪU G01</div>
-        <h1>{lesson.title}</h1>
-        <p>{lesson.subtitle}</p>
+    <VStack className="flex min-w-0 flex-col text-sm" gap={6}>
+      <VStack className="heading">
+        <VStack className="eyebrow">GRAMMAR · BÀI MẪU G01</VStack>
+        <UIHeading level={1}>{lesson.title}</UIHeading>
+        <Text as="p">{lesson.subtitle}</Text>
         <Link to="/grammar">← Về luyện Ngữ pháp</Link>
-      </div>
+      </VStack>
       <PracticePanel
         title="Bạn sẽ làm được gì?"
         description={`${lesson.level} · ${lesson.duration}`}
@@ -107,19 +118,19 @@ export function PresentTensesLesson() {
             <li key={item}>{item}</li>
           ))}
         </ul>
-        <p role="status">
+        <Text role="status" as="p">
           Đã luyện {completed}/25 câu · {correct} câu đúng. Đây là tiến độ luyện
           tập, không phải chứng nhận mastery hay điểm IELTS.
-        </p>
-        <p className="text-muted-foreground">
+        </Text>
+        <Text className="text-muted-foreground" as="p">
           Bản nháp lưu trên thiết bị này. Bài tự viết dùng AI cần kết nối; bạn
           vẫn có thể học lý thuyết và tự đối chiếu toàn bộ đáp án.
-        </p>
+        </Text>
       </PracticePanel>
       {error && (
         <Alert variant="destructive" role="alert">
           <AlertDescription>
-            <p>{error}</p>
+            <Text as="p">{error}</Text>
             <Button
               type="button"
               variant="outline"
@@ -152,19 +163,23 @@ export function PresentTensesLesson() {
         {lesson.sections.map((section, i) => (
           <details key={section.title} open={i === 0}>
             <summary className="font-semibold">{section.title}</summary>
-            <div className="flex flex-col gap-4">
+            <VStack className="flex flex-col" gap={4}>
               {section.body.map((p) => (
-                <p key={p}>{p}</p>
+                <Text key={p} as="p">
+                  {p}
+                </Text>
               ))}
               {section.examples.map(([example, explanation]) => (
-                <div key={example} className="flex flex-col gap-1">
-                  <p lang="en" className="font-medium">
+                <VStack key={example} className="flex flex-col" gap={1}>
+                  <Text lang="en" className="font-medium" as="p">
                     {example}
-                  </p>
-                  <p className="text-muted-foreground">{explanation}</p>
-                </div>
+                  </Text>
+                  <Text className="text-muted-foreground" as="p">
+                    {explanation}
+                  </Text>
+                </VStack>
               ))}
-            </div>
+            </VStack>
           </details>
         ))}
       </PracticePanel>
@@ -179,8 +194,8 @@ export function PresentTensesLesson() {
           description="Từ nhận biết cấu trúc đến tự viết thư."
           aria-label="Bài tập G01"
         >
-          <div className="flex flex-wrap items-center gap-3">
-            <label className="flex items-center gap-2">
+          <HStack className="flex flex-wrap items-center" gap={3}>
+            <HStack className="flex items-center" gap={2}>
               Chọn câu
               <NativeSelect
                 aria-label="Chọn câu G01"
@@ -195,36 +210,40 @@ export function PresentTensesLesson() {
                   </option>
                 ))}
               </NativeSelect>
-            </label>
-            <span>Câu {index + 1}/25</span>
-          </div>
-          <h3 className="font-semibold tracking-tight">
+            </HStack>
+            <Text type="inherit">Câu {index + 1}/25</Text>
+          </HStack>
+          <UIHeading className="font-semibold tracking-tight" level={3}>
             {q.stage} · Câu {index + 1}
-          </h3>
-          <p lang="en">{q.instruction}</p>
-          <p lang="en" className="whitespace-pre-wrap">
+          </UIHeading>
+          <Text lang="en" as="p">
+            {q.instruction}
+          </Text>
+          <Text lang="en" className="whitespace-pre-wrap" as="p">
             {q.prompt}
-          </p>
+          </Text>
           {q.kind === "choice" ? (
-            <fieldset disabled={busy}>
-              <legend>Chọn một đáp án</legend>
-              <div className="flex flex-col gap-2">
-                {q.choices.map((choice, i) => (
-                  <label key={choice} className="flex items-center gap-2">
-                    <input
-                      type="radio"
-                      name={q.id}
-                      checked={answer === choice}
-                      onChange={() => change(choice)}
-                    />
-                    {String.fromCharCode(65 + i)}.{" "}
-                    <span lang="en">{choice}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
+            <RadioList
+              label="Chọn một đáp án"
+              value={answer}
+              isDisabled={busy}
+              htmlName={q.id}
+              onChange={change}
+            >
+              {q.choices.map((choice, i) => (
+                <RadioListItem
+                  key={choice}
+                  value={choice}
+                  label={
+                    <Text lang="en">
+                      {String.fromCharCode(65 + i)}. {choice}
+                    </Text>
+                  }
+                />
+              ))}
+            </RadioList>
           ) : (
-            <label className="flex flex-col gap-2">
+            <VStack className="flex flex-col" gap={2}>
               Câu trả lời của bạn
               <Textarea
                 aria-label="Câu trả lời G01"
@@ -234,13 +253,13 @@ export function PresentTensesLesson() {
                 onChange={(e) => change(e.target.value)}
               />
               {(q.kind === "writing" || q.kind === "guided") && (
-                <span className="text-xs text-muted-foreground">
+                <Text className="text-xs text-muted-foreground" type="inherit">
                   {answer.trim() ? answer.trim().split(/\s+/).length : 0} từ
-                </span>
+                </Text>
               )}
-            </label>
+            </VStack>
           )}
-          <div className="flex flex-wrap gap-2">
+          <HStack className="flex flex-wrap" gap={2}>
             <Button
               type="button"
               size="sm"
@@ -271,18 +290,18 @@ export function PresentTensesLesson() {
             >
               Câu tiếp
             </Button>
-          </div>
+          </HStack>
           {busy && (
-            <div role="status" className="flex flex-col gap-3">
-              <p>
+            <VStack role="status" className="flex flex-col" gap={3}>
+              <Text as="p">
                 AI đang đánh giá nghĩa và cách dùng; không cần giống hệt đáp án
                 tham khảo.
-              </p>
+              </Text>
               <Skeleton className="h-16 w-full motion-reduce:animate-none" />
-            </div>
+            </VStack>
           )}
           {result && (
-            <div role="status" className="flex flex-col gap-2">
+            <VStack role="status" className="flex flex-col" gap={2}>
               <Badge
                 variant={
                   result.status === "correct"
@@ -294,25 +313,27 @@ export function PresentTensesLesson() {
               >
                 {statuses[result.status]}
               </Badge>
-              <p>{result.feedbackVi}</p>
-              <p>{result.explanationVi}</p>
-              <p lang="en">{result.correctedAnswer}</p>
-            </div>
+              <Text as="p">{result.feedbackVi}</Text>
+              <Text as="p">{result.explanationVi}</Text>
+              <Text lang="en" as="p">
+                {result.correctedAnswer}
+              </Text>
+            </VStack>
           )}
           <details>
             <summary>Đáp án và giải thích câu này</summary>
-            <div className="flex flex-col gap-3">
-              <p lang="en" className="whitespace-pre-wrap">
+            <VStack className="flex flex-col" gap={3}>
+              <Text lang="en" className="whitespace-pre-wrap" as="p">
                 {q.answers.join("\n\nhoặc / or\n\n")}
-              </p>
-              <p>{q.explanationVi}</p>
+              </Text>
+              <Text as="p">{q.explanationVi}</Text>
               {["translation", "guided", "writing"].includes(q.kind) && (
-                <p>
+                <Text as="p">
                   Đây là các đáp án minh họa. Câu đúng ngữ pháp, giữ đúng ý và
                   đáp ứng yêu cầu vẫn được chấp nhận dù cách viết khác.
-                </p>
+                </Text>
               )}
-            </div>
+            </VStack>
           </details>
         </PracticePanel>
       )}
@@ -332,7 +353,9 @@ export function PresentTensesLesson() {
           disabled={!loaded || busy}
           onClick={() => {
             select(24);
-            practice.current?.scrollIntoView({ block: "start" });
+            practice.current?.scrollIntoView({
+              block: "start",
+            });
           }}
         >
           Làm bài thư Task 1
@@ -355,32 +378,34 @@ export function PresentTensesLesson() {
             <summary>
               Câu {i + 1} · {item.stage}
             </summary>
-            <div className="flex flex-col gap-3">
-              <p lang="en">{item.prompt}</p>
-              <p lang="en" className="whitespace-pre-wrap">
+            <VStack className="flex flex-col" gap={3}>
+              <Text lang="en" as="p">
+                {item.prompt}
+              </Text>
+              <Text lang="en" className="whitespace-pre-wrap" as="p">
                 {item.answers.join("\n\nhoặc / or\n\n")}
-              </p>
-              <p>{item.explanationVi}</p>
-            </div>
+              </Text>
+              <Text as="p">{item.explanationVi}</Text>
+            </VStack>
           </details>
         ))}
       </PracticePanel>
       <PracticePanel title="Luyện thêm theo bài này">
-        <p>
+        <Text as="p">
           Gemini tạo bài bổ sung chỉ từ mục tiêu và các quy tắc của G01. Câu hỏi
           cần qua kiểm tra; khác đáp án mẫu không tự động là sai.
-        </p>
+        </Text>
         <Button asChild size="sm" variant="outline">
           <Link to="/grammar?lesson=g01-present-tenses">
             Mở luyện bổ sung với Gemini
           </Link>
         </Button>
       </PracticePanel>
-      <p className="text-xs text-muted-foreground">
+      <Text className="text-xs text-muted-foreground" as="p">
         Biên soạn nguyên bản cho IELTS General, tham khảo Grammar for IELTS —
         Unit 1; cách học từ/cụm từ tham khảo hai sách Vocabulary và
         Collocations. Chưa phải toàn bộ chương trình đã được duyệt.
-      </p>
-    </div>
+      </Text>
+    </VStack>
   );
 }

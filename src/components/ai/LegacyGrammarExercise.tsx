@@ -1,3 +1,9 @@
+import { Progress } from "../ui/progress";
+import { Textarea } from "../ui/textarea";
+import { Input } from "../ui/input";
+import { Text } from "../astryx/typography";
+import { Heading as UIHeading } from "../astryx/typography";
+import { VStack } from "@astryxdesign/core/VStack";
 import { useEffect, useRef, useState } from "react";
 import { CorrectionDiff } from "./CorrectionDiff";
 import { b2Exercises, mixedB2Exercises } from "../../lib/ai/content";
@@ -107,81 +113,85 @@ export function LegacyGrammarExercise() {
   ];
   return (
     <>
-      <div className="heading">
-        <div className="eyebrow">ADVANCED · GRAMMAR FOUNDATION 01.2</div>
-        <h1>Word Formation B2</h1>
-        <p>25 câu · Word Families → Context → Sentence Transformation</p>
-      </div>
+      <VStack className="heading">
+        <VStack className="eyebrow">ADVANCED · GRAMMAR FOUNDATION 01.2</VStack>
+        <UIHeading level={1}>Word Formation B2</UIHeading>
+        <Text as="p">
+          25 câu · Word Families → Context → Sentence Transformation
+        </Text>
+      </VStack>
       <section className="panel">
-        <h2>Learn before you practise</h2>
-        <p>
+        <UIHeading level={2}>Learn before you practise</UIHeading>
+        <Text as="p">
           Bài nâng cao tự chọn. Bài này không mở khóa các quy tắc trong Learning
           Path.
-        </p>
-        <p>
+        </Text>
+        <Text as="p">
           <strong>Word Families:</strong> economic nói về nền kinh tế;
           economical = tiết kiệm. considerable = đáng kể; considerate = chu đáo.
           historic = có tầm quan trọng lịch sử; historical = thuộc về lịch sử.
           sensible = hợp lý; sensitive = nhạy cảm. Hai nghĩa có thể chồng lấn:
           luôn xét ngữ cảnh.
-        </p>
-        <p>
+        </Text>
+        <Text as="p">
           <strong>Sentence Transformation:</strong> Giữ Subject, ý nghĩa, thời
           và mức độ. “gave a very careful reply” → “replied very carefully”; bỏ
           very làm giảm mức độ. “find + Object + Adjective” → “found the room
           warm”. Có thể dùng mệnh đề “found that the room was warm”.
-        </p>
-        <p>
+        </Text>
+        <Text as="p">
           <strong>Word Formation:</strong> Adjective bổ nghĩa Noun hoặc làm
           Complement sau be; Adverb bổ nghĩa Verb hoặc Adjective: “statistically
           significant”. Noun professionalism chỉ tác phong; effective mô tả tác
           dụng. Prefix un-/im- có thể đổi nghĩa phủ định: unclear, impractical.
           Không có một suffix đúng cho mọi ngữ cảnh.
-        </p>
-        <label>
-          <input
-            type="checkbox"
-            checked={learned}
-            onChange={(e) => setLearned(e.target.checked)}
-          />{" "}
-          Tôi đã đọc phần lý thuyết và muốn luyện tập nâng cao.
-        </label>
+        </Text>
+        <Input
+          type="checkbox"
+          checked={learned}
+          onChange={(e) => setLearned(e.target.checked)}
+          aria-label={
+            "T\xF4i \u0111\xE3 \u0111\u1ECDc ph\u1EA7n l\xFD thuy\u1EBFt v\xE0 mu\u1ED1n luy\u1EC7n t\u1EADp n\xE2ng cao."
+          }
+          showLabel
+        />
       </section>
       {!loaded ? (
-        <p role="status">Loading saved progress…</p>
+        <Text role="status" as="p">
+          Loading saved progress…
+        </Text>
       ) : (
         learned && (
           <>
             <section className="panel">
-              <h2>Session progress</h2>
-              <label>
-                <input
-                  type="checkbox"
-                  checked={mixed}
-                  disabled={busy}
-                  onChange={(e) => {
-                    setMixed(e.target.checked);
-                    setRetryIds(undefined);
-                    setIndex(0);
-                    setAnswer("");
-                    setResult(undefined);
-                    setDone(false);
-                  }}
-                />{" "}
-                Mixed Grammar Practice · mix all parts
-              </label>
-              <p>
+              <UIHeading level={2}>Session progress</UIHeading>
+              <Input
+                type="checkbox"
+                checked={mixed}
+                disabled={busy}
+                onChange={(e) => {
+                  setMixed(e.target.checked);
+                  setRetryIds(undefined);
+                  setIndex(0);
+                  setAnswer("");
+                  setResult(undefined);
+                  setDone(false);
+                }}
+                aria-label={"Mixed Grammar Practice \xB7 mix all parts"}
+                showLabel
+              />
+              <Text as="p">
                 {latest.size}/25 answered · Score {totals.score}/
                 {totals.maxScore} graded · Correct {totals.correct} · Partially
                 correct {totals.partial} · Incorrect {totals.incorrect} ·
                 Pending review {totals.pending}
-              </p>
-              <p>
+              </Text>
+              <Text as="p">
                 Previous attempts: {history.length}. All attempts are kept.
                 Pending answers are excluded from the score.
-              </p>
+              </Text>
               {weak.length > 0 && (
-                <p>Suggested review topics: {weak.join(" · ")}</p>
+                <Text as="p">Suggested review topics: {weak.join(" · ")}</Text>
               )}
               <Button
                 variant="outline"
@@ -211,16 +221,16 @@ export function LegacyGrammarExercise() {
             </section>
             {done ? (
               <section className="panel">
-                <h2>Session summary</h2>
-                <p>
+                <UIHeading level={2}>Session summary</UIHeading>
+                <Text as="p">
                   {totals.correct} correct · {totals.partial} partially correct
                   · {totals.incorrect} incorrect · {totals.pending} pending
                   review
-                </p>
-                <p>
+                </Text>
+                <Text as="p">
                   Score: {totals.score}/{totals.maxScore} graded.{" "}
                   {25 - latest.size} unanswered.
-                </p>
+                </Text>
                 <Button
                   onClick={() => {
                     const ids = [...latest.values()]
@@ -245,21 +255,23 @@ export function LegacyGrammarExercise() {
             ) : (
               q && (
                 <section className="panel ai-card" data-exercise-id={q.id}>
-                  <p className="eyebrow">
+                  <Text className="eyebrow" as="p">
                     Part {q.part} · {q.difficulty} · Question {index + 1}/
                     {pool.length}
-                  </p>
-                  <progress
+                  </Text>
+                  <Progress
                     aria-label="Question progress"
                     value={index + 1}
                     max={pool.length}
                   />
-                  <h2>{q.instruction}</h2>
-                  <p className="ai-question">{q.question}</p>
+                  <UIHeading level={2}>{q.instruction}</UIHeading>
+                  <Text className="ai-question" as="p">
+                    {q.question}
+                  </Text>
                   {q.rootWord && (
-                    <p>
+                    <Text as="p">
                       Root word: <strong>{q.rootWord}</strong>
-                    </p>
+                    </Text>
                   )}
                   <form
                     onSubmit={(e) => {
@@ -269,16 +281,18 @@ export function LegacyGrammarExercise() {
                   >
                     <label htmlFor="ai-answer">Your answer</label>
                     {q.type === "word_formation" || q.type === "fill_blank" ? (
-                      <input
+                      <Input
                         id="ai-answer"
+                        aria-label="Your answer"
                         value={answer}
                         maxLength={3000}
                         onChange={(e) => setAnswer(e.target.value)}
                         disabled={busy || !!result}
                       />
                     ) : (
-                      <textarea
+                      <Textarea
                         id="ai-answer"
+                        aria-label="Your answer"
                         value={answer}
                         maxLength={3000}
                         rows={3}
@@ -297,28 +311,28 @@ export function LegacyGrammarExercise() {
                     )}
                   </form>
                   {busy && (
-                    <p role="status">
+                    <Text role="status" as="p">
                       AI đang kiểm tra ngữ pháp, ý nghĩa, thời và mức độ…
-                    </p>
+                    </Text>
                   )}
                   {error && (
-                    <p role="alert">
+                    <Text role="alert" as="p">
                       {error} Câu trả lời vẫn được giữ trên màn hình.
-                    </p>
+                    </Text>
                   )}
                   {result && (
-                    <div className="ai-feedback" role="status">
-                      <h3>
+                    <VStack className="ai-feedback" role="status">
+                      <UIHeading level={3}>
                         {labels[result.status]}
                         {result.score !== null
                           ? ` · ${result.score}/1`
                           : " · Unscored"}
-                      </h3>
-                      <p>
+                      </UIHeading>
+                      <Text as="p">
                         <strong>Your original answer:</strong>{" "}
                         {result.userAnswer}
-                      </p>
-                      <p>{result.feedbackVi}</p>
+                      </Text>
+                      <Text as="p">{result.feedbackVi}</Text>
                       {result.status !== "correct" &&
                         result.correctedAnswer && (
                           <CorrectionDiff
@@ -326,20 +340,24 @@ export function LegacyGrammarExercise() {
                             correction={result.correctedAnswer}
                           />
                         )}
-                      <h3>Grammar explanation</h3>
-                      <p>{result.grammarRule}</p>
-                      <p>{result.explanationVi}</p>
+                      <UIHeading level={3}>Grammar explanation</UIHeading>
+                      <Text as="p">{result.grammarRule}</Text>
+                      <Text as="p">{result.explanationVi}</Text>
                       {result.explanationVi !== q.explanation && (
                         <>
-                          <h3>Reviewed lesson explanation</h3>
-                          <p>{q.explanation}</p>
+                          <UIHeading level={3}>
+                            Reviewed lesson explanation
+                          </UIHeading>
+                          <Text as="p">{q.explanation}</Text>
                         </>
                       )}
-                      <h3>Reference answer</h3>
-                      <p>{q.referenceAnswers[0]}</p>
+                      <UIHeading level={3}>Reference answer</UIHeading>
+                      <Text as="p">{q.referenceAnswers[0]}</Text>
                       {result.alternativeAnswers.length > 0 && (
                         <>
-                          <h3>Alternative acceptable answers</h3>
+                          <UIHeading level={3}>
+                            Alternative acceptable answers
+                          </UIHeading>
                           <ul>
                             {result.alternativeAnswers.map((a, i) => (
                               <li key={i}>{a}</li>
@@ -348,10 +366,10 @@ export function LegacyGrammarExercise() {
                         </>
                       )}
                       {result.needsReview && (
-                        <p>
+                        <Text as="p">
                           AI chưa chắc chắn. Kết quả này chưa được tính điểm.
                           Bạn có thể thử chấm lại hoặc hỏi giáo viên.
-                        </p>
+                        </Text>
                       )}
                       <Button
                         variant="outline"
@@ -370,9 +388,9 @@ export function LegacyGrammarExercise() {
                       >
                         Next question
                       </Button>
-                    </div>
+                    </VStack>
                   )}
-                  <p>
+                  <Text as="p">
                     <Button
                       variant="ghost"
                       disabled={busy}
@@ -380,14 +398,18 @@ export function LegacyGrammarExercise() {
                     >
                       End session & summary
                     </Button>
-                  </p>
+                  </Text>
                 </section>
               )
             )}
           </>
         )
       )}
-      {error && !loaded && <p role="alert">{error}</p>}
+      {error && !loaded && (
+        <Text role="alert" as="p">
+          {error}
+        </Text>
+      )}
     </>
   );
 }

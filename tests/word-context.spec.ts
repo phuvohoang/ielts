@@ -1,3 +1,4 @@
+import { selectValue, expectSelected } from "./astryx";
 import { test, expect, type Page } from "@playwright/test";
 const words = [
   {
@@ -24,27 +25,53 @@ const words = [
 ];
 async function setup(page: Page) {
   await page.goto("/word-families");
-  await page.getByLabel("Nhập JSON hoặc CSV").setInputFiles({
+  await page.locator('input[type="file"]').setInputFiles({
     name: "context.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify(words)),
   });
   await page
-    .getByRole("button", { name: "Xác nhận nhập", exact: true })
+    .getByRole("button", {
+      name: "Xác nhận nhập",
+      exact: true,
+    })
     .click();
-  await page.getByRole("tab", { name: "Practice", exact: true }).click();
   await page
-    .getByLabel("Loại bài tập", { exact: true })
-    .selectOption("context");
-  await expect(page.getByLabel("Nguồn từ ngữ cảnh")).toHaveValue("selected");
+    .getByRole("tab", {
+      name: "Practice",
+      exact: true,
+    })
+    .click();
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Loại bài tập",
+      exact: true,
+    }),
+    "context",
+  );
+  await expectSelected(
+    page.getByRole("combobox", {
+      name: "Nguồn từ ngữ cảnh",
+    }),
+    "selected",
+  );
   await expect(
-    page.getByRole("button", { name: "Tạo bài ngữ cảnh", exact: true }),
+    page.getByRole("button", {
+      name: "Tạo bài ngữ cảnh",
+      exact: true,
+    }),
   ).toBeDisabled();
   await page
-    .getByRole("button", { name: "Mở Word Library", exact: true })
+    .getByRole("button", {
+      name: "Mở Word Library",
+      exact: true,
+    })
     .click();
   await page
-    .getByRole("checkbox", { name: "Select Thành công", exact: true })
+    .getByRole("checkbox", {
+      name: "Select Thành công",
+      exact: true,
+    })
     .check();
   await expect(
     page.getByRole("button", {
@@ -53,13 +80,30 @@ async function setup(page: Page) {
     }),
   ).toBeEnabled();
   await page
-    .getByRole("button", { name: "Practice selected words (1)", exact: true })
+    .getByRole("button", {
+      name: "Practice selected words (1)",
+      exact: true,
+    })
     .click();
-  await expect(page.getByLabel("Loại bài tập", { exact: true })).toHaveValue(
+  await expectSelected(
+    page.getByRole("combobox", {
+      name: "Loại bài tập",
+      exact: true,
+    }),
     "context",
   );
-  await page.getByLabel("Số câu ngữ cảnh").selectOption("5");
-  await page.getByLabel("Từ loại mục tiêu").selectOption("adverb");
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Số câu ngữ cảnh",
+    }),
+    "5",
+  );
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Từ loại mục tiêu",
+    }),
+    "adverb",
+  );
 }
 test("context selected-only generation, no early keys, keyboard grading, resume, results, retry and cache", async ({
   page,
@@ -73,7 +117,14 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
     expect(input.tasks).toHaveLength(5);
     expect(
       input.tasks.every(
-        (t: { family: { data: { meaning_vi: string } }; target_pos: string }) =>
+        (t: {
+          family: {
+            data: {
+              meaning_vi: string;
+            };
+          };
+          target_pos: string;
+        }) =>
           t.family.data.meaning_vi === "Thành công" &&
           t.target_pos === "adverb",
       ),
@@ -82,7 +133,9 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
       json: {
         questions: input.tasks.map(
           (t: {
-            family: { id: string };
+            family: {
+              id: string;
+            };
             options: string[];
             correct_answer: string;
             target_pos: string;
@@ -102,7 +155,10 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
   });
   await setup(page);
   await page
-    .getByRole("button", { name: "Tạo bài ngữ cảnh", exact: true })
+    .getByRole("button", {
+      name: "Tạo bài ngữ cảnh",
+      exact: true,
+    })
     .click();
   const panel = page.getByRole("heading", {
     name: /Word Formation in Context · Câu/,
@@ -110,28 +166,50 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
   await expect(panel).toHaveText("Word Formation in Context · Câu 1/5");
   await expect(page.getByText(/^Đáp án:/)).toHaveCount(0);
   await expect(page.getByText(/^Từ loại:/)).toHaveCount(0);
-  const options = page.getByRole("button", { name: /^Lựa chọn \d:/ });
+  const options = page.getByRole("button", {
+    name: /^Lựa chọn \d:/,
+  });
   await expect(options).toHaveCount(4);
-  const wrong = page.getByRole("button", { name: /^Lựa chọn \d: success$/ });
+  const wrong = page.getByRole("button", {
+    name: /^Lựa chọn \d: success$/,
+  });
   const wrongIndex = Number(
     (await wrong.getAttribute("aria-label"))!.match(/\d/)![0],
   );
   await options.first().focus();
   await page.keyboard.press(String(wrongIndex));
-  await expect(page.getByText("Chưa đúng", { exact: true })).toBeVisible();
+  await expect(
+    page.getByText("Chưa đúng", {
+      exact: true,
+    }),
+  ).toBeVisible();
   await expect(
     page.getByText(/Đáp án: successfully · Từ loại: Adverb/),
   ).toBeVisible();
   await page.reload();
-  await page.getByRole("tab", { name: "Practice", exact: true }).click();
-  await expect(page.getByLabel("Loại bài tập", { exact: true })).toHaveValue(
+  await page
+    .getByRole("tab", {
+      name: "Practice",
+      exact: true,
+    })
+    .click();
+  await expectSelected(
+    page.getByRole("combobox", {
+      name: "Loại bài tập",
+      exact: true,
+    }),
     "context",
   );
   await expect(
-    page.getByText("Câu bạn chọn: success", { exact: true }),
+    page.getByText("Câu bạn chọn: success", {
+      exact: true,
+    }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "Next Question", exact: true })
+    .getByRole("button", {
+      name: "Next Question",
+      exact: true,
+    })
     .focus();
   await page.keyboard.press("Enter");
   for (let i = 1; i < 5; i++) {
@@ -139,7 +217,9 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
       `Word Formation in Context · Câu ${i + 1}/5`,
     );
     await page
-      .getByRole("button", { name: /^Lựa chọn \d: successfully$/ })
+      .getByRole("button", {
+        name: /^Lựa chọn \d: successfully$/,
+      })
       .click();
     await page
       .getByRole("button", {
@@ -154,13 +234,22 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
       exact: true,
     }),
   ).toBeVisible();
-  await expect(page.getByText("4/5 điểm · 80%", { exact: true })).toBeVisible();
   await expect(
-    page.getByText("Adverb: 4/5 · 80%", { exact: true }),
+    page.getByText("4/5 điểm · 80%", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText("Adverb: 4/5 · 80%", {
+      exact: true,
+    }),
   ).toBeVisible();
   expect(calls).toBe(1);
   await expect(
-    page.getByRole("button", { name: "Practice Again", exact: true }),
+    page.getByRole("button", {
+      name: "Practice Again",
+      exact: true,
+    }),
   ).toBeEnabled();
   expect(
     await page.evaluate(
@@ -172,31 +261,67 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
     fullPage: true,
   });
   await page
-    .getByRole("button", { name: "Retry Incorrect Questions", exact: true })
+    .getByRole("button", {
+      name: "Retry Incorrect Questions",
+      exact: true,
+    })
     .click();
   await expect(panel).toHaveText("Word Formation in Context · Câu 1/1");
   await page
-    .getByRole("button", { name: /^Lựa chọn \d: successfully$/ })
+    .getByRole("button", {
+      name: /^Lựa chọn \d: successfully$/,
+    })
     .click();
   await page
-    .getByRole("button", { name: "Xem kết quả ngữ cảnh", exact: true })
+    .getByRole("button", {
+      name: "Xem kết quả ngữ cảnh",
+      exact: true,
+    })
     .click();
   expect(calls).toBe(1);
-  await page.getByRole("button", { name: "Về thiết lập", exact: true }).click();
   await page
-    .getByRole("button", { name: "Tạo bài ngữ cảnh", exact: true })
+    .getByRole("button", {
+      name: "Về thiết lập",
+      exact: true,
+    })
+    .click();
+  await page
+    .getByRole("button", {
+      name: "Tạo bài ngữ cảnh",
+      exact: true,
+    })
     .click();
   await expect(panel).toHaveText("Word Formation in Context · Câu 1/5");
   expect(calls).toBe(1);
-  await page.getByLabel("Loại bài tập", { exact: true }).selectOption("recall");
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Loại bài tập",
+      exact: true,
+    }),
+    "recall",
+  );
   await expect(
-    page.getByRole("button", { name: "Bắt đầu luyện", exact: true }),
+    page.getByRole("button", {
+      name: "Bắt đầu luyện",
+      exact: true,
+    }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "Bắt đầu luyện", exact: true })
+    .getByRole("button", {
+      name: "Bắt đầu luyện",
+      exact: true,
+    })
     .click();
-  await expect(page.getByLabel("Noun", { exact: true })).toBeVisible();
-  await expect(page.getByLabel("Verb", { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByLabel("Noun", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByLabel("Verb", {
+      exact: true,
+    }),
+  ).toHaveCount(0);
 });
 test("invalid generated options are never displayed; retry recovers and empty selected source stays disabled", async ({
   page,
@@ -211,7 +336,9 @@ test("invalid generated options are never displayed; retry recovers and empty se
         questions: tasks.map(
           (
             t: {
-              family: { id: string };
+              family: {
+                id: string;
+              };
               options: string[];
               correct_answer: string;
               target_pos: string;
@@ -233,14 +360,26 @@ test("invalid generated options are never displayed; retry recovers and empty se
   });
   await setup(page);
   await page
-    .getByRole("button", { name: "Tạo bài ngữ cảnh", exact: true })
+    .getByRole("button", {
+      name: "Tạo bài ngữ cảnh",
+      exact: true,
+    })
     .click();
-  await expect(page.getByRole("alert")).toContainText("không khớp");
-  await expect(page.getByRole("button", { name: /^Lựa chọn \d:/ })).toHaveCount(
-    0,
-  );
+  await expect(
+    page.locator("#practice-content").getByRole("alert"),
+  ).toContainText("không khớp");
+  await expect(
+    page.getByRole("button", {
+      name: /^Lựa chọn \d:/,
+    }),
+  ).toHaveCount(0);
   invalid = false;
-  await page.getByRole("button", { name: "Thử lại", exact: true }).click();
+  await page
+    .getByRole("button", {
+      name: "Thử lại",
+      exact: true,
+    })
+    .click();
   await expect(
     page.getByRole("heading", {
       name: "Word Formation in Context · Câu 1/5",
