@@ -269,6 +269,37 @@ test("assessment preserves original drafts, separates style/omissions, edits err
       exact: true,
     })
     .fill("Yesterday I took part in a neighbourhood meeting.");
+  // A reload may abort an IndexedDB write: wait for the actual draft commit.
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          new Promise<boolean>((resolve, reject) => {
+            const request = indexedDB.open("ielts-grammar-mastery");
+            request.onerror = () => reject(request.error);
+            request.onsuccess = () => {
+              const database = request.result;
+              const tx = database.transaction("writingExercises", "readonly");
+              tx.oncomplete = () => database.close();
+              tx.onabort = () => {
+                database.close();
+                reject(tx.error);
+              };
+              const query = tx.objectStore("writingExercises").getAll();
+              query.onerror = () => reject(query.error);
+              query.onsuccess = () =>
+                resolve(
+                  query.result.some(
+                    (row) =>
+                      row.draftAnswer ===
+                      "Yesterday I took part in a neighbourhood meeting.",
+                  ),
+                );
+            };
+          }),
+      ),
+    )
+    .toBe(true);
   await page.reload();
   await expect(
     page.getByLabel("Câu trả lời ôn viết", {
