@@ -1,3 +1,4 @@
+import { BulkImport } from "./BulkImport";
 import { useEffect, useRef, useState } from "react";
 import { VStack } from "@astryxdesign/core/VStack";
 import { HStack } from "@astryxdesign/core/HStack";
@@ -166,6 +167,7 @@ export function Collocations() {
             <TabsTrigger value="practice">Luyện tập</TabsTrigger>
           </TabsList>
           <TabsContent value="library" forceMount>
+            <BulkImport items={data.items} reload={reload} />
             <PracticePanel
               title={editing ? "Sửa collocation" : "Thêm collocation"}
               description="Có thể lưu nhiều đáp án tiếng Anh, ngăn cách bằng dấu |. Chỉ các đáp án đã lưu được chấp nhận."

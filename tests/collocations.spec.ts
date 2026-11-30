@@ -173,3 +173,70 @@ test("edits, searches, confirms deletion and preserves the saved library", async
     }),
   ).toBeDisabled();
 });
+
+test("bulk paste previews before saving, blocks malformed lines, updates matches and persists", async ({
+  page,
+}) => {
+  await page.goto("/collocations");
+  const paste = page.getByRole("textbox", {
+    name: "Dán nhiều collocations",
+    exact: true,
+  });
+  await paste.fill(
+    "mưa to = heavy rain\nmake a decision = đưa ra quyết định\nbroken line",
+  );
+  await page
+    .getByRole("button", { name: "Xem trước dữ liệu dán", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Thư viện · 0 collocations",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("button", { name: "Xác nhận nhập 2 mục", exact: true }),
+  ).toBeDisabled();
+  await paste.fill("mưa to = heavy rain\nmake a decision = đưa ra quyết định");
+  await page
+    .getByRole("button", { name: "Xem trước dữ liệu dán", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Xác nhận nhập 2 mục", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Thư viện · 2 collocations",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await paste.fill(
+    "mưa to\ttorrential rain\nđưa ra quyết định = make a decision",
+  );
+  await page
+    .getByRole("button", { name: "Xem trước dữ liệu dán", exact: true })
+    .click();
+  await expect(
+    page.getByText("0 mục mới · 1 cập nhật · 1 trùng không đổi · 0 dòng lỗi", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Xác nhận nhập 1 mục", exact: true })
+    .click();
+  await expect(
+    page.getByRole("status").filter({ hasText: "Đã lưu 1 collocations" }),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    page
+      .getByRole("table", { name: "Thư viện Collocations", exact: true })
+      .getByText("torrential rain", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", {
+      name: "Thư viện · 2 collocations",
+      exact: true,
+    }),
+  ).toBeVisible();
+});
