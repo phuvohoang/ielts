@@ -47,7 +47,7 @@ test("stores bilingual collocations, practises Vi to En privately, resumes and r
   await expect(page.getByText("heavy rain", { exact: true })).not.toBeVisible();
   await expect(page.getByText(/Đáp án:/)).not.toBeVisible();
   await page.screenshot({
-    path: `/private/tmp/ielts-collocations-${test.info().project.name}.png`,
+    path: `test-results/collocations-practice-${test.info().project.name}.png`,
   });
   const answer = page.getByRole("textbox", {
     name: "Câu trả lời tiếng Anh",
