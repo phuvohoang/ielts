@@ -184,7 +184,7 @@ function PracticeShell() {
   ));
   return (
     <AppShell
-      variant="elevated"
+      variant="section"
       height="fill"
       data-app-shell="astryx"
       onClickCapture={(event) => {
@@ -384,7 +384,7 @@ function Home() {
         gap={4}
       >
         {skills.map((s) => (
-          <Card key={s.path}>
+          <Card key={s.path} className="border-gradient skill-glass">
             <VStack gap={4}>
               <HStack gap={3}>
                 <s.icon aria-hidden="true" />
