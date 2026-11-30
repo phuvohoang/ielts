@@ -1,3 +1,4 @@
+import { Collocations } from "./components/collocations/Collocations";
 import { Heading as UIHeading } from "./components/astryx/typography";
 import { AppShell } from "@astryxdesign/core/AppShell";
 import {
@@ -110,6 +111,7 @@ const routeNames: Record<string, string> = {
   "/writing-assessment": "Writing Assessment",
   "/writing-review": "Writing Review",
   "/word-families": "Word Families",
+  "/collocations": "Collocations",
   "/grammar": "Ngữ pháp",
   "/grammar/lessons/present-tenses": "G01 · Thói quen và thay đổi hiện tại",
   "/history": "Lịch sử bài làm",
@@ -140,6 +142,11 @@ function PracticeShell() {
           label: s.title,
           icon: s.icon,
         })),
+        {
+          path: "/collocations",
+          label: "Collocations",
+          icon: BookOpen,
+        },
         {
           path: "/word-families",
           label: "Word Families",
@@ -287,6 +294,7 @@ function PracticeShell() {
                 path="/writing-assessment"
                 element={<WritingAssessment />}
               />
+              <Route path="/collocations" element={<Collocations />} />
               <Route path="/word-families" element={<WordFamilies />} />
               <Route path="/writing-review" element={<WritingReview />} />
               <Route path="/grammar" element={<GrammarExercise />} />
@@ -342,7 +350,7 @@ function PracticeShell() {
                 IELTS General Practice
               </Text>
               <Text type="supporting" color="secondary">
-                {pathname === "/word-families"
+                {pathname === "/word-families" || pathname === "/collocations"
                   ? "Thư viện bạn nhập · Chấm trực tiếp trên thiết bị"
                   : "Nội dung và phản hồi do AI tạo · Điểm luyện tập không phải kết quả thi chính thức."}
               </Text>

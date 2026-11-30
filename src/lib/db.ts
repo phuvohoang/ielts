@@ -1,4 +1,10 @@
 import {
+  collocationSchema,
+  collocationRunSchema,
+  type Collocation,
+  type CollocationRun,
+} from "./collocations/model";
+import {
   contextRunSchema,
   cachedContextSchema,
   type ContextRun,
@@ -76,6 +82,8 @@ export const writingSchema = z.object({
 });
 export type Writing = z.infer<typeof writingSchema>;
 class LearningDB extends Dexie {
+  collocations!: Table<Collocation, string>;
+  collocationRuns!: Table<CollocationRun, string>;
   attempts!: Table<Attempt, number>;
   progress!: Table<Progress, string>;
   writing!: Table<Writing, number>;
@@ -98,6 +106,10 @@ class LearningDB extends Dexie {
   wordFamilyWeaknesses!: Table<Weakness, string>;
   constructor() {
     super("ielts-grammar-mastery");
+    this.version(10).stores({
+      collocations: "id,updatedAt",
+      collocationRuns: "id,updatedAt",
+    });
     this.version(1).stores({
       attempts: "++id,questionId,family,date,result",
       progress: "id,next",
@@ -166,6 +178,8 @@ export const backupSchema = z.union([
         z.literal(8),
         z.literal(9),
       ]),
+      collocations: z.array(collocationSchema).optional(),
+      collocationRuns: z.array(collocationRunSchema).optional(),
       wordContextRuns: z.array(contextRunSchema).optional(),
       wordContextCache: z.array(cachedContextSchema).optional(),
       wordFamilySelections: z.array(selectionSchema).optional(),
@@ -186,6 +200,11 @@ export const backupSchema = z.union([
       lessons: z.array(learningProgressSchema),
       checks: z.array(checkSchema),
     })
+    .refine(
+      (b) =>
+        (b.collocations === undefined) === (b.collocationRuns === undefined),
+      "Collocations và lịch sử phải đi cùng nhau",
+    )
     .refine(
       (b) =>
         (b.version !== 6 &&
@@ -279,6 +298,8 @@ export async function exportBackup() {
       db.writingExercises,
       db.writingOutcomes,
       db.writingDrafts,
+      db.collocations,
+      db.collocationRuns,
       db.wordContextRuns,
       db.wordContextCache,
       db.wordFamilySelections,
@@ -288,6 +309,8 @@ export async function exportBackup() {
     ],
     async () => ({
       version: 9 as const,
+      collocations: await db.collocations.toArray(),
+      collocationRuns: await db.collocationRuns.toArray(),
       wordContextRuns: await db.wordContextRuns.toArray(),
       wordContextCache: await db.wordContextCache.toArray(),
       wordFamilySelections: await db.wordFamilySelections.toArray(),
@@ -328,6 +351,8 @@ export async function importBackup(input: unknown) {
       db.writingExercises,
       db.writingOutcomes,
       db.writingDrafts,
+      db.collocations,
+      db.collocationRuns,
       db.wordContextRuns,
       db.wordContextCache,
       db.wordFamilySelections,
@@ -336,6 +361,16 @@ export async function importBackup(input: unknown) {
       db.wordFamilyWeaknesses,
     ],
     async () => {
+      if (
+        b.version !== 1 &&
+        b.collocations !== undefined &&
+        b.collocationRuns !== undefined
+      ) {
+        await db.collocations.clear();
+        await db.collocationRuns.clear();
+        await db.collocations.bulkAdd(b.collocations);
+        await db.collocationRuns.bulkAdd(b.collocationRuns);
+      }
       if (b.version === 9) {
         await db.wordContextRuns.clear();
         await db.wordContextCache.clear();
