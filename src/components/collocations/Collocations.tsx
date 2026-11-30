@@ -197,18 +197,6 @@ export function Collocations() {
               >
                 <VStack gap={3}>
                   <VStack gap={1}>
-                    <Text>Nghĩa tiếng Việt</Text>
-                    <Input
-                      ref={editor}
-                      aria-label="Nghĩa tiếng Việt"
-                      value={meaning}
-                      maxLength={500}
-                      required
-                      disabled={busy}
-                      onChange={(e) => setMeaning(e.target.value)}
-                    />
-                  </VStack>
-                  <VStack gap={1}>
                     <Text>Cụm tiếng Anh</Text>
                     <Input
                       aria-label="Cụm tiếng Anh"
@@ -218,6 +206,18 @@ export function Collocations() {
                       disabled={busy}
                       placeholder="Ví dụ: make a decision"
                       onChange={(e) => setEnglish(e.target.value)}
+                    />
+                  </VStack>
+                  <VStack gap={1}>
+                    <Text>Nghĩa tiếng Việt</Text>
+                    <Input
+                      ref={editor}
+                      aria-label="Nghĩa tiếng Việt"
+                      value={meaning}
+                      maxLength={500}
+                      required
+                      disabled={busy}
+                      onChange={(e) => setMeaning(e.target.value)}
                     />
                   </VStack>
                   <HStack gap={2} wrap="wrap">
@@ -262,18 +262,18 @@ export function Collocations() {
                   <Table aria-label="Thư viện Collocations">
                     <TableHeader>
                       <TableRow>
-                        <TableHead>Tiếng Việt</TableHead>
                         <TableHead>English</TableHead>
+                        <TableHead>Tiếng Việt</TableHead>
                         <TableHead>Thao tác</TableHead>
                       </TableRow>
                     </TableHeader>
                     <TableBody>
                       {filtered.map((item) => (
                         <TableRow key={item.id}>
-                          <TableCell>{item.meaning_vi}</TableCell>
                           <TableCell lang="en">
                             {item.english.join(" / ")}
                           </TableCell>
+                          <TableCell>{item.meaning_vi}</TableCell>
                           <TableCell>
                             <HStack gap={2}>
                               <Button

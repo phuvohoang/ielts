@@ -182,8 +182,11 @@ test("bulk paste previews before saving, blocks malformed lines, updates matches
     name: "Dán nhiều collocations",
     exact: true,
   });
+  await expect(
+    page.getByRole("combobox", { name: "Thứ tự cột", exact: true }),
+  ).toContainText("Anh → Việt");
   await paste.fill(
-    "mưa to = heavy rain\nmake a decision = đưa ra quyết định\nbroken line",
+    "heavy rain = mưa to\nmake a decision = đưa ra quyết định\nbroken line",
   );
   await page
     .getByRole("button", { name: "Xem trước dữ liệu dán", exact: true })
@@ -197,10 +200,15 @@ test("bulk paste previews before saving, blocks malformed lines, updates matches
   await expect(
     page.getByRole("button", { name: "Xác nhận nhập 2 mục", exact: true }),
   ).toBeDisabled();
-  await paste.fill("mưa to = heavy rain\nmake a decision = đưa ra quyết định");
+  await paste.fill("heavy rain = mưa to\nmake a decision = đưa ra quyết định");
   await page
     .getByRole("button", { name: "Xem trước dữ liệu dán", exact: true })
     .click();
+  await expect(
+    page
+      .getByRole("table", { name: "Xem trước Collocations" })
+      .getByRole("columnheader"),
+  ).toHaveText(["Dòng", "English", "Tiếng Việt", "Trạng thái"]);
   await page
     .getByRole("button", { name: "Xác nhận nhập 2 mục", exact: true })
     .click();
@@ -211,7 +219,7 @@ test("bulk paste previews before saving, blocks malformed lines, updates matches
     }),
   ).toBeVisible();
   await paste.fill(
-    "mưa to\ttorrential rain\nđưa ra quyết định = make a decision",
+    "torrential rain\tmưa to\nmake a decision = đưa ra quyết định",
   );
   await page
     .getByRole("button", { name: "Xem trước dữ liệu dán", exact: true })
