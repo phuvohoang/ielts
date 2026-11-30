@@ -1,17 +1,51 @@
-import * as React from "react"
-import { cn } from "cn"
-
-function Textarea({ className, ...props }: React.ComponentProps<"textarea">) {
+import { useState, type ComponentProps } from "react";
+import { TextArea as AstryxTextarea } from "@astryxdesign/core/TextArea";
+export function Textarea({
+  value,
+  defaultValue,
+  onChange,
+  disabled,
+  readOnly,
+  required,
+  name,
+  autoFocus,
+  spellCheck,
+  maxLength,
+  title,
+  className,
+  autoCapitalize,
+  ...props
+}: ComponentProps<"textarea">) {
+  const [local, setLocal] = useState(String(defaultValue ?? ""));
   return (
-    <textarea
-      data-slot="textarea"
-      className={cn(
-        "flex field-sizing-content min-h-16 w-full rounded-md border border-input bg-transparent px-2.5 py-2 text-base shadow-xs transition-[color,box-shadow] outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 md:text-sm dark:bg-input/30 dark:aria-invalid:border-destructive/50 dark:aria-invalid:ring-destructive/40",
-        className
-      )}
+    <AstryxTextarea
       {...props}
+      autoCapitalize={
+        autoCapitalize as ComponentProps<
+          typeof AstryxTextarea
+        >["autoCapitalize"]
+      }
+      label={props["aria-label"] || title || props.placeholder || "Câu trả lời"}
+      isLabelHidden
+      value={value === undefined ? local : String(value)}
+      onChange={(next, e) => {
+        setLocal(next);
+        onChange?.(e);
+      }}
+      isDisabled={disabled}
+      isReadOnly={readOnly}
+      isRequired={required}
+      htmlName={name}
+      hasAutoFocus={autoFocus}
+      hasSpellCheck={
+        spellCheck === undefined
+          ? undefined
+          : spellCheck === true || spellCheck === "true"
+      }
+      htmlMaxLength={maxLength}
+      width="100%"
+      containerClassName="min-w-0"
+      controlClassName={className}
     />
-  )
+  );
 }
-
-export { Textarea }

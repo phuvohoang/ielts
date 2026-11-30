@@ -1,10 +1,15 @@
+import { Heading as UIHeading } from "../astryx/typography";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Grid } from "@astryxdesign/core/Grid";
+import { VStack } from "@astryxdesign/core/VStack";
+import { Text } from "../astryx/typography";
 import { useEffect, useRef, useState } from "react";
 import { PracticePanel, PracticeLoading } from "../practice/PracticePanel";
 import { Button } from "../ui/button";
 import { NativeSelect } from "../ui/native-select";
 import { Progress } from "../ui/progress";
-import { Badge } from "../reui/badge";
-import { Alert, AlertDescription } from "../reui/alert";
+import { Badge } from "../astryx/feedback";
+import { Alert, AlertDescription } from "../astryx/feedback";
 import {
   labels,
   parts,
@@ -34,7 +39,7 @@ function QuestionFeedback({
 }) {
   const q = question.item.question;
   return (
-    <div className="flex flex-col gap-3" role="status">
+    <VStack className="flex flex-col" role="status" gap={3}>
       <Badge
         variant={
           contextCorrect(question) ? "success-light" : "destructive-light"
@@ -42,17 +47,22 @@ function QuestionFeedback({
       >
         {contextCorrect(question) ? "Đúng" : "Chưa đúng"}
       </Badge>
-      <p>
-        Câu bạn chọn: <span lang="en">{question.answer}</span>
-      </p>
-      <p>
+      <Text as="p">
+        Câu bạn chọn:{" "}
+        <Text lang="en" type="inherit">
+          {question.answer}
+        </Text>
+      </Text>
+      <Text as="p">
         Đáp án: <strong lang="en">{q.correct_answer}</strong> · Từ loại:{" "}
         {labels[q.target_pos]}
-      </p>
-      <p lang="en">{q.sentence.replace("_____", q.correct_answer)}</p>
-      <p>{q.explanation_vi}</p>
-      <p>{q.translation_vi}</p>
-    </div>
+      </Text>
+      <Text lang="en" as="p">
+        {q.sentence.replace("_____", q.correct_answer)}
+      </Text>
+      <Text as="p">{q.explanation_vi}</Text>
+      <Text as="p">{q.translation_vi}</Text>
+    </VStack>
   );
 }
 export function ContextPractice({
@@ -79,7 +89,10 @@ export function ContextPractice({
   const [loading, setLoading] = useState(true),
     [busy, setBusy] = useState(false),
     [error, setError] = useState("");
-  const [progress, setProgress] = useState({ done: 0, total: 0 }),
+  const [progress, setProgress] = useState({
+      done: 0,
+      total: 0,
+    }),
     [historyPage, setHistoryPage] = useState(0);
   const locked = useRef(false),
     retry = useRef<() => Promise<void>>(async () => {});
@@ -122,7 +135,10 @@ export function ContextPractice({
   useEffect(() => {
     if (selectedPracticeRequest !== requestSeen.current) {
       requestSeen.current = selectedPracticeRequest;
-      setSettings((s) => ({ ...s, source: "selected" }));
+      setSettings((s) => ({
+        ...s,
+        source: "selected",
+      }));
       setRun(undefined);
     }
   }, [selectedPracticeRequest]);
@@ -146,7 +162,10 @@ export function ContextPractice({
     } finally {
       locked.current = false;
       setBusy(false);
-      setProgress({ done: 0, total: 0 });
+      setProgress({
+        done: 0,
+        total: 0,
+      });
     }
   }
   // Keep the async function invocation inside the guarded action.
@@ -174,10 +193,17 @@ export function ContextPractice({
     fresh = false,
     exclude: string[] = [],
   ) {
-    setProgress({ done: 0, total: settings.count });
+    setProgress({
+      done: 0,
+      total: settings.count,
+    });
     const created = await generateContextRun(
       settings,
-      (done, total) => setProgress({ done, total }),
+      (done, total) =>
+        setProgress({
+          done,
+          total,
+        }),
       ids,
       fresh,
       exclude,
@@ -193,7 +219,7 @@ export function ContextPractice({
   const summary = run ? contextSummary(run) : undefined;
   const history = runs.slice(historyPage * 10, historyPage * 10 + 10);
   return (
-    <div className="flex flex-col gap-6">
+    <VStack className="flex flex-col" gap={6}>
       {error && (
         <Alert variant="destructive" role="alert">
           <AlertDescription>
@@ -225,8 +251,8 @@ export function ContextPractice({
           title="Word Formation in Context"
           description="Chọn đúng dạng từ theo ngữ cảnh. Gemini tạo câu; đáp án được chấm trực tiếp trên thiết bị."
         >
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="flex flex-col gap-2">
+          <Grid className="grid sm:grid-cols-2" gap={4}>
+            <VStack className="flex flex-col" gap={2}>
               Nguồn từ
               <NativeSelect
                 aria-label="Nguồn từ ngữ cảnh"
@@ -249,8 +275,8 @@ export function ContextPractice({
                   Previously Incorrect Words ({pools.incorrect.length})
                 </option>
               </NativeSelect>
-            </label>
-            <label className="flex flex-col gap-2">
+            </VStack>
+            <VStack className="flex flex-col" gap={2}>
               Số câu
               <NativeSelect
                 aria-label="Số câu ngữ cảnh"
@@ -271,8 +297,8 @@ export function ContextPractice({
                   </option>
                 ))}
               </NativeSelect>
-            </label>
-            <label className="flex flex-col gap-2">
+            </VStack>
+            <VStack className="flex flex-col" gap={2}>
               Độ khó
               <NativeSelect
                 aria-label="Độ khó ngữ cảnh"
@@ -291,8 +317,8 @@ export function ContextPractice({
                   <option key={level}>{level}</option>
                 ))}
               </NativeSelect>
-            </label>
-            <label className="flex flex-col gap-2">
+            </VStack>
+            <VStack className="flex flex-col" gap={2}>
               Từ loại mục tiêu
               <NativeSelect
                 aria-label="Từ loại mục tiêu"
@@ -314,25 +340,25 @@ export function ContextPractice({
                   </option>
                 ))}
               </NativeSelect>
-            </label>
-          </div>
-          <p>
+            </VStack>
+          </Grid>
+          <Text as="p">
             Previously Incorrect Words chỉ dùng lỗi của bài ngữ cảnh. Nếu số câu
             lớn hơn số họ từ, mỗi họ từ sẽ có các câu ngữ cảnh khác nhau.
-          </p>
-          <p>
+          </Text>
+          <Text as="p">
             {pools[settings.source].length} họ từ đủ điều kiện. Họ từ cần ít
             nhất hai từ loại có dạng từ phân biệt; dạng viết giống nhau ở nhiều
             từ loại được loại khỏi lựa chọn.
-          </p>
+          </Text>
           {pools[settings.source].length === 0 && (
-            <p role="status">
+            <Text role="status" as="p">
               {settings.source === "selected"
                 ? "Chưa có từ được chọn phù hợp. Hãy chọn từ trong Word Library hoặc đổi từ loại mục tiêu."
                 : "Chưa có họ từ phù hợp trong nguồn này. Hãy đổi nguồn hoặc thêm từ."}
-            </p>
+            </Text>
           )}
-          <div className="flex flex-wrap gap-2">
+          <HStack className="flex flex-wrap" gap={2}>
             <Button
               type="button"
               size="sm"
@@ -350,27 +376,27 @@ export function ContextPractice({
             >
               Mở Word Library
             </Button>
-          </div>
+          </HStack>
         </PracticePanel>
       ) : run.completed && summary ? (
         <PracticePanel
           title="Kết quả Word Formation in Context"
           description="Thống kê riêng cho bài ngữ cảnh; không gộp vào Word Family Recall."
         >
-          <p className="font-semibold tabular-nums">
+          <Text className="font-semibold tabular-nums" as="p">
             {summary.score}/{summary.total} điểm · {summary.accuracy}%
-          </p>
-          <div className="flex flex-wrap gap-3">
+          </Text>
+          <HStack className="flex flex-wrap" gap={3}>
             {summary.byPart.map((p) => (
-              <span key={p.part}>
+              <Text key={p.part} type="inherit">
                 {labels[p.part]}: {p.score}/{p.total}
                 {p.total
                   ? ` · ${Math.round((p.score / p.total) * 100)}%`
                   : " · —"}
-              </span>
+              </Text>
             ))}
-          </div>
-          <p>
+          </HStack>
+          <Text as="p">
             Họ từ cần luyện thêm:{" "}
             {[
               ...new Set(
@@ -378,8 +404,8 @@ export function ContextPractice({
               ),
             ].join("; ") || "Không có"}
             .
-          </p>
-          <div className="flex flex-wrap gap-2">
+          </Text>
+          <HStack className="flex flex-wrap" gap={2}>
             <Button
               type="button"
               size="sm"
@@ -416,11 +442,18 @@ export function ContextPractice({
                   const ids = new Set(
                     summary.incorrect.map((q) => q.item.family.id),
                   );
-                  setProgress({ done: 0, total: run.settings.count });
+                  setProgress({
+                    done: 0,
+                    total: run.settings.count,
+                  });
                   setRun(
                     await generateContextRun(
                       run.settings,
-                      (done, total) => setProgress({ done, total }),
+                      (done, total) =>
+                        setProgress({
+                          done,
+                          total,
+                        }),
                       ids,
                       true,
                       run.questions.map((q) => q.item.question.sentence),
@@ -443,20 +476,22 @@ export function ContextPractice({
             >
               Về thiết lập
             </Button>
-          </div>
+          </HStack>
 
           {summary.incorrect.length ? (
             summary.incorrect.map((question, i) => (
-              <div key={i} className="flex flex-col gap-3">
-                <h3 className="font-semibold">
+              <VStack key={i} className="flex flex-col" gap={3}>
+                <UIHeading className="font-semibold" level={3}>
                   Câu sai {i + 1} · {question.item.family.data.meaning_vi}
-                </h3>
-                <p lang="en">{question.item.question.sentence}</p>
+                </UIHeading>
+                <Text lang="en" as="p">
+                  {question.item.question.sentence}
+                </Text>
                 <QuestionFeedback question={question} />
-              </div>
+              </VStack>
             ))
           ) : (
-            <p>Bạn đã trả lời đúng tất cả câu hỏi.</p>
+            <Text as="p">Bạn đã trả lời đúng tất cả câu hỏi.</Text>
           )}
         </PracticePanel>
       ) : q && run ? (
@@ -472,8 +507,8 @@ export function ContextPractice({
               100
             }
           />
-          <div
-            className="flex flex-col gap-4"
+          <VStack
+            className="flex flex-col"
             onKeyDown={(e) => {
               if (busy || e.altKey || e.ctrlKey || e.metaKey) return;
               if (q.answer === undefined && /^[1-4]$/.test(e.key)) {
@@ -484,11 +519,12 @@ export function ContextPractice({
                 }
               }
             }}
+            gap={4}
           >
-            <p lang="en" className="font-medium">
+            <Text lang="en" className="font-medium" as="p">
               {q.item.question.sentence}
-            </p>
-            <div className="grid gap-3 sm:grid-cols-2">
+            </Text>
+            <Grid className="grid sm:grid-cols-2" gap={3}>
               {q.item.question.options.map((option, i) => (
                 <Button
                   key={option}
@@ -499,14 +535,14 @@ export function ContextPractice({
                   aria-label={`Lựa chọn ${i + 1}: ${option}`}
                   onClick={() => void choose(option)}
                 >
-                  <span lang="en">
+                  <Text lang="en" type="inherit">
                     {i + 1}. {option}
-                  </span>
+                  </Text>
                 </Button>
               ))}
-            </div>
+            </Grid>
             {q.answer !== undefined && <QuestionFeedback question={q} />}
-            <div className="flex flex-wrap gap-2">
+            <HStack className="flex flex-wrap" gap={2}>
               <Button
                 ref={next}
                 type="button"
@@ -534,8 +570,8 @@ export function ContextPractice({
               >
                 Lưu và về thiết lập
               </Button>
-            </div>
-          </div>
+            </HStack>
+          </VStack>
         </PracticePanel>
       ) : null}
       {!loading && (
@@ -545,7 +581,9 @@ export function ContextPractice({
         >
           {!runs.length ? (
             <>
-              <p>Chưa có bài ngữ cảnh. Tạo bài từ các từ đã chọn để bắt đầu.</p>
+              <Text as="p">
+                Chưa có bài ngữ cảnh. Tạo bài từ các từ đã chọn để bắt đầu.
+              </Text>
               <Button
                 type="button"
                 size="sm"
@@ -560,17 +598,18 @@ export function ContextPractice({
               {history.map((item) => {
                 const stats = contextSummary(item);
                 return (
-                  <div
+                  <HStack
                     key={item.id}
-                    className="flex flex-wrap items-center justify-between gap-3"
+                    className="flex flex-wrap items-center justify-between"
+                    gap={3}
                   >
-                    <span>
+                    <Text type="inherit">
                       {new Date(item.createdAt).toLocaleString("vi-VN")} ·{" "}
                       {item.settings.difficulty} ·{" "}
                       {item.completed
                         ? `${stats.score}/${stats.total} điểm`
                         : `${item.questions.filter((q) => q.answer !== undefined).length}/${item.questions.length} câu đã làm`}
-                    </span>
+                    </Text>
                     <Button
                       type="button"
                       size="sm"
@@ -582,10 +621,10 @@ export function ContextPractice({
                         ? "Xem lại bài ngữ cảnh"
                         : "Tiếp tục bài ngữ cảnh"}
                     </Button>
-                  </div>
+                  </HStack>
                 );
               })}
-              <div className="flex flex-wrap items-center gap-3">
+              <HStack className="flex flex-wrap items-center" gap={3}>
                 <Button
                   type="button"
                   size="sm"
@@ -595,10 +634,10 @@ export function ContextPractice({
                 >
                   Trang trước
                 </Button>
-                <span>
+                <Text type="inherit">
                   Trang {historyPage + 1}/
                   {Math.max(1, Math.ceil(runs.length / 10))}
-                </span>
+                </Text>
                 <Button
                   type="button"
                   size="sm"
@@ -608,11 +647,11 @@ export function ContextPractice({
                 >
                   Trang sau
                 </Button>
-              </div>
+              </HStack>
             </>
           )}
         </PracticePanel>
       )}
-    </div>
+    </VStack>
   );
 }

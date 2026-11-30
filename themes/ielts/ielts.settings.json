@@ -1,0 +1,19 @@
+{
+  "name": "ielts",
+  "like": "neutral",
+  "mode": "both",
+  "settings": [
+    {
+      "thing": "font",
+      "value": "inter",
+      "source": "dial"
+    },
+    {
+      "thing": "accent",
+      "value": "#202020",
+      "source": "dial"
+    }
+  ],
+  "lifted": [],
+  "palette": "0cba375d88b9f8841c9841c7a3c27271c805dbef538fc0e484ab3582a1b5ef14"
+}

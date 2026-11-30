@@ -1,3 +1,4 @@
+import { selectValue, expectSelected } from "./astryx";
 import { test, expect, type Page } from "@playwright/test";
 import {
   makePlan,
@@ -55,7 +56,11 @@ async function mockAPI(
       };
       sessions.set(sessionId, session);
       await route.fulfill({
-        json: { ...session, questions: [], complete: false },
+        json: {
+          ...session,
+          questions: [],
+          complete: false,
+        },
       });
       return;
     }
@@ -106,7 +111,9 @@ async function mockAPI(
       failedGrade = true;
       await route.fulfill({
         status: 503,
-        json: { error: "AI unavailable. Your answer remains unscored." },
+        json: {
+          error: "AI unavailable. Your answer remains unscored.",
+        },
       });
       return;
     }
@@ -173,11 +180,19 @@ async function start(page: Page) {
       exact: true,
     })
     .check();
-  await page.getByRole("radio", { name: "10 questions", exact: true }).check();
+  await page
+    .getByRole("radio", {
+      name: "10 questions",
+      exact: true,
+    })
+    .check();
 }
 const card = (page: Page) => page.locator("[data-exercise-id]");
 const next = (page: Page) =>
-  page.getByRole("button", { name: "Next Question", exact: true });
+  page.getByRole("button", {
+    name: "Next Question",
+    exact: true,
+  });
 test("creates fresh questions, persists typed drafts and grading, and preserves history across new sessions", async ({
   page,
 }) => {
@@ -193,7 +208,10 @@ test("creates fresh questions, persists typed drafts and grading, and preserves 
     fullPage: true,
   });
   await expect(
-    page.getByRole("checkbox", { name: "Tenses", exact: true }),
+    page.getByRole("checkbox", {
+      name: "Tenses",
+      exact: true,
+    }),
   ).toBeEnabled();
   await expect(
     page.getByRole("checkbox", {
@@ -201,31 +219,57 @@ test("creates fresh questions, persists typed drafts and grading, and preserves 
       exact: true,
     }),
   ).toBeChecked();
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Exercise type",
+      exact: true,
+    }),
+    "word_formation",
+  );
   await page
-    .getByLabel("Exercise type", { exact: true })
-    .selectOption("word_formation");
-  await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(card(page)).toBeVisible();
   const firstId = await card(page).getAttribute("data-exercise-id");
   const firstSession = [...mock.sessions.values()][0];
   await expect(
-    page.getByRole("heading", { name: "Reference answer", exact: true }),
+    page.getByRole("heading", {
+      name: "Reference answer",
+      exact: true,
+    }),
   ).toHaveCount(0);
-  await page.getByLabel("Your answer", { exact: true }).fill("my saved draft");
+  await page
+    .getByLabel("Your answer", {
+      exact: true,
+    })
+    .fill("my saved draft");
   await page.reload();
   await expect(card(page)).toHaveAttribute("data-exercise-id", firstId!);
-  await expect(page.getByLabel("Your answer", { exact: true })).toHaveValue(
-    "my saved draft",
-  );
+  await expect(
+    page.getByLabel("Your answer", {
+      exact: true,
+    }),
+  ).toHaveValue("my saved draft");
   expect(mock.generationCalls).toBe(1);
   await page
-    .getByLabel("Your answer", { exact: true })
+    .getByLabel("Your answer", {
+      exact: true,
+    })
     .fill(firstSession.questions[0].referenceAnswers[0]);
-  await page.getByRole("button", { name: "Check Answer", exact: true }).click();
+  await page
+    .getByRole("button", {
+      name: "Check Answer",
+      exact: true,
+    })
+    .click();
   await expect(
-    page.getByRole("heading", { name: "Correct · 1/1", exact: true }),
+    page.getByRole("heading", {
+      name: "Correct · 1/1",
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(page.getByText(/Previous attempts: 1\./)).toHaveCount(1);
   await next(page).click();
@@ -239,16 +283,28 @@ test("creates fresh questions, persists typed drafts and grading, and preserves 
     firstSession.questions[1].id,
   );
   await page
-    .getByRole("button", { name: "Previous Question", exact: true })
+    .getByRole("button", {
+      name: "Previous Question",
+      exact: true,
+    })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Correct · 1/1", exact: true }),
+    page.getByRole("heading", {
+      name: "Correct · 1/1",
+      exact: true,
+    }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "Tạo bài luyện mới", exact: true })
+    .getByRole("button", {
+      name: "Tạo bài luyện mới",
+      exact: true,
+    })
     .click();
   await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(card(page)).not.toHaveAttribute("data-exercise-id", firstId!);
   expect(mock.sessions.size).toBe(2);
@@ -259,52 +315,95 @@ test("collects a 10-question MCQ exam without early grading and shows explanatio
 }) => {
   const mock = await mockAPI(page);
   await start(page);
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Exercise type",
+      exact: true,
+    }),
+    "multiple_choice",
+  );
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Feedback mode",
+      exact: true,
+    }),
+    "exam",
+  );
   await page
-    .getByLabel("Exercise type", { exact: true })
-    .selectOption("multiple_choice");
-  await page.getByLabel("Feedback mode", { exact: true }).selectOption("exam");
-  await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   for (let i = 0; i < 10; i++) {
     await expect(card(page)).toBeVisible();
     const q = [...mock.sessions.values()][0].questions[i];
     await card(page)
-      .getByRole("radio", { name: q.options[0].text, exact: true })
+      .getByRole("radio", {
+        name: q.options[0].text,
+        exact: true,
+      })
       .check();
     await expect(
-      page.getByRole("heading", { name: "Reference answer", exact: true }),
+      page.getByRole("heading", {
+        name: "Reference answer",
+        exact: true,
+      }),
     ).toHaveCount(0);
     if (i < 9) await next(page).click();
   }
   expect(mock.gradeCalls).toBe(0);
   await page
-    .getByRole("button", { name: "Submit session", exact: true })
+    .getByRole("button", {
+      name: "Submit session",
+      exact: true,
+    })
     .click();
   await expect(
-    page.getByText("Score 10/10 graded.", { exact: true }),
+    page.getByText("Score 10/10 graded.", {
+      exact: true,
+    }),
   ).toBeVisible();
   expect(mock.gradeCalls).toBe(2);
   await page
-    .getByRole("button", { name: "Tiếp tục làm bài", exact: true })
+    .getByRole("button", {
+      name: "Tiếp tục làm bài",
+      exact: true,
+    })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Reference answer", exact: true }),
+    page.getByRole("heading", {
+      name: "Reference answer",
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(card(page).getByRole("radio").first()).toBeDisabled();
   await page.reload();
   await expect(
-    page.getByText("Score 10/10 graded.", { exact: true }),
+    page.getByText("Score 10/10 graded.", {
+      exact: true,
+    }),
   ).toBeVisible();
 });
 test("loads all 50 questions before opening practice, retries a failed batch, and keeps earlier questions stable", async ({
   page,
 }) => {
-  const mock = await mockAPI(page, { failBatch: 1, delayedBatch: 2 });
+  const mock = await mockAPI(page, {
+    failBatch: 1,
+    delayedBatch: 2,
+  });
   await start(page);
-  await page.getByRole("radio", { name: "50 questions", exact: true }).check();
   await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("radio", {
+      name: "50 questions",
+      exact: true,
+    })
+    .check();
+  await page
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(card(page)).toBeVisible();
   const id = await card(page).getAttribute("data-exercise-id");
@@ -322,71 +421,134 @@ test("loads all 50 questions before opening practice, retries a failed batch, an
 test("a grading outage keeps the answer and score intact and supports retry", async ({
   page,
 }) => {
-  const mock = await mockAPI(page, { failGradeOnce: true });
+  const mock = await mockAPI(page, {
+    failGradeOnce: true,
+  });
   await start(page);
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Exercise type",
+      exact: true,
+    }),
+    "word_formation",
+  );
   await page
-    .getByLabel("Exercise type", { exact: true })
-    .selectOption("word_formation");
-  await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(card(page)).toBeVisible();
-  await page.getByLabel("Your answer", { exact: true }).fill("carefully");
-  await page.getByRole("button", { name: "Check Answer", exact: true }).click();
-  await expect(page.getByRole("alert")).toContainText("unscored");
-  await expect(page.getByLabel("Your answer", { exact: true })).toHaveValue(
-    "carefully",
-  );
-  await expect(
-    page.getByRole("heading", { name: "Incorrect · 0/1", exact: true }),
-  ).toHaveCount(0);
   await page
-    .getByRole("button", { name: "Retry grading", exact: true })
+    .getByLabel("Your answer", {
+      exact: true,
+    })
+    .fill("carefully");
+  await page
+    .getByRole("button", {
+      name: "Check Answer",
+      exact: true,
+    })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Correct · 1/1", exact: true }),
+    page.locator("#practice-content").getByRole("alert"),
+  ).toContainText("unscored");
+  await expect(
+    page.getByLabel("Your answer", {
+      exact: true,
+    }),
+  ).toHaveValue("carefully");
+  await expect(
+    page.getByRole("heading", {
+      name: "Incorrect · 0/1",
+      exact: true,
+    }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", {
+      name: "Retry grading",
+      exact: true,
+    })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Correct · 1/1",
+      exact: true,
+    }),
   ).toBeVisible();
   expect(mock.gradeCalls).toBe(2);
 });
-
 test("20-question practice waits for the complete set, opens the answer field and grades only after submission", async ({
   page,
 }) => {
-  const mock = await mockAPI(page, { delayedBatch: 1 });
+  const mock = await mockAPI(page, {
+    delayedBatch: 1,
+  });
   await start(page);
-  await page.getByRole("radio", { name: "20 questions", exact: true }).check();
   await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("radio", {
+      name: "20 questions",
+      exact: true,
+    })
+    .check();
+  await page
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(
-    page.getByText("Đã tạo 10/20 câu.", { exact: false }),
+    page.getByText("Đã tạo 10/20 câu.", {
+      exact: false,
+    }),
   ).toBeVisible();
   await expect(card(page)).toHaveCount(0);
   expect(mock.gradeCalls).toBe(0);
   await expect(card(page)).toBeVisible();
   await expect(
-    page.getByText("0/20 answered · 20 ready", { exact: true }),
+    page.getByText("0/20 answered · 20 ready", {
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(
-    page.getByText("chưa đạt kiểm định", { exact: false }),
+    page.getByText("chưa đạt kiểm định", {
+      exact: false,
+    }),
   ).toHaveCount(0);
-  await expect(page.getByLabel("Your answer", { exact: true })).toBeFocused();
+  await expect(
+    page.getByLabel("Your answer", {
+      exact: true,
+    }),
+  ).toBeFocused();
   expect(mock.generationCalls).toBe(2);
   expect(mock.gradeCalls).toBe(0);
   const initialId = await card(page).getAttribute("data-exercise-id");
   const first = [...mock.sessions.values()][0].questions[0];
   await page
-    .getByLabel("Your answer", { exact: true })
+    .getByLabel("Your answer", {
+      exact: true,
+    })
     .fill(first.referenceAnswers[0]);
-  await page.getByRole("button", { name: "Check Answer", exact: true }).click();
+  await page
+    .getByRole("button", {
+      name: "Check Answer",
+      exact: true,
+    })
+    .click();
   await expect(
-    page.getByRole("heading", { name: "Correct · 1/1", exact: true }),
+    page.getByRole("heading", {
+      name: "Correct · 1/1",
+      exact: true,
+    }),
   ).toBeVisible();
   expect(mock.gradeCalls).toBe(1);
   await page.reload();
   await expect(card(page)).toHaveAttribute("data-exercise-id", initialId!);
   await expect(
-    page.getByRole("heading", { name: "Correct · 1/1", exact: true }),
+    page.getByRole("heading", {
+      name: "Correct · 1/1",
+      exact: true,
+    }),
   ).toBeVisible();
   expect(mock.generationCalls).toBe(2);
   await page.screenshot({
@@ -394,7 +556,6 @@ test("20-question practice waits for the complete set, opens the answer field an
     fullPage: true,
   });
 });
-
 test("shows a required opening before submission while keeping the complete sentence key hidden", async ({
   page,
 }) => {
@@ -417,11 +578,18 @@ test("shows a required opening before submission while keeping the complete sent
     await route.fallback();
   });
   await start(page);
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Exercise type",
+      exact: true,
+    }),
+    "sentence_transformation",
+  );
   await page
-    .getByLabel("Exercise type", { exact: true })
-    .selectOption("sentence_transformation");
-  await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(card(page)).toBeVisible();
   const first = [...mock.sessions.values()][0].questions[0];
@@ -431,13 +599,17 @@ test("shows a required opening before submission while keeping the complete sent
     }),
   ).toBeVisible();
   await expect(
-    page.getByRole("heading", { name: "Reference answer", exact: true }),
+    page.getByRole("heading", {
+      name: "Reference answer",
+      exact: true,
+    }),
   ).toHaveCount(0);
   await expect(
-    card(page).getByText(first.referenceAnswers[0], { exact: true }),
+    card(page).getByText(first.referenceAnswers[0], {
+      exact: true,
+    }),
   ).toHaveCount(0);
 });
-
 test("renders the exact underlined source phrase and preserves it after reload", async ({
   page,
 }) => {
@@ -457,17 +629,22 @@ test("renders the exact underlined source phrase and preserves it after reload",
   });
   await start(page);
   await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(card(page).locator("u")).toHaveText("benefits to the economy");
   await expect(card(page).getByRole("note")).toHaveCount(0);
   await expect(
-    page.getByRole("heading", { name: "Reference answer", exact: true }),
+    page.getByRole("heading", {
+      name: "Reference answer",
+      exact: true,
+    }),
   ).toHaveCount(0);
   await page.reload();
   await expect(card(page).locator("u")).toHaveText("benefits to the economy");
 });
-
 test("identifies old questions with missing underlines and allows skipping without grading", async ({
   page,
 }) => {
@@ -484,30 +661,47 @@ test("identifies old questions with missing underlines and allows skipping witho
   });
   await start(page);
   await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(card(page).getByRole("note")).toContainText(
     "không cung cấp vị trí",
   );
   const id = await card(page).getAttribute("data-exercise-id");
   await page
-    .getByRole("button", { name: "Next Question", exact: true })
+    .getByRole("button", {
+      name: "Next Question",
+      exact: true,
+    })
     .click();
   await expect(card(page)).not.toHaveAttribute("data-exercise-id", id!);
   expect(mock.gradeCalls).toBe(0);
 });
-
 test("last question hides Next and the side panel finds skipped questions without losing drafts", async ({
   page,
 }) => {
   const mock = await mockAPI(page);
   await start(page);
-  await page.getByRole("radio", { name: "20 questions", exact: true }).check();
   await page
-    .getByLabel("Exercise type", { exact: true })
-    .selectOption("word_formation");
+    .getByRole("radio", {
+      name: "20 questions",
+      exact: true,
+    })
+    .check();
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Exercise type",
+      exact: true,
+    }),
+    "word_formation",
+  );
   await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(card(page)).toBeVisible();
   const navigator = page.getByRole("complementary", {
@@ -521,7 +715,9 @@ test("last question hides Next and the side panel finds skipped questions withou
       })
       .click();
     await page
-      .getByLabel("Your answer", { exact: true })
+      .getByLabel("Your answer", {
+        exact: true,
+      })
       .fill(`draft ${number}`);
     await expect(
       navigator.getByRole("button", {
@@ -531,17 +727,32 @@ test("last question hides Next and the side panel finds skipped questions withou
     ).toBeVisible();
   }
   await navigator
-    .getByRole("button", { name: "Câu 20 — Chưa trả lời", exact: true })
+    .getByRole("button", {
+      name: "Câu 20 — Chưa trả lời",
+      exact: true,
+    })
     .click();
-  await page.getByLabel("Your answer", { exact: true }).fill("last draft");
+  await page
+    .getByLabel("Your answer", {
+      exact: true,
+    })
+    .fill("last draft");
   await expect(
-    page.getByText("16/20 answered · 20 ready", { exact: true }),
+    page.getByText("16/20 answered · 20 ready", {
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Next Question", exact: true }),
+    page.getByRole("button", {
+      name: "Next Question",
+      exact: true,
+    }),
   ).toHaveCount(0);
   await expect(
-    navigator.getByRole("button", { name: "Câu 20 — Đã trả lời", exact: true }),
+    navigator.getByRole("button", {
+      name: "Câu 20 — Đã trả lời",
+      exact: true,
+    }),
   ).toHaveAttribute("aria-current", "step");
   for (let number = 16; number <= 19; number++)
     await expect(
@@ -551,11 +762,21 @@ test("last question hides Next and the side panel finds skipped questions withou
       }),
     ).toBeVisible();
   await navigator
-    .getByRole("button", { name: "Câu chưa làm tiếp theo", exact: true })
+    .getByRole("button", {
+      name: "Câu chưa làm tiếp theo",
+      exact: true,
+    })
     .click();
-  await expect(page.getByLabel("Your answer", { exact: true })).toHaveValue("");
   await expect(
-    page.getByRole("button", { name: "Next Question", exact: true }),
+    page.getByLabel("Your answer", {
+      exact: true,
+    }),
+  ).toHaveValue("");
+  await expect(
+    page.getByRole("button", {
+      name: "Next Question",
+      exact: true,
+    }),
   ).toBeVisible();
   await page.reload();
   await expect(
@@ -565,13 +786,21 @@ test("last question hides Next and the side panel finds skipped questions withou
     }),
   ).toHaveAttribute("aria-current", "step");
   await navigator
-    .getByRole("button", { name: "Câu 20 — Đã trả lời", exact: true })
+    .getByRole("button", {
+      name: "Câu 20 — Đã trả lời",
+      exact: true,
+    })
     .click();
-  await expect(page.getByLabel("Your answer", { exact: true })).toHaveValue(
-    "last draft",
-  );
   await expect(
-    page.getByRole("button", { name: "Next Question", exact: true }),
+    page.getByLabel("Your answer", {
+      exact: true,
+    }),
+  ).toHaveValue("last draft");
+  await expect(
+    page.getByRole("button", {
+      name: "Next Question",
+      exact: true,
+    }),
   ).toHaveCount(0);
   expect(mock.gradeCalls).toBe(0);
   expect(
@@ -584,39 +813,74 @@ test("last question hides Next and the side panel finds skipped questions withou
     fullPage: true,
   });
 });
-
 test("defaults and multi-select generate only selected categories with Education context and preserve configuration", async ({
   page,
 }) => {
   const mock = await mockAPI(page);
   await page.goto("/grammar");
   await expect(
-    page.getByRole("checkbox", { name: "All Grammar Types", exact: true }),
+    page.getByRole("checkbox", {
+      name: "All Grammar Types",
+      exact: true,
+    }),
   ).toBeChecked();
   await expect(
-    page.getByRole("radio", { name: "20 questions", exact: true }),
+    page.getByRole("radio", {
+      name: "20 questions",
+      exact: true,
+    }),
   ).toBeChecked();
-  await expect(page.getByLabel("IELTS Topic", { exact: true })).toHaveValue(
+  await expectSelected(
+    page.getByRole("combobox", {
+      name: "IELTS Topic",
+      exact: true,
+    }),
     "all",
   );
-  await expect(page.getByLabel("Difficulty", { exact: true })).toHaveValue(
+  await expectSelected(
+    page.getByRole("combobox", {
+      name: "Difficulty",
+      exact: true,
+    }),
     "B2",
   );
-  await expect(page.getByLabel("Exercise type", { exact: true })).toHaveValue(
+  await expectSelected(
+    page.getByRole("combobox", {
+      name: "Exercise type",
+      exact: true,
+    }),
     "mixed",
   );
-  await page.getByRole("checkbox", { name: "Tenses", exact: true }).check();
   await page
-    .getByRole("checkbox", { name: "Conditionals", exact: true })
+    .getByRole("checkbox", {
+      name: "Tenses",
+      exact: true,
+    })
+    .check();
+  await page
+    .getByRole("checkbox", {
+      name: "Conditionals",
+      exact: true,
+    })
     .check();
   await expect(
-    page.getByRole("checkbox", { name: "All Grammar Types", exact: true }),
+    page.getByRole("checkbox", {
+      name: "All Grammar Types",
+      exact: true,
+    }),
   ).not.toBeChecked();
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "IELTS Topic",
+      exact: true,
+    }),
+    "education",
+  );
   await page
-    .getByLabel("IELTS Topic", { exact: true })
-    .selectOption("education");
-  await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(card(page)).toBeVisible();
   const s = [...mock.sessions.values()][0];
@@ -630,83 +894,149 @@ test("defaults and multi-select generate only selected categories with Education
   ).toBeGreaterThanOrEqual(4);
   await expect(card(page).getByText(/Education/)).toBeVisible();
   await page
-    .getByRole("button", { name: "Tạo bài luyện mới", exact: true })
+    .getByRole("button", {
+      name: "Tạo bài luyện mới",
+      exact: true,
+    })
     .click();
   await page
-    .getByRole("button", { name: "Remove Conditionals", exact: true })
+    .getByRole("button", {
+      name: "Remove Conditionals",
+      exact: true,
+    })
     .click();
   await expect(
-    page.getByRole("checkbox", { name: "Conditionals", exact: true }),
+    page.getByRole("checkbox", {
+      name: "Conditionals",
+      exact: true,
+    }),
   ).not.toBeChecked();
   await page
-    .getByRole("checkbox", { name: "All Grammar Types", exact: true })
+    .getByRole("checkbox", {
+      name: "All Grammar Types",
+      exact: true,
+    })
     .check();
   await expect(
-    page.getByRole("checkbox", { name: "Tenses", exact: true }),
+    page.getByRole("checkbox", {
+      name: "Tenses",
+      exact: true,
+    }),
   ).not.toBeChecked();
 });
-
 test("reordering tokens and typed draft survive direct navigation and refresh", async ({
   page,
 }) => {
   await mockAPI(page);
   await page.goto("/grammar");
-  await page.getByRole("radio", { name: "10 questions", exact: true }).check();
   await page
-    .getByLabel("Exercise type", { exact: true })
-    .selectOption("sentence_reordering");
+    .getByRole("radio", {
+      name: "10 questions",
+      exact: true,
+    })
+    .check();
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Exercise type",
+      exact: true,
+    }),
+    "sentence_reordering",
+  );
   await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(
-    page.getByLabel("Words to arrange", { exact: true }),
+    page.getByLabel("Words to arrange", {
+      exact: true,
+    }),
   ).toBeVisible();
   const token = page
-    .getByLabel("Words to arrange", { exact: true })
+    .getByLabel("Words to arrange", {
+      exact: true,
+    })
     .getByRole("button")
     .first();
   const text = await token.innerText();
   await token.click();
-  await expect(page.getByLabel("Your answer", { exact: true })).toHaveValue(
-    text,
-  );
+  await expect(
+    page.getByLabel("Your answer", {
+      exact: true,
+    }),
+  ).toHaveValue(text);
   await page
-    .getByRole("button", { name: "Next Question", exact: true })
+    .getByRole("button", {
+      name: "Next Question",
+      exact: true,
+    })
     .click();
   await page
-    .getByRole("button", { name: "Previous Question", exact: true })
+    .getByRole("button", {
+      name: "Previous Question",
+      exact: true,
+    })
     .click();
-  await expect(page.getByLabel("Your answer", { exact: true })).toHaveValue(
-    text,
-  );
+  await expect(
+    page.getByLabel("Your answer", {
+      exact: true,
+    }),
+  ).toHaveValue(text);
   await page.reload();
-  await expect(page.getByLabel("Your answer", { exact: true })).toHaveValue(
-    text,
-  );
+  await expect(
+    page.getByLabel("Your answer", {
+      exact: true,
+    }),
+  ).toHaveValue(text);
 });
-
 test("results aggregate category scores and retry only incorrect or unanswered questions while retaining earlier rounds", async ({
   page,
 }) => {
   const mock = await mockAPI(page);
   await start(page);
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Exercise type",
+      exact: true,
+    }),
+    "word_formation",
+  );
   await page
-    .getByLabel("Exercise type", { exact: true })
-    .selectOption("word_formation");
-  await page
-    .getByRole("button", { name: "Generate Practice", exact: true })
+    .getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    })
     .click();
   await expect(card(page)).toBeVisible();
   await page
-    .getByLabel("Your answer", { exact: true })
+    .getByLabel("Your answer", {
+      exact: true,
+    })
     .fill("valid alternative");
-  await page.getByRole("button", { name: "Check Answer", exact: true }).click();
+  await page
+    .getByRole("button", {
+      name: "Check Answer",
+      exact: true,
+    })
+    .click();
   await expect(
-    page.getByRole("heading", { name: "Correct · 1/1", exact: true }),
+    page.getByRole("heading", {
+      name: "Correct · 1/1",
+      exact: true,
+    }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "View Results", exact: true }).click();
+  await page
+    .getByRole("button", {
+      name: "View Results",
+      exact: true,
+    })
+    .click();
   await expect(
-    page.getByRole("button", { name: "Tiếp tục làm bài", exact: true }),
+    page.getByRole("button", {
+      name: "Tiếp tục làm bài",
+      exact: true,
+    }),
   ).toBeVisible();
   expect(
     await page.evaluate(
@@ -718,7 +1048,10 @@ test("results aggregate category scores and retry only incorrect or unanswered q
     fullPage: true,
   });
   await expect(
-    page.getByRole("heading", { name: "Practice Results", exact: true }),
+    page.getByRole("heading", {
+      name: "Practice Results",
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(
     page.getByRole("heading", {
@@ -727,21 +1060,31 @@ test("results aggregate category scores and retry only incorrect or unanswered q
     }),
   ).toBeVisible();
   await expect(
-    page.getByText("1/1 điểm · 100%", { exact: true }),
+    page.getByText("1/1 điểm · 100%", {
+      exact: true,
+    }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "Retry Incorrect Questions (9)", exact: true })
+    .getByRole("button", {
+      name: "Retry Incorrect Questions (9)",
+      exact: true,
+    })
     .click();
   const navigator = page.getByRole("complementary", {
     name: "Điều hướng câu hỏi",
   });
   await expect(
     navigator
-      .getByRole("navigation", { name: "Chọn câu hỏi" })
+      .getByRole("navigation", {
+        name: "Chọn câu hỏi",
+      })
       .getByRole("button"),
   ).toHaveCount(9);
   await expect(
-    navigator.getByRole("button", { name: "Câu 1 — Đã trả lời", exact: true }),
+    navigator.getByRole("button", {
+      name: "Câu 1 — Đã trả lời",
+      exact: true,
+    }),
   ).toHaveCount(0);
   await expect(
     navigator.getByRole("button", {
@@ -752,37 +1095,72 @@ test("results aggregate category scores and retry only incorrect or unanswered q
   await page.reload();
   await expect(
     navigator
-      .getByRole("navigation", { name: "Chọn câu hỏi" })
+      .getByRole("navigation", {
+        name: "Chọn câu hỏi",
+      })
       .getByRole("button"),
   ).toHaveCount(9);
-  await page.getByRole("button", { name: "View Results", exact: true }).click();
+  await page
+    .getByRole("button", {
+      name: "View Results",
+      exact: true,
+    })
+    .click();
   await expect(
-    page.getByText("Các lượt làm trước (1)", { exact: true }),
+    page.getByText("Các lượt làm trước (1)", {
+      exact: true,
+    }),
   ).toBeVisible();
   expect(mock.gradeCalls).toBe(1);
 });
-
 test("CEFR selection restricts advanced categories and subtopics before generation", async ({
   page,
 }) => {
   await page.goto("/grammar");
-  await page.getByLabel("Difficulty", { exact: true }).selectOption("A2");
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Difficulty",
+      exact: true,
+    }),
+    "A2",
+  );
   await page.screenshot({
     path: `test-results/reui-configuration-${test.info().project.name}.png`,
     fullPage: true,
   });
   await expect(
-    page.getByRole("checkbox", { name: "Inversion & Emphasis", exact: true }),
+    page.getByRole("checkbox", {
+      name: "Inversion & Emphasis",
+      exact: true,
+    }),
   ).toBeDisabled();
   await page
-    .getByRole("checkbox", { name: "Conditionals", exact: true })
+    .getByRole("checkbox", {
+      name: "Conditionals",
+      exact: true,
+    })
     .check();
-  const subtopics = page.getByLabel("Conditionals subtopic", { exact: true });
-  await expect(subtopics.locator("option")).toHaveCount(2);
-  await expect(subtopics.locator("option").last()).toHaveText("Zero and first");
-  await page.getByLabel("Difficulty", { exact: true }).selectOption("C1");
+  const subtopics = page.getByRole("combobox", {
+    name: "Conditionals subtopic",
+    exact: true,
+  });
+  await subtopics.click();
+  await expect(page.getByRole("option")).toHaveCount(2);
+  await expect(page.getByRole("option").last()).toHaveText("Zero and first");
+  await page.keyboard.press("Escape");
+  await selectValue(
+    page.getByRole("combobox", {
+      name: "Difficulty",
+      exact: true,
+    }),
+    "C1",
+  );
   await expect(
-    page.getByRole("checkbox", { name: "Inversion & Emphasis", exact: true }),
+    page.getByRole("checkbox", {
+      name: "Inversion & Emphasis",
+      exact: true,
+    }),
   ).toBeEnabled();
-  await expect(subtopics.locator("option")).toHaveCount(5);
+  await subtopics.click();
+  await expect(page.getByRole("option")).toHaveCount(5);
 });

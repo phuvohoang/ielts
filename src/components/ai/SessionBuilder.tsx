@@ -1,5 +1,10 @@
+import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
+import { Heading as UIHeading } from "../astryx/typography";
+import { VStack } from "@astryxdesign/core/VStack";
+import { Input } from "../ui/input";
+import { Text } from "../astryx/typography";
 import { NativeSelect } from "../ui/native-select";
-import { Badge } from "../reui/badge";
+import { Badge } from "../astryx/feedback";
 import { PracticePanel } from "../practice/PracticePanel";
 import { Button } from "../ui/button";
 import {
@@ -54,68 +59,58 @@ export function SessionBuilder({
       accessory={<Badge variant="outline">Grammar · A2–C1</Badge>}
       aria-labelledby="builder-title"
     >
-      <div className="builder-layout">
-        <div className="builder-topic-section">
+      <VStack className="builder-layout">
+        <VStack className="builder-topic-section">
           <fieldset disabled={creating}>
             <legend>Grammar Types</legend>
-            <p className="configuration-summary">
+            <Text className="configuration-summary" as="p">
               All includes grammar appropriate for {settings.difficulty}.
               Advanced categories become available at B1/B2.
-            </p>
-            <label className="topic-all">
-              <input
-                type="checkbox"
-                checked={all}
-                onChange={(e) =>
-                  e.target.checked
-                    ? selectTopics(["all"])
-                    : setSettings({
-                        ...settings,
-                        topics: [],
-                        subtopics: {},
-                        exerciseType: "mixed",
-                      })
-                }
-              />{" "}
-              All Grammar Types
-            </label>
-            <div className="grammar-type-grid">
+            </Text>
+            <Input
+              type="checkbox"
+              checked={all}
+              onChange={(e) =>
+                e.target.checked
+                  ? selectTopics(["all"])
+                  : setSettings({
+                      ...settings,
+                      topics: [],
+                      subtopics: {},
+                      exerciseType: "mixed",
+                    })
+              }
+              aria-label={"All Grammar Types"}
+              showLabel
+            />
+            <VStack className="grammar-type-grid">
               {topics.map((topic) => (
-                <label
-                  key={topic.topicId}
-                  title={
-                    topic.supportedLevels.includes(settings.difficulty)
-                      ? topic.description
-                      : `Available from ${topic.supportedLevels[0]}`
+                <Input
+                  type="checkbox"
+                  disabled={
+                    !topic.supportedLevels.includes(settings.difficulty)
                   }
-                >
-                  <input
-                    type="checkbox"
-                    disabled={
-                      !topic.supportedLevels.includes(settings.difficulty)
-                    }
-                    checked={!all && settings.topics.includes(topic.topicId)}
-                    onChange={(e) =>
-                      selectTopics(
-                        e.target.checked
-                          ? [...(all ? [] : settings.topics), topic.topicId]
-                          : settings.topics.filter(
-                              (id) => id !== topic.topicId,
-                            ),
-                      )
-                    }
-                  />
-                  <span>{topic.displayName}</span>
-                </label>
+                  checked={!all && settings.topics.includes(topic.topicId)}
+                  onChange={(e) =>
+                    selectTopics(
+                      e.target.checked
+                        ? [...(all ? [] : settings.topics), topic.topicId]
+                        : settings.topics.filter((id) => id !== topic.topicId),
+                    )
+                  }
+                  aria-label={topic.displayName}
+                  showLabel
+                  key={topic.topicId}
+                />
               ))}
-            </div>
+            </VStack>
           </fieldset>
-          <div className="grammar-chips" aria-label="Selected grammar types">
+          <VStack className="grammar-chips" aria-label="Selected grammar types">
             {all ? (
-              <span>All Grammar Types</span>
+              <Text type="inherit">All Grammar Types</Text>
             ) : (
               selected.map((t) => (
-                <button
+                <Button
                   type="button"
                   key={t.topicId}
                   aria-label={`Remove ${t.displayName}`}
@@ -127,22 +122,24 @@ export function SessionBuilder({
                   }
                 >
                   {t.displayName} ×
-                </button>
+                </Button>
               ))
             )}
-          </div>
-        </div>
-        <div className="builder-options">
-          <div className="builder-section-heading">
-            <span className="eyebrow">TUỲ CHỈNH BÀI LUYỆN</span>
-            <h3>Luyện theo cách của bạn</h3>
-          </div>
+          </VStack>
+        </VStack>
+        <VStack className="builder-options">
+          <VStack className="builder-section-heading">
+            <Text className="eyebrow" type="inherit">
+              TUỲ CHỈNH BÀI LUYỆN
+            </Text>
+            <UIHeading level={3}>Luyện theo cách của bạn</UIHeading>
+          </VStack>
           {!all && (
-            <div className="builder-controls">
+            <VStack className="builder-controls">
               {selected
                 .filter((t) => t.subtopics?.length)
                 .map((t) => (
-                  <label key={t.topicId}>
+                  <VStack key={t.topicId}>
                     {t.displayName} — Subtopic
                     <NativeSelect
                       aria-label={`${t.displayName} subtopic`}
@@ -163,19 +160,22 @@ export function SessionBuilder({
                         <option key={sub}>{sub}</option>
                       ))}
                     </NativeSelect>
-                  </label>
+                  </VStack>
                 ))}
-            </div>
+            </VStack>
           )}
-          <div className="builder-controls">
-            <label>
+          <VStack className="builder-controls">
+            <VStack>
               IELTS Topic
               <NativeSelect
                 aria-label="IELTS Topic"
                 disabled={creating}
                 value={settings.ieltsTopic ?? "all"}
                 onChange={(e) =>
-                  setSettings({ ...settings, ieltsTopic: e.target.value })
+                  setSettings({
+                    ...settings,
+                    ieltsTopic: e.target.value,
+                  })
                 }
               >
                 <option value="all">All Topics</option>
@@ -185,8 +185,8 @@ export function SessionBuilder({
                   </option>
                 ))}
               </NativeSelect>
-            </label>
-            <label>
+            </VStack>
+            <VStack>
               Difficulty
               <NativeSelect
                 aria-label="Difficulty"
@@ -235,8 +235,8 @@ export function SessionBuilder({
                     </option>
                   ))}
               </NativeSelect>
-            </label>
-            <label>
+            </VStack>
+            <VStack>
               Exercise Format
               <NativeSelect
                 aria-label="Exercise type"
@@ -267,8 +267,8 @@ export function SessionBuilder({
                     </option>
                   ))}
               </NativeSelect>
-            </label>
-            <label>
+            </VStack>
+            <VStack>
               Feedback mode
               <NativeSelect
                 aria-label="Feedback mode"
@@ -284,40 +284,45 @@ export function SessionBuilder({
                 <option value="instant">Instant Feedback</option>
                 <option value="exam">Exam Mode</option>
               </NativeSelect>
-            </label>
-          </div>
-          <fieldset className="question-count" disabled={creating}>
-            <legend>Number of Questions</legend>
-            <div className="count-segments">
-              {([10, 20, 50] as const).map((n) => (
-                <label key={n}>
-                  <input
-                    type="radio"
-                    name="question-count"
-                    aria-label={`${n} questions`}
-                    checked={settings.questionCount === n}
-                    onChange={() =>
-                      setSettings({ ...settings, questionCount: n })
-                    }
-                  />
-                  <span>{n}</span>
-                </label>
-              ))}
-            </div>
-          </fieldset>
-        </div>
-      </div>
-      <div className="builder-footer">
-        <div className="builder-summary">
-          <span className="eyebrow">BÀI LUYỆN CỦA BẠN</span>
-          <p
+            </VStack>
+          </VStack>
+          <RadioList
+            label="Number of Questions"
+            orientation="horizontal"
+            value={String(settings.questionCount)}
+            isDisabled={creating}
+            onChange={(value) =>
+              setSettings({
+                ...settings,
+                questionCount: Number(value) as 10 | 20 | 50,
+              })
+            }
+          >
+            {([10, 20, 50] as const).map((n) => (
+              <RadioListItem
+                key={n}
+                value={String(n)}
+                label={String(n)}
+                aria-label={`${n} questions`}
+              />
+            ))}
+          </RadioList>
+        </VStack>
+      </VStack>
+      <VStack className="builder-footer">
+        <VStack className="builder-summary">
+          <Text className="eyebrow" type="inherit">
+            BÀI LUYỆN CỦA BẠN
+          </Text>
+          <Text
             className="configuration-summary"
             aria-label="Configuration summary"
+            as="p"
           >
             {summary}
-          </p>
+          </Text>
           <small>Đáp án chỉ mở sau khi nộp chấm.</small>
-        </div>
+        </VStack>
         <Button
           type="button"
           onClick={onGenerate}
@@ -336,7 +341,7 @@ export function SessionBuilder({
             New Session
           </Button>
         )}
-      </div>
+      </VStack>
     </PracticePanel>
   );
 }

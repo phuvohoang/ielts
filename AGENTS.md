@@ -1,32 +1,46 @@
 # IELTS project instructions
 
-## Preserve the existing app
+## Preserve the learning application
 
-- Keep Inter (matching the user-selected Margin Finance reference), the neutral white/black palette, Vietnamese learner flows and responsive layout unless the user requests a redesign.
-- Preserve practice sessions, drafts, results, review history, AI routes and server-side answer/key privacy.
-- ReUI is installed as development tooling. Existing components are not automatically ReUI components: read their actual API before changing them. The installed Button uses the Radix Vega size/variant API.
-- Prefer incremental, requested UI changes. Do not replace the app shell, run shadcn init, overwrite components, or inject a new global theme merely to install tooling.
-- Compatibility rules above take priority over vendor defaults below when preserving existing code. User requirements take priority over both.
+- The user requested a complete Astryx UI migration. Astryx is the active design system; existing ReUI/shadcn source is retained only as unused reference/tooling.
+- Keep Inter, a neutral light palette, Vietnamese learner flows and responsive layouts unless the user requests another design.
+- Preserve routes, API requests, answer/key privacy, IndexedDB data, practice sessions, drafts, scoring, results, review history and JSON/CSV/backup compatibility.
+- Use the shared Astryx adapters in `src/components/ui` for existing form handlers and native refs. They render real Astryx controls. New controls may use Astryx directly after reading their API.
+- `PracticePanel` uses Astryx Section/Stack/Heading. The shell uses AppShell/SideNav/TopNav/MobileNav. Keep text/form regions aligned and tables horizontally scrollable within their region.
+- Read the local CLI docs before using a component: `npx @astryxdesign/cli component <Name>`. Do not guess props from another library. Example: Astryx TextArea is exported as `TextArea` by the installed package even where a short CLI example calls it Textarea.
+- Themes live in `themes/ielts` and the CLI-managed app copy in `src/themes/ielts`. Use the theme editor for design changes, inspect its light/dark PNG previews, and keep `src/index.css` first in the entry module so cascade layers remain correct.
+- Validate with typecheck/build, relevant browser flows on desktop/mobile, unit tests, and `npx @astryxdesign/cli doctor --built dist`. Do not change the backend merely for UI work.
+- Keep credentials out of source and VITE variables. Do not modify global tooling or unrelated agent configuration when changing project UI.
 
-## ReUI integration
+<!-- ASTRYX:START -->
+Astryx v0.7.17 · 174 components
+CLI: run every command as `npx astryx <cmd>` (shown below as `astryx ...`).
 
-- Read `.agents/skills/reui/SKILL.md` for relevant UI work. The official bundle is pinned in its SOURCE.json.
-- Stock shadcn and the @reui registry both use **Radix Vega**. ReUI MCP uses the same style query. Read Radix APIs, not Base UI APIs.
-- Use free components/examples unless the user explicitly authorizes premium assets. Never commit a license/token or put one in a VITE variable.
-- Use the central semantic tokens in src/index.css. Do not reintroduce legacy CSS, a Nunito font override, or per-component height/padding overrides. Practice surfaces use ReUI Frame; the floating Sidebar and inset content shell match Margin Finance.
-- MCP configuration is project-scoped in `.codex/config.toml`; authentication/restart is separate. Installing or updating the skill must not modify global Codex or unrelated agent configurations without an explicit request.
+SETUP (once, in app entry e.g. main.tsx) — without these, components render unstyled:
+  import "@astryxdesign/core/reset.css";
+  import "@astryxdesign/core/astryx.css";
 
-<!-- BEGIN:reui-agent-rules -->
-## ReUI design rules (every UI edit, follow-ups included)
+WORKFLOW — start every page from a template, never from scratch:
+1. `astryx build "<idea>"` — names the template to scaffold from and the parts it lacks.
+2. `astryx template <name> <path>` — scaffold it; keep its frame, gap and padding; replace the content.
+3. `astryx component <Name>` to read props before using one; `astryx template <Block>` prints a block example to read for a part it lacks. Astryx names differ from other libraries: buttons, badges, tokens and tabs take their text in `label` (Text, Heading and Link take children), booleans start with `is` or `has` (`isOpen`, `isDisabled`), and every input takes `value` and `onChange`.
+Changing an existing page? Keep it: skip step 2 and add components inside its sections; read a block example when it helps.
+Before you deliver a build, run `astryx doctor --built <dir>`; don't deliver it if it fails.
 
-This project uses an existing design system: ReUI on shadcn/ui. Keep its look. Generic frontend advice (vary fonts or themes, gradients, page-load or staggered reveals, "2-3 intentional motions", Framer Motion) does not apply here, and other design skills lose where they disagree.
+RULES:
+- No <div> — components handle all layout and spacing.
+- Read `astryx docs layout` before changing a template's frame.
+- Dense data = rows (Table, List/Item), not Card-wrapped lists. Badge = counts only.
+- Style with component props first, then Tailwind utilities backed by tokens. No raw hex/px.
+- THEMES: palettes and custom colors go through the theme, never :root overrides; so does a denser or roomier app (`editor set <name> spacing tight`), never gap and padding changes page by page. A change to one kind of part (the sidebar, its selected item, the gaps in a form) is a theme change too, not props on one page: `editor how "<ask>"` names the `set … --on <part>` line. No app yet: `astryx experimental theme preview app <dir>` makes a starter app that shows the theme. To make or change a theme (colors, fonts, corners, spacing, a look from a picture), prefer the experimental theme editor over hand-written theme files: `astryx experimental theme editor new <name> --like neutral`, then `editor set <name> <thing> <value>` or `editor how "<what you want>"`; wire it with `astryx theme add <name>`; after each change look at it with `astryx experimental theme editor show <name> --png` (takes pictures of real components) and open the PNGs it writes; a theme change is not done until you have looked at the pictures. In code, extend an imported theme to customize it; `theme eject <slug>` only forks source. See `astryx docs theme`.
+- SELF-CHECK: re-read the file; replace any style={{…}}, raw <div>/<span>, imported .css/@apply, or hardcoded/arbitrary value (bg-[#fff], p-[13px]) with the component or a token-backed utility.
 
-1. Use installed components first (`components/ui`, `components/reui`): tables `data-grid`, filtering `filters`, boards `kanban`, modals `Dialog` or `AlertDialog`, toasts `sonner`. Never set height, radius, padding, shadow or motion on them; use `size`, `variant`, `spacing`.
-2. Color: semantic tokens. State: `<Badge variant="success-light">` from `@/components/reui/badge` at default size, or Alert variants. Raw palette only for categorical identity, with its `dark:` pair.
-3. Spacing: `gap-*` on the parent: `gap-1` to `gap-2` in a row, `gap-3` to `gap-4` between groups, `gap-6` to `gap-8` between sections. Type: `text-sm` body, `text-xs` meta, nothing smaller; never resize FrameTitle or CardTitle.
-4. Motion: installed parts already animate; never retime them. Yours: hover `transition-colors`; reveal `duration-200 ease-[cubic-bezier(0.22,1,0.36,1)]`; transform and opacity only; never `transition-all`, bounce, or a stagger on table rows or lists of 20+; at most 1 entrance per view; `MotionConfig reducedMotion="user"` plus `motion-reduce:`.
-5. Every data region: empty state with an action, `Skeleton` loading, inline error with Retry.
-6. Before UI code, write the plan from `.agents/skills/reui/SKILL.md` in your reply. Before you finish, run its self-check on the files you changed and fix every hit (2 rounds at most). Full rules: `.agents/skills/reui/SKILL.md`. If that folder is missing, call the `reui` MCP tool `get_agent_skill`.
-
-Managed by the ReUI installer. Edits between the markers are replaced on the next run.
-<!-- END:reui-agent-rules -->
+`astryx help` lists every command. Key ones beyond the workflow:
+  search "<query>"   find any component / hook / doc / template
+  discover <words>   integrations you could add
+  docs <topic>       getting-started, principles, tokens, theme … (`astryx docs` lists all)
+  docs cli           commands and API reference
+  docs authoring     build an integration package, and every field it holds
+  upgrade --from <old version> --apply   run after a dependency bump
+To remove this block, run `astryx init --remove-agents`, which removes it from the agent files at the project root and in the folder you run it in; from any other file it leaves, delete everything from ASTRYX:START to ASTRYX:END.
+<!-- ASTRYX:END -->

@@ -1,58 +1,54 @@
 import { forwardRef, type HTMLAttributes, type ReactNode } from "react";
-import {
-  Frame,
-  FrameHeader,
-  FrameTitle,
-  FrameDescription,
-  FramePanel,
-} from "../reui/frame";
-import { Skeleton } from "../ui/skeleton";
-import { cn } from "../../lib/utils";
-
+import { Section } from "@astryxdesign/core/Section";
+import { VStack } from "@astryxdesign/core/VStack";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Heading } from "../astryx/typography";
+import { Text } from "../astryx/typography";
+import { Skeleton } from "@astryxdesign/core/Skeleton";
 type Props = HTMLAttributes<HTMLDivElement> & {
   description?: ReactNode;
   accessory?: ReactNode;
   titleId?: string;
 };
-/** One official Frame composition shared by every practice surface. */
 export const PracticePanel = forwardRef<HTMLDivElement, Props>(
   function PracticePanel(
-    { children, className, title, description, accessory, titleId, ...props },
+    { children, title, description, accessory, titleId, className, ...props },
     ref,
   ) {
     return (
-      <Frame
-        ref={ref}
-        spacing="default"
-        dense
-        className={cn(
-          "practice-panel [--frame-radius:var(--radius-lg)]",
-          className,
-        )}
-        role={
-          props["aria-label"] || props["aria-labelledby"] ? "region" : undefined
-        }
+      <Section
         {...props}
+        ref={ref}
+        variant="transparent"
+        className={["practice-panel", className].filter(Boolean).join(" ")}
+        role={
+          props.role ??
+          (props["aria-label"] || props["aria-labelledby"]
+            ? "region"
+            : undefined)
+        }
       >
-        {title && (
-          <FrameHeader>
-            <div className="frame-heading-row">
-              <div>
-                <FrameTitle role="heading" aria-level={2} id={titleId}>
+        <VStack gap={4}>
+          {title && (
+            <HStack gap={3} justify="between" wrap="wrap">
+              <VStack gap={1}>
+                <Heading level={2} id={titleId}>
                   {title}
-                </FrameTitle>
+                </Heading>
                 {description && (
-                  <FrameDescription>{description}</FrameDescription>
+                  <Text as="p" color="secondary">
+                    {description}
+                  </Text>
                 )}
-              </div>
+              </VStack>
               {accessory}
-            </div>
-          </FrameHeader>
-        )}
-        <FramePanel>
-          <div className="practice-panel-body">{children}</div>
-        </FramePanel>
-      </Frame>
+            </HStack>
+          )}
+          <VStack gap={4} className="practice-panel-body">
+            {children}
+          </VStack>
+        </VStack>
+      </Section>
     );
   },
 );
@@ -65,12 +61,11 @@ export function PracticeLoading({
 }) {
   return (
     <PracticePanel title={title} role="status" aria-busy="true">
-      <p>{children}</p>
-      <div className="loading-question" aria-hidden="true">
-        <Skeleton className="h-4 w-2/3 motion-reduce:animate-none" />
-        <Skeleton className="h-4 w-full motion-reduce:animate-none" />
-        <Skeleton className="h-28 w-full motion-reduce:animate-none" />
-      </div>
+      <Text as="p">{children}</Text>
+      <VStack gap={3} aria-hidden="true">
+        <Skeleton height="1em" width="65%" />
+        <Skeleton height="1em" />
+      </VStack>
     </PracticePanel>
   );
 }

@@ -1,3 +1,9 @@
+import { Progress } from "./ui/progress";
+import { Input } from "./ui/input";
+import { NativeSelect } from "./ui/native-select";
+import { Text } from "./astryx/typography";
+import { Heading as UIHeading } from "./astryx/typography";
+import { VStack } from "@astryxdesign/core/VStack";
 import { useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { ArrowRight, RotateCcw } from "lucide-react";
@@ -14,8 +20,10 @@ import {
 } from "../lib/recall";
 import { record } from "../lib/db";
 import { useLearning } from "../lib/store";
-
-type Round = { family: RecallFamily; feedback: RecallFeedback };
+type Round = {
+  family: RecallFamily;
+  feedback: RecallFeedback;
+};
 export function FamilyRecall() {
   const [params] = useSearchParams();
   const selected = families.find((f) => f.id === params.get("family"));
@@ -66,7 +74,13 @@ export function FamilyRecall() {
       });
       await refresh();
       setFeedback(graded);
-      setRounds((old) => [...old, { family, feedback: graded }]);
+      setRounds((old) => [
+        ...old,
+        {
+          family,
+          feedback: graded,
+        },
+      ]);
     } catch {
       setError("Your answers could not be saved. Please try again.");
     } finally {
@@ -87,74 +101,87 @@ export function FamilyRecall() {
   );
   return (
     <>
-      <div className="heading">
-        <div className="eyebrow">WORD FAMILIES · ACTIVE RECALL</div>
-        <h1>Build the whole family.</h1>
-        <p>
+      <VStack className="heading">
+        <VStack className="eyebrow">WORD FAMILIES · ACTIVE RECALL</VStack>
+        <UIHeading level={1}>Build the whole family.</UIHeading>
+        <Text as="p">
           Type the noun, adjective, adverb and verb from memory. No answer
           choices.
-        </p>
-      </div>
+        </Text>
+      </VStack>
       {!started ? (
         <section className="panel">
-          <h2>Recall before you reveal.</h2>
-          <p>
+          <UIHeading level={2}>Recall before you reveal.</UIHeading>
+          <Text as="p">
             You’ll see a Vietnamese meaning and a topic. Fill all four word
             classes. Use commas for multiple forms, and type <strong>—</strong>{" "}
             or <strong>none</strong> when no common form is taught.
-          </p>
-          <div className="filter-grid">
-            <label className="field">
+          </Text>
+          <VStack className="filter-grid">
+            <VStack className="field">
               Topic
-              <select value={topic} onChange={(e) => setTopic(e.target.value)}>
+              <NativeSelect
+                value={topic}
+                onChange={(e) => setTopic(e.target.value)}
+                aria-label={"Topic"}
+              >
                 <option value="all">All topics</option>
                 {[...new Set(families.map((f) => f.topic))].map((t) => (
                   <option key={t}>{t}</option>
                 ))}
-              </select>
-            </label>
-            <label className="field">
+              </NativeSelect>
+            </VStack>
+            <VStack className="field">
               Families per session
-              <select value={size} onChange={(e) => setSize(e.target.value)}>
+              <NativeSelect
+                value={size}
+                onChange={(e) => setSize(e.target.value)}
+                aria-label={"Families per session"}
+              >
                 {["5", "10", "25"].map((n) => (
                   <option key={n}>{n}</option>
                 ))}
-              </select>
-            </label>
-            <label className="field">
+              </NativeSelect>
+            </VStack>
+            <VStack className="field">
               Recall goal
-              <select
+              <NativeSelect
                 value={allForms ? "all" : "one"}
                 onChange={(e) => setAllForms(e.target.value === "all")}
+                aria-label={"Recall goal"}
               >
                 <option value="all">All taught forms · harder</option>
                 <option value="one">One valid form per class</option>
-              </select>
-            </label>
-          </div>
+              </NativeSelect>
+            </VStack>
+          </VStack>
           <Button onClick={() => start()}>
             Start word-family recall <ArrowRight size={16} />
           </Button>
         </section>
       ) : family ? (
         <section className="panel recall-card">
-          <div className="section-heading">
-            <span className="badge">
+          <VStack className="section-heading">
+            <Text className="badge" type="inherit">
               {family.topic} · {family.cefr}
-            </span>
-            <span className="muted">
+            </Text>
+            <Text className="muted" type="inherit">
               Family {index + 1} / {queue.length}
-            </span>
-          </div>
-          <progress value={index} max={queue.length} />
-          <p className="eyebrow recall-cue-label">VIETNAMESE MEANING</p>
-          <h2 lang="vi">{family.meaning}</h2>
-          <p className="muted">
+            </Text>
+          </VStack>
+          <Progress value={index} max={queue.length} />
+          <Text className="eyebrow recall-cue-label" as="p">
+            VIETNAMESE MEANING
+          </Text>
+          <UIHeading lang="vi" level={2}>
+            {family.meaning}
+          </UIHeading>
+          <Text className="muted" as="p">
             {allForms
               ? "Recall every form taught in the library."
               : "Recall at least one valid form per class."}{" "}
             Separate words with commas. Type “none” if no common form is taught.
-          </p>
+          </Text>
           {!feedback && (
             <Button
               variant="ghost"
@@ -170,21 +197,22 @@ export function FamilyRecall() {
               void submit();
             }}
           >
-            <div className="recall-grid">
+            <VStack className="recall-grid">
               {wordClasses.map((part, i) => (
-                <div
+                <VStack
                   className={`recall-field ${feedback?.[part].result ?? ""}`}
                   key={part}
                 >
-                  <label className="field">
-                    <span className="recall-class">
+                  <VStack className="field">
+                    <Text className="recall-class" type="inherit">
                       {part === "adjective"
                         ? "Adjective (adj)"
                         : part === "adverb"
                           ? "Adverb (adv)"
                           : part[0].toUpperCase() + part.slice(1)}
-                    </span>
-                    <input
+                    </Text>
+                    <Input
+                      aria-label={part}
                       ref={i === 0 ? firstInput : undefined}
                       autoFocus={i === 0}
                       autoComplete="off"
@@ -201,9 +229,9 @@ export function FamilyRecall() {
                       }
                       placeholder="Recall from memory…"
                     />
-                  </label>
+                  </VStack>
                   {feedback && (
-                    <div className="recall-answer" role="status">
+                    <VStack className="recall-answer" role="status">
                       <strong>
                         {feedback[part].result === "correct"
                           ? "✓ Recalled"
@@ -211,27 +239,29 @@ export function FamilyRecall() {
                             ? "Check an unlisted form"
                             : "Keep practising"}
                       </strong>
-                      <p>
+                      <Text as="p">
                         Study forms:{" "}
-                        <span>
+                        <Text type="inherit">
                           {feedback[part].expected.join(", ") ||
                             "No common form taught"}
-                        </span>
-                      </p>
+                        </Text>
+                      </Text>
                       {allForms && feedback[part].missing.length > 0 && (
-                        <p>Missing: {feedback[part].missing.join(", ")}</p>
+                        <Text as="p">
+                          Missing: {feedback[part].missing.join(", ")}
+                        </Text>
                       )}
                       {feedback[part].result === "review" && (
-                        <p>
+                        <Text as="p">
                           This word is outside the study list. Verify it before
                           marking it correct in your Error Bank.
-                        </p>
+                        </Text>
                       )}
-                    </div>
+                    </VStack>
                   )}
-                </div>
+                </VStack>
               ))}
-            </div>
+            </VStack>
             {!feedback && (
               <Button
                 type="submit"
@@ -243,10 +273,14 @@ export function FamilyRecall() {
               </Button>
             )}
           </form>
-          {error && <p role="alert">{error}</p>}
+          {error && (
+            <Text role="alert" as="p">
+              {error}
+            </Text>
+          )}
           {feedback && (
-            <div className="feedback">
-              <h3>
+            <VStack className="feedback">
+              <UIHeading level={3}>
                 {family.root} ·{" "}
                 {
                   wordClasses.filter(
@@ -254,10 +288,12 @@ export function FamilyRecall() {
                   ).length
                 }{" "}
                 / 4 word classes recalled
-              </h3>
-              <p>{family.examples[0]}</p>
+              </UIHeading>
+              <Text as="p">{family.examples[0]}</Text>
               {family.mistakes.slice(1).map((note) => (
-                <p key={note}>{note}</p>
+                <Text key={note} as="p">
+                  {note}
+                </Text>
               ))}
               <Button onClick={next}>
                 {index === queue.length - 1
@@ -265,7 +301,7 @@ export function FamilyRecall() {
                   : "Next family"}{" "}
                 <ArrowRight size={16} />
               </Button>
-            </div>
+            </VStack>
           )}
           <Button
             variant="ghost"
@@ -277,12 +313,12 @@ export function FamilyRecall() {
         </section>
       ) : (
         <section className="panel">
-          <h2>Recall session complete.</h2>
-          <p>
+          <UIHeading level={2}>Recall session complete.</UIHeading>
+          <Text as="p">
             {rounds.length} families attempted · {rounds.length - missed.length}{" "}
             fully recalled · {missed.length} to revisit
-          </p>
-          <div className="actions">
+          </Text>
+          <VStack className="actions">
             <Button
               disabled={!missed.length}
               onClick={() => start(missed.map((round) => round.family))}
@@ -295,7 +331,7 @@ export function FamilyRecall() {
             <Link className="button button-outline" to="/errors">
               Open Error Bank
             </Link>
-          </div>
+          </VStack>
         </section>
       )}
       <Link className="button button-ghost" to="/families">

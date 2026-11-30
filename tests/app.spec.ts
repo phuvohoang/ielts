@@ -6,7 +6,9 @@ test("four-skill workspace removes theory, lessons and gates and keeps mobile la
   page.on("pageerror", (e) => errors.push(e.message));
   await page.goto("/");
   await expect(
-    page.getByRole("heading", { name: "Hôm nay bạn muốn luyện gì?" }),
+    page.getByRole("heading", {
+      name: "Hôm nay bạn muốn luyện gì?",
+    }),
   ).toBeVisible();
   await expect(page.locator(".home-skill-link")).toHaveCount(4);
   await expect(
@@ -33,7 +35,10 @@ test("four-skill workspace removes theory, lessons and gates and keeps mobile la
   await page.goto("/learn/sentence-foundations-01");
   await expect(page).toHaveURL(/\/grammar$/);
   await expect(
-    page.getByRole("button", { name: "Generate Practice", exact: true }),
+    page.getByRole("button", {
+      name: "Generate Practice",
+      exact: true,
+    }),
   ).toBeEnabled();
   await expect(page.locator(".practice-theory,.practice-consent")).toHaveCount(
     0,
@@ -45,17 +50,25 @@ test("four-skill workspace removes theory, lessons and gates and keeps mobile la
     fullPage: true,
   });
 });
-
 test("setup selects and topic inputs share component height and a neutral theme", async ({
   page,
 }) => {
   for (const skill of ["listening", "reading", "writing"]) {
     await page.goto(`/${skill}`);
-    const level = page.getByLabel("Độ khó", { exact: true });
-    const topic = page.getByLabel("Chủ đề", { exact: true });
+    const level = page.getByRole("combobox", {
+      name: "Độ khó",
+      exact: true,
+    });
+    const topic = page.getByLabel("Chủ đề", {
+      exact: true,
+    });
     await expect(topic).toBeVisible();
-    const selectBox = await level.boundingBox();
-    const inputBox = await topic.boundingBox();
+    const selectBox = await level.evaluate((el) =>
+      el.parentElement!.getBoundingClientRect().toJSON(),
+    );
+    const inputBox = await topic.evaluate((el) =>
+      el.parentElement!.getBoundingClientRect().toJSON(),
+    );
     expect(selectBox).not.toBeNull();
     expect(inputBox).not.toBeNull();
     expect(Math.abs(selectBox!.height - inputBox!.height)).toBeLessThanOrEqual(
@@ -87,8 +100,7 @@ test("setup selects and topic inputs share component height and a neutral theme"
     });
   }
 });
-
-test("Margin shell supports sidebar collapse and an accessible mobile sheet", async ({
+test("Astryx shell supports sidebar collapse and an accessible mobile sheet", async ({
   page,
 }) => {
   await page.goto("/");
@@ -102,39 +114,58 @@ test("Margin shell supports sidebar collapse and an accessible mobile sheet", as
   expect(family).toContain("Inter");
   if (page.viewportSize()!.width < 768) {
     await toggle.click();
-    const sheet = page.getByRole("dialog", { name: "Sidebar", exact: true });
+    const sheet = page.getByRole("dialog", {
+      name: "Sidebar",
+      exact: true,
+    });
     await expect(sheet).toBeVisible();
     await page.keyboard.press("Tab");
     expect(
       await page.evaluate(
-        () => !!document.activeElement?.closest('[role="dialog"]'),
+        () => !!document.activeElement?.closest('dialog, [role="dialog"]'),
       ),
     ).toBe(true);
     await page.keyboard.press("Escape");
     await expect(sheet).toBeHidden();
     await toggle.click();
-    await sheet.getByRole("link", { name: "Nghe", exact: true }).click();
+    await sheet
+      .getByRole("link", {
+        name: "Nghe",
+        exact: true,
+      })
+      .click();
     await expect(sheet).toBeHidden();
     await expect(
-      page.getByRole("heading", { name: "Luyện nghe", exact: true }),
+      page.getByRole("heading", {
+        name: "Luyện nghe",
+        exact: true,
+      }),
     ).toBeVisible();
   } else {
-    const rail = page.locator('[data-slot="sidebar"][data-state]');
-    await expect(rail).toHaveAttribute("data-state", "expanded");
+    const rail = page.getByRole("navigation", {
+      name: "Side navigation",
+      exact: true,
+    });
+    const before = await rail.boundingBox();
     await expect(
-      page.locator('[data-slot="sidebar-menu-button"][data-active]'),
-    ).toHaveCount(1);
-    await page
-      .getByRole("button", { name: "Thu gọn sidebar", exact: true })
-      .click();
-    await expect(rail).toHaveAttribute("data-state", "collapsed");
-    await toggle.click();
-    await expect(rail).toHaveAttribute("data-state", "expanded");
-    await expect(rail).toHaveCSS("width", "256px");
+      rail.getByRole("link", { name: "Tổng quan", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
+    const collapse = page.getByRole("button", {
+      name: "Thu gọn sidebar",
+      exact: true,
+    });
+    await collapse.click();
+    await expect
+      .poll(async () => (await rail.boundingBox())!.width)
+      .toBeLessThan(before!.width);
+    await page.getByRole("button", { name: "Mở sidebar", exact: true }).click();
+    await expect
+      .poll(async () => (await rail.boundingBox())!.width)
+      .toBeCloseTo(before!.width, 0);
   }
   expect(
     await page
-      .locator(".workspace-scroll")
+      .getByRole("main")
       .evaluate((el) => el.scrollWidth <= el.clientWidth),
   ).toBe(true);
   await page.screenshot({

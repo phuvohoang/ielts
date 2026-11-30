@@ -1,11 +1,16 @@
+import { Progress } from "../ui/progress";
+import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
+import { Text } from "../astryx/typography";
+import { Heading as UIHeading } from "../astryx/typography";
+import { VStack } from "@astryxdesign/core/VStack";
 // Clock reads persist session timestamps and check expiry; never used for render keys or animation.
 import { Link, useSearchParams } from "react-router-dom";
 import { Input } from "../ui/input";
 import { Textarea } from "../ui/textarea";
 // Date.now() below preserves existing saved-run timestamps and server expiry checks.
 // These C4 exceptions are data lifecycle logic, not render keys or animation.
-import { Alert, AlertTitle, AlertDescription } from "../reui/alert";
-import { Badge } from "../reui/badge";
+import { Alert, AlertTitle, AlertDescription } from "../astryx/feedback";
+import { Badge } from "../astryx/feedback";
 import { PracticePanel, PracticeLoading } from "../practice/PracticePanel";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "../ui/button";
@@ -53,7 +58,21 @@ export function GrammarExercise() {
   const [params] = useSearchParams();
   const [resultScreen, setResultScreen] = useState(false);
   const [reviewIds, setReviewIds] = useState<string[] | undefined>();
-  const [settings, setSettings] = useState<Settings>(() => params.get("lesson") === "g01-present-tenses" ? { ...initial, lessonId: "g01-present-tenses", topics: ["verb-tenses"], subtopics: { "verb-tenses": "Present simple and continuous" }, questionCount: 10, difficulty: "B1", exerciseType: "error_correction" } : initial),
+  const [settings, setSettings] = useState<Settings>(() =>
+      params.get("lesson") === "g01-present-tenses"
+        ? {
+            ...initial,
+            lessonId: "g01-present-tenses",
+            topics: ["verb-tenses"],
+            subtopics: {
+              "verb-tenses": "Present simple and continuous",
+            },
+            questionCount: 10,
+            difficulty: "B1",
+            exerciseType: "error_correction",
+          }
+        : initial,
+    ),
     [loaded, setLoaded] = useState(false);
   const [session, setSession] = useState<PracticeSession>(),
     [saved, setSaved] = useState<PracticeSession[]>([]),
@@ -70,7 +89,10 @@ export function GrammarExercise() {
     createLock = useRef(false),
     examLock = useRef(false),
     navigationLock = useRef(false),
-    generationRequests = useRef({ key: "", count: 0 }),
+    generationRequests = useRef({
+      key: "",
+      count: 0,
+    }),
     practiceRef = useRef<HTMLDivElement>(null);
   function show(value: PracticeSession | undefined) {
     live.current = value;
@@ -78,7 +100,11 @@ export function GrammarExercise() {
   }
   function update(patch: Partial<PracticeSession>) {
     if (!live.current || navigationLock.current) return;
-    const next = { ...live.current, ...patch, updatedAt: Date.now() };
+    const next = {
+      ...live.current,
+      ...patch,
+      updatedAt: Date.now(),
+    };
     show(next);
     void saveSession(next).catch(() =>
       setError(
@@ -91,7 +117,11 @@ export function GrammarExercise() {
     if (!current || navigationLock.current || !current.questions[index]) return;
     navigationLock.current = true;
     setMoving(true);
-    const next = { ...current, currentIndex: index, updatedAt: Date.now() };
+    const next = {
+      ...current,
+      currentIndex: index,
+      updatedAt: Date.now(),
+    };
     try {
       // Once the next card is visible, its position must already be durable.
       await saveSession(next);
@@ -141,7 +171,10 @@ export function GrammarExercise() {
       return;
     const key = `${current.sessionId}:${current.nextBatch}`;
     if (generationRequests.current.key !== key)
-      generationRequests.current = { key, count: 0 };
+      generationRequests.current = {
+        key,
+        count: 0,
+      };
     generationRequests.current.count++;
     generationLock.current = true;
     setGenerating(true);
@@ -274,15 +307,24 @@ export function GrammarExercise() {
         const items = await gradeAnswers(current, ids.slice(start, start + 8));
         const latest = live.current;
         if (latest?.sessionId !== current.sessionId) return;
-        const results = { ...latest.results },
-          reveals = { ...latest.reveals };
+        const results = {
+            ...latest.results,
+          },
+          reveals = {
+            ...latest.reveals,
+          };
         for (const item of items) {
           if (item.result) {
             results[item.exerciseId] = item.result;
             if (item.reveal) reveals[item.exerciseId] = item.reveal;
           } else missing.push(item.exerciseId);
         }
-        const next = { ...latest, results, reveals, updatedAt: Date.now() };
+        const next = {
+          ...latest,
+          results,
+          reveals,
+          updatedAt: Date.now(),
+        };
         await saveGraded(
           next,
           items.flatMap((item) => (item.result ? [item.result] : [])),
@@ -296,7 +338,9 @@ export function GrammarExercise() {
           .filter((q) => !latest.retryIds || latest.retryIds.includes(q.id))
           .every((q) => latest.results[q.id])
       ) {
-        update({ status: "completed" });
+        update({
+          status: "completed",
+        });
         setReviewIds(undefined);
         setResultScreen(true);
       }
@@ -364,10 +408,12 @@ export function GrammarExercise() {
         : "smooth",
     });
     practiceRef.current
-      ?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
-        "input:not([disabled]),textarea:not([disabled])",
-      )
-      ?.focus({ preventScroll: true });
+      ?.querySelector<
+        HTMLInputElement | HTMLTextAreaElement
+      >("input:not([disabled]),textarea:not([disabled])")
+      ?.focus({
+        preventScroll: true,
+      });
   }, [q?.id]);
   const visibleQuestions =
     session?.questions.filter(
@@ -441,14 +487,42 @@ export function GrammarExercise() {
     }
   };
   return (
-    <div className="practice-redesign">
-      <div className="heading">
-        <div className="eyebrow">IELTS GENERAL TRAINING · AI PRACTICE</div>
-        <h1>IELTS Grammar Practice</h1>
-        <p>Tự viết câu trả lời. Nhận góp ý cụ thể. Luyện lại chỗ chưa vững.</p>
-      </div>
-      <p><Link to="/grammar/lessons/present-tenses">Học G01 · Thói quen và thay đổi hiện tại — 25 bài tập có giải thích</Link></p>
-      {!session && settings.lessonId && <PracticePanel title="Luyện bổ sung G01" description="10 câu sửa lỗi, bám sát bài đã học."><p>Thói quen, hoàn cảnh tạm thời và động từ trạng thái; chỉ sinh câu từ các quy tắc đã biên soạn của G01.</p><Button type="button" disabled={!loaded || creating || generating} onClick={() => void start()}>Tạo 10 câu theo G01</Button><Button asChild variant="outline"><Link to="/grammar/lessons/present-tenses">Về bài học</Link></Button></PracticePanel>}
+    <VStack className="practice-redesign">
+      <VStack className="heading">
+        <VStack className="eyebrow">
+          IELTS GENERAL TRAINING · AI PRACTICE
+        </VStack>
+        <UIHeading level={1}>IELTS Grammar Practice</UIHeading>
+        <Text as="p">
+          Tự viết câu trả lời. Nhận góp ý cụ thể. Luyện lại chỗ chưa vững.
+        </Text>
+      </VStack>
+      <Text as="p">
+        <Link to="/grammar/lessons/present-tenses">
+          Học G01 · Thói quen và thay đổi hiện tại — 25 bài tập có giải thích
+        </Link>
+      </Text>
+      {!session && settings.lessonId && (
+        <PracticePanel
+          title="Luyện bổ sung G01"
+          description="10 câu sửa lỗi, bám sát bài đã học."
+        >
+          <Text as="p">
+            Thói quen, hoàn cảnh tạm thời và động từ trạng thái; chỉ sinh câu từ
+            các quy tắc đã biên soạn của G01.
+          </Text>
+          <Button
+            type="button"
+            disabled={!loaded || creating || generating}
+            onClick={() => void start()}
+          >
+            Tạo 10 câu theo G01
+          </Button>
+          <Button asChild variant="outline">
+            <Link to="/grammar/lessons/present-tenses">Về bài học</Link>
+          </Button>
+        </PracticePanel>
+      )}
       {!session && !settings.lessonId && (
         <SessionBuilder
           settings={settings}
@@ -476,8 +550,8 @@ export function GrammarExercise() {
       )}
       {generationError && !session?.generationComplete && (
         <PracticePanel role="alert">
-          <h2>Chưa có câu hỏi sẵn sàng</h2>
-          <p>{generationError}</p>
+          <UIHeading level={2}>Chưa có câu hỏi sẵn sàng</UIHeading>
+          <Text as="p">{generationError}</Text>
           <Button
             type="button"
             disabled={generating || expired}
@@ -530,18 +604,18 @@ export function GrammarExercise() {
       )}
       {session?.generationComplete && !resultScreen && (
         <>
-          <div className="practice-toolbar" aria-label="Session progress">
-            <div>
-              <div className="practice-mode">
+          <VStack className="practice-toolbar" aria-label="Session progress">
+            <VStack>
+              <VStack className="practice-mode">
                 <Badge variant="outline">{session.settings.difficulty}</Badge>
                 <strong>{exam ? "Exam Mode" : "Instant Feedback"}</strong>
                 <Badge variant="success-light">Đã lưu</Badge>
-              </div>
-              <span>
+              </VStack>
+              <Text type="inherit">
                 {answered}/{visibleQuestions.length} answered ·{" "}
                 {visibleQuestions.length} ready
-              </span>
-            </div>
+              </Text>
+            </VStack>
             <Button
               type="button"
               variant="outline"
@@ -587,15 +661,15 @@ export function GrammarExercise() {
             >
               Tạo bài luyện mới
             </Button>
-          </div>
+          </VStack>
           {expired && (
-            <p role="alert">
+            <Text role="alert" as="p">
               Thời hạn chấm bài đã hết. Bài làm và phản hồi đã lưu vẫn được giữ;
               hãy tạo bài luyện mới để tiếp tục chấm.
-            </p>
+            </Text>
           )}
           {q && (
-            <div className="grammar-practice-layout">
+            <VStack className="grammar-practice-layout">
               <PracticePanel
                 ref={practiceRef}
                 title={`${formatLabels[q.exerciseType]} · Question ${position + 1}/${visibleQuestions.length}`}
@@ -603,49 +677,45 @@ export function GrammarExercise() {
                 data-exercise-id={q.id}
                 aria-label="Bài tập hiện tại"
               >
-                <progress
+                <Progress
                   aria-label="Question progress"
                   value={position + 1}
                   max={visibleQuestions.length}
                 />
-                <p className="eyebrow">
+                <Text className="eyebrow" as="p">
                   {q.grammarSubtopic}
                   {q.ieltsTopic &&
                     ` · ${ieltsTopics.find((t) => t.id === q.ieltsTopic)?.label ?? q.ieltsTopic}`}
-                </p>
-                <h2>{q.instruction}</h2>
-                <p className="ai-question">
+                </Text>
+                <UIHeading level={2}>{q.instruction}</UIHeading>
+                <Text className="ai-question" as="p">
                   {display?.parts.map((part, index) =>
                     part.underline ? (
-                      <u
-                        key={index}
-                        style={{
-                          textUnderlineOffset: "0.2em",
-                          textDecorationThickness: "2px",
-                        }}
-                      >
+                      <u key={index} className="source-underline">
                         {part.text}
                       </u>
                     ) : (
-                      <span key={index}>{part.text}</span>
+                      <Text key={index} type="inherit">
+                        {part.text}
+                      </Text>
                     ),
                   )}
-                </p>
+                </Text>
                 {display?.missingUnderline && (
-                  <p role="note" className="practice-error">
+                  <Text role="note" className="practice-error" as="p">
                     Đề này nhắc đến phần gạch chân nhưng không cung cấp vị trí.
                     Chọn câu khác trong bảng số câu để tiếp tục.
-                  </p>
+                  </Text>
                 )}
                 {q.requiredOpening && (
-                  <p>
+                  <Text as="p">
                     Begin with: <strong>{q.requiredOpening}</strong>
-                  </p>
+                  </Text>
                 )}
                 {q.rootWord && (
-                  <p>
+                  <Text as="p">
                     Root word: <strong>{q.rootWord}</strong>
-                  </p>
+                  </Text>
                 )}
                 <form
                   onSubmit={(e) => {
@@ -654,9 +724,12 @@ export function GrammarExercise() {
                   }}
                 >
                   {q.exerciseType === "sentence_reordering" && (
-                    <div className="order-tokens" aria-label="Words to arrange">
+                    <VStack
+                      className="order-tokens"
+                      aria-label="Words to arrange"
+                    >
                       {q.reorderTokens?.map((token, index) => (
-                        <button
+                        <Button
                           key={index}
                           type="button"
                           disabled={
@@ -679,35 +752,30 @@ export function GrammarExercise() {
                           }
                         >
                           {token}
-                        </button>
+                        </Button>
                       ))}
-                    </div>
+                    </VStack>
                   )}
                   {isChoiceFormat(q.exerciseType) ? (
-                    <fieldset disabled={grading || moving || locked}>
-                      <legend>Your answer</legend>
-                      <div className="mcq-options">
-                        {q.options.map((option) => (
-                          <label key={option.id}>
-                            <input
-                              type="radio"
-                              name={`choice-${q.id}`}
-                              value={option.id}
-                              checked={answer === option.id}
-                              onChange={() =>
-                                update({
-                                  answers: {
-                                    ...session.answers,
-                                    [q.id]: option.id,
-                                  },
-                                })
-                              }
-                            />
-                            {option.text}
-                          </label>
-                        ))}
-                      </div>
-                    </fieldset>
+                    <RadioList
+                      label="Your answer"
+                      value={answer}
+                      isDisabled={grading || moving || locked}
+                      htmlName={`choice-${q.id}`}
+                      onChange={(value) =>
+                        update({
+                          answers: { ...session.answers, [q.id]: value },
+                        })
+                      }
+                    >
+                      {q.options.map((option) => (
+                        <RadioListItem
+                          key={option.id}
+                          value={option.id}
+                          label={option.text}
+                        />
+                      ))}
+                    </RadioList>
                   ) : (
                     <>
                       <label htmlFor="dynamic-answer">Your answer</label>
@@ -716,6 +784,7 @@ export function GrammarExercise() {
                       ) ? (
                         <Input
                           id="dynamic-answer"
+                          aria-label="Your answer"
                           autoComplete="off"
                           value={answer}
                           maxLength={3000}
@@ -733,6 +802,7 @@ export function GrammarExercise() {
                         <Textarea
                           className="field-sizing-fixed"
                           id="dynamic-answer"
+                          aria-label="Your answer"
                           rows={3}
                           value={answer}
                           maxLength={3000}
@@ -763,30 +833,30 @@ export function GrammarExercise() {
                   )}
                 </form>
                 {exam && !session.examSubmitted && (
-                  <p>
+                  <Text as="p">
                     Answer saved. Feedback and answer keys appear only after you
                     submit the complete session.
-                  </p>
+                  </Text>
                 )}
                 {grading && (
-                  <p role="status">
+                  <Text role="status" as="p">
                     AI đang kiểm tra bài. Câu trả lời đã được lưu.
-                  </p>
+                  </Text>
                 )}
                 {result && (
-                  <div className="ai-feedback" role="status">
-                    <h3>
+                  <VStack className="ai-feedback" role="status">
+                    <UIHeading level={3}>
                       {labels[result.status]} ·{" "}
                       {result.score === null ? "Unscored" : `${result.score}/1`}
-                    </h3>
-                    <p>
+                    </UIHeading>
+                    <Text as="p">
                       <strong>Your original answer:</strong>{" "}
                       {isChoiceFormat(q.exerciseType)
                         ? q.options.find((o) => o.id === result.userAnswer)
                             ?.text
                         : result.userAnswer}
-                    </p>
-                    <p>{result.feedbackVi}</p>
+                    </Text>
+                    <Text as="p">{result.feedbackVi}</Text>
                     {result.status !== "correct" &&
                       result.correctedAnswer &&
                       q.exerciseType !== "multiple_choice" && (
@@ -795,31 +865,35 @@ export function GrammarExercise() {
                           correction={result.correctedAnswer}
                         />
                       )}
-                    <h3>Grammar explanation</h3>
-                    <p>{result.grammarRule}</p>
-                    <p>{result.explanationVi}</p>
+                    <UIHeading level={3}>Grammar explanation</UIHeading>
+                    <Text as="p">{result.grammarRule}</Text>
+                    <Text as="p">{result.explanationVi}</Text>
                     {reveal && (
                       <>
-                        <h3>Reference answer</h3>
-                        <p>{reveal.referenceAnswers.join(" / ")}</p>
+                        <UIHeading level={3}>Reference answer</UIHeading>
+                        <Text as="p">
+                          {reveal.referenceAnswers.join(" / ")}
+                        </Text>
                         {reveal.acceptedVariants.length > 0 && (
-                          <p>
+                          <Text as="p">
                             Also accepted: {reveal.acceptedVariants.join(" / ")}
-                          </p>
+                          </Text>
                         )}
                         {reveal.distractorExplanations.map((d) => (
-                          <p key={d.optionId}>
+                          <Text key={d.optionId} as="p">
                             <strong>
                               {q.options.find((o) => o.id === d.optionId)?.text}
                               :
                             </strong>{" "}
                             {d.explanationVi}
-                          </p>
+                          </Text>
                         ))}
                       </>
                     )}
                     {result.needsReview && (
-                      <p>AI chưa chắc chắn. Bài này chưa được tính điểm.</p>
+                      <Text as="p">
+                        AI chưa chắc chắn. Bài này chưa được tính điểm.
+                      </Text>
                     )}
                     {!exam && (
                       <Button
@@ -827,20 +901,28 @@ export function GrammarExercise() {
                         variant="outline"
                         disabled={grading}
                         onClick={() => {
-                          const results = { ...session.results };
+                          const results = {
+                            ...session.results,
+                          };
                           delete results[q.id];
-                          const reveals = { ...session.reveals };
+                          const reveals = {
+                            ...session.reveals,
+                          };
                           delete reveals[q.id];
-                          update({ results, reveals, status: "practicing" });
+                          update({
+                            results,
+                            reveals,
+                            status: "practicing",
+                          });
                           setError("");
                         }}
                       >
                         Retry exercise
                       </Button>
                     )}
-                  </div>
+                  </VStack>
                 )}
-                <div className="practice-navigation">
+                <VStack className="practice-navigation">
                   <Button
                     type="button"
                     variant="outline"
@@ -858,7 +940,7 @@ export function GrammarExercise() {
                       Next Question
                     </Button>
                   )}
-                </div>
+                </VStack>
               </PracticePanel>
               <PracticePanel
                 role="complementary"
@@ -866,10 +948,10 @@ export function GrammarExercise() {
                 className="question-navigator"
                 aria-label="Điều hướng câu hỏi"
               >
-                <p>
+                <Text as="p">
                   {answered}/{visibleQuestions.length} đã trả lời
-                </p>
-                <progress
+                </Text>
+                <Progress
                   aria-label="Tiến độ trả lời"
                   value={answered}
                   max={visibleQuestions.length}
@@ -894,11 +976,13 @@ export function GrammarExercise() {
                 >
                   Câu chưa làm tiếp theo
                 </Button>
-                <div className="question-legend">
+                <VStack className="question-legend">
                   <Badge variant="success-light">✓ Đã trả lời</Badge>
                   <Badge variant="outline">○ Chưa trả lời</Badge>
-                </div>
-                <p className="question-current-hint">Viền đậm: câu đang mở</p>
+                </VStack>
+                <Text className="question-current-hint" as="p">
+                  Nền đậm: câu đang mở
+                </Text>
                 <nav className="question-grid" aria-label="Chọn câu hỏi">
                   {visibleQuestions.map((question) => {
                     const index = session.questions.findIndex(
@@ -907,28 +991,36 @@ export function GrammarExercise() {
                     const done = !!session.answers[question.id]?.trim();
                     const current = index === session.currentIndex;
                     return (
-                      <button
+                      <Button
                         key={question.id}
                         type="button"
+                        variant={
+                          current ? "default" : done ? "secondary" : "ghost"
+                        }
+                        size="lg"
                         className={`question-jump ${done ? "is-answered" : "is-unanswered"}`}
                         aria-label={`Câu ${index + 1} — ${done ? "Đã trả lời" : "Chưa trả lời"}`}
                         aria-current={current ? "step" : undefined}
                         disabled={grading || moving}
                         onClick={() => void move(index)}
                       >
-                        <span>{index + 1}</span>
-                        <span aria-hidden="true" className="question-status">
+                        <Text type="inherit">{index + 1}</Text>
+                        <Text
+                          aria-hidden="true"
+                          className="question-status"
+                          type="inherit"
+                        >
                           {done ? "✓" : "○"}
-                        </span>
-                      </button>
+                        </Text>
+                      </Button>
                     );
                   })}
                 </nav>
               </PracticePanel>
-            </div>
+            </VStack>
           )}
           {exam && (
-            <div className="practice-exam-submit">
+            <VStack className="practice-exam-submit">
               <Button
                 type="button"
                 disabled={
@@ -946,37 +1038,37 @@ export function GrammarExercise() {
                     : "Submit session"}
               </Button>
               {!session.generationComplete && (
-                <p>
+                <Text as="p">
                   Chờ đủ câu hỏi trước khi nộp bài kiểm tra. Các câu trả lời đã
                   được lưu.
-                </p>
+                </Text>
               )}
-            </div>
+            </VStack>
           )}
           {session.status === "completed" && (
             <PracticePanel>
-              <h2>Kết quả bài luyện</h2>
-              <h3>Session complete</h3>
-              <p>
+              <UIHeading level={2}>Kết quả bài luyện</UIHeading>
+              <UIHeading level={3}>Session complete</UIHeading>
+              <Text as="p">
                 {totals.correct} correct · {totals.partial} partially correct ·{" "}
                 {totals.incorrect} incorrect · {totals.pending} pending review
-              </p>
-              <p>
+              </Text>
+              <Text as="p">
                 Score {totals.score}/{totals.maxScore} graded.
-              </p>
+              </Text>
             </PracticePanel>
           )}
           {session.questions.length > 0 && (
             <details className="practice-record">
               <summary>Tiến độ và kết quả</summary>
-              <p>
+              <Text as="p">
                 Previous attempts: {historyCount}. All attempts are kept;
                 unscored answers are excluded from the score.
-              </p>
-              <p>
+              </Text>
+              <Text as="p">
                 Correct {totals.correct} · Partially correct {totals.partial} ·
                 Incorrect {totals.incorrect} · Pending review {totals.pending}
-              </p>
+              </Text>
             </details>
           )}
         </>
@@ -984,15 +1076,15 @@ export function GrammarExercise() {
       <PracticePanel>
         <details className="practice-history">
           <summary>Bài luyện đã lưu ({saved.length})</summary>
-          <h2>Lịch sử bài luyện</h2>
-          <p>
+          <UIHeading level={2}>Lịch sử bài luyện</UIHeading>
+          <Text as="p">
             Bài làm tự động lưu trên trình duyệt này. Chọn một bài để tiếp tục;
             lịch sử cũ luôn được giữ.
-          </p>
+          </Text>
           {saved.length === 0 ? (
-            <p>No generated sessions yet.</p>
+            <Text as="p">No generated sessions yet.</Text>
           ) : (
-            <div className="saved-sessions">
+            <VStack className="saved-sessions">
               {saved.map((s) => (
                 <Button
                   type="button"
@@ -1006,10 +1098,10 @@ export function GrammarExercise() {
                   · {Object.keys(s.results).length} evaluated
                 </Button>
               ))}
-            </div>
+            </VStack>
           )}
         </details>
       </PracticePanel>
-    </div>
+    </VStack>
   );
 }

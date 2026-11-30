@@ -1,3 +1,6 @@
+import { VStack } from "@astryxdesign/core/VStack";
+import { Text } from "../astryx/typography";
+import { Heading as UIHeading } from "../astryx/typography";
 // Date.now below records draft persistence time; it is not a render key or animation.
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
@@ -9,7 +12,7 @@ import { PracticePanel, PracticeLoading } from "../practice/PracticePanel";
 import { Button } from "../ui/button";
 import { Textarea } from "../ui/textarea";
 import { NativeSelect } from "../ui/native-select";
-import { Alert, AlertDescription } from "../reui/alert";
+import { Alert, AlertDescription } from "../astryx/feedback";
 export function WritingAssessment() {
   const [params, setParams] = useSearchParams();
   const [draft, setDraft] = useState({
@@ -35,7 +38,11 @@ export function WritingAssessment() {
         setResult(a);
       } else {
         const saved = await db.writingDrafts.get("manual");
-        if (saved) setDraft({ ...saved, task: saved.task });
+        if (saved)
+          setDraft({
+            ...saved,
+            task: saved.task,
+          });
       }
       setLoaded(true);
     } catch (e) {
@@ -46,11 +53,19 @@ export function WritingAssessment() {
     void load();
   }, [params]);
   function change(patch: Partial<typeof draft>) {
-    const next = { ...draft, ...patch };
+    const next = {
+      ...draft,
+      ...patch,
+    };
     setDraft(next);
     queue.current = queue.current
       .catch(() => undefined)
-      .then(() => db.writingDrafts.put({ ...next, updatedAt: Date.now() }))
+      .then(() =>
+        db.writingDrafts.put({
+          ...next,
+          updatedAt: Date.now(),
+        }),
+      )
       .catch(() =>
         setError("Chưa lưu được bản nháp. Kiểm tra dung lượng trình duyệt."),
       );
@@ -78,11 +93,13 @@ export function WritingAssessment() {
     }
   }
   return (
-    <div className="writing-stack">
-      <div className="heading">
-        <h1>Writing Assessment</h1>
-        <p>Task 1 và Task 2 · Phản hồi tiếng Việt · Giữ nguyên bài gốc</p>
-      </div>
+    <VStack className="writing-stack">
+      <VStack className="heading">
+        <UIHeading level={1}>Writing Assessment</UIHeading>
+        <Text as="p">
+          Task 1 và Task 2 · Phản hồi tiếng Việt · Giữ nguyên bài gốc
+        </Text>
+      </VStack>
       {error && (
         <Alert variant="destructive">
           <AlertDescription>
@@ -105,7 +122,7 @@ export function WritingAssessment() {
           title="Chấm bài viết của bạn"
           description="Dán đầy đủ đề bài và bài viết. Không cần tự sửa trước khi nộp."
         >
-          <label>
+          <VStack>
             Dạng bài
             <NativeSelect
               aria-label="Dạng bài assessment"
@@ -113,14 +130,16 @@ export function WritingAssessment() {
               disabled={busy}
               onChange={(e) => {
                 identity.current = crypto.randomUUID();
-                change({ task: e.target.value as typeof draft.task });
+                change({
+                  task: e.target.value as typeof draft.task,
+                });
               }}
             >
               <option value="task1">General Task 1 — Thư</option>
               <option value="task2">General Task 2 — Bài luận</option>
             </NativeSelect>
-          </label>
-          <label>
+          </VStack>
+          <VStack>
             Đề bài
             <Textarea
               aria-label="Đề bài writing"
@@ -131,11 +150,13 @@ export function WritingAssessment() {
               disabled={busy}
               onChange={(e) => {
                 identity.current = crypto.randomUUID();
-                change({ prompt: e.target.value });
+                change({
+                  prompt: e.target.value,
+                });
               }}
             />
-          </label>
-          <label>
+          </VStack>
+          <VStack>
             Bài viết gốc
             <Textarea
               aria-label="Bài viết gốc"
@@ -146,15 +167,17 @@ export function WritingAssessment() {
               disabled={busy}
               onChange={(e) => {
                 identity.current = crypto.randomUUID();
-                change({ essay: e.target.value });
+                change({
+                  essay: e.target.value,
+                });
               }}
             />
-          </label>
-          <p className="muted">
+          </VStack>
+          <Text className="muted" as="p">
             {draft.essay.trim().split(/\s+/).filter(Boolean).length} từ · Gợi ý
             tối thiểu {draft.task === "task1" ? 150 : 250} từ. Bài ngắn vẫn được
             chấm và giải thích.
-          </p>
+          </Text>
           <Button
             type="button"
             disabled={busy || !draft.prompt.trim() || !draft.essay.trim()}
@@ -196,6 +219,6 @@ export function WritingAssessment() {
       <Button asChild variant="ghost">
         <Link to="/writing">Quay lại tạo đề Writing</Link>
       </Button>
-    </div>
+    </VStack>
   );
 }

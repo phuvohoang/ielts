@@ -1,3 +1,4 @@
+import { Text } from "../astryx/typography";
 import { diffWordsWithSpace } from "diff";
 export function CorrectionDiff({
   answer,
@@ -7,22 +8,28 @@ export function CorrectionDiff({
   correction: string;
 }) {
   return (
-    <p className="answer-diff" aria-label="Answer correction">
+    <Text className="answer-diff" aria-label="Answer correction" as="p">
       {diffWordsWithSpace(answer, correction).map((part, i) =>
         part.removed ? (
           <del key={i}>
-            <span className="sr-only">Removed: </span>
+            <Text className="sr-only" type="inherit">
+              Removed:{" "}
+            </Text>
             {part.value}
           </del>
         ) : part.added ? (
           <ins key={i}>
-            <span className="sr-only">Added: </span>
+            <Text className="sr-only" type="inherit">
+              Added:{" "}
+            </Text>
             {part.value}
           </ins>
         ) : (
-          <span key={i}>{part.value}</span>
+          <Text key={i} type="inherit">
+            {part.value}
+          </Text>
         ),
       )}
-    </p>
+    </Text>
   );
 }

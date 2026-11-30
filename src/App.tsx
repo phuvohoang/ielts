@@ -1,43 +1,35 @@
+import { Heading as UIHeading } from "./components/astryx/typography";
+import { AppShell } from "@astryxdesign/core/AppShell";
+import {
+  SideNav,
+  SideNavHeading,
+  SideNavItem,
+  SideNavSection,
+  SideNavCollapseButton,
+} from "@astryxdesign/core/SideNav";
+import { MobileNav, MobileNavToggle } from "@astryxdesign/core/MobileNav";
+import { TopNav } from "@astryxdesign/core/TopNav";
+import { Layout, LayoutContent } from "@astryxdesign/core/Layout";
+import { VStack } from "@astryxdesign/core/VStack";
+import { HStack } from "@astryxdesign/core/HStack";
+import { Grid } from "@astryxdesign/core/Grid";
+import { Heading as AstryxHeading } from "./components/astryx/typography";
+import { Text } from "./components/astryx/typography";
+import { Card } from "@astryxdesign/core/Card";
+import { LinkProvider } from "@astryxdesign/core/Link";
+import { AppLink } from "./components/astryx/utils";
+import { FileInput } from "@astryxdesign/core/FileInput";
 import { WordFamilies } from "./components/word-families/WordFamilies";
 import { PresentTensesLesson } from "./components/lessons/PresentTensesLesson";
 import { WritingAssessment } from "./components/writing/WritingAssessment";
 import { WritingReview } from "./components/writing/WritingReview";
-import { Input } from "./components/ui/input";
 import { Skeleton } from "./components/ui/skeleton";
-import { Alert, AlertDescription } from "./components/reui/alert";
-import {
-  Sidebar,
-  SidebarProvider,
-  SidebarHeader,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarMenu,
-  SidebarMenuItem,
-  SidebarMenuButton,
-  SidebarFooter,
-  SidebarSeparator,
-  SidebarTrigger,
-  SidebarInset,
-  useSidebar,
-} from "./components/ui/sidebar";
-import { TooltipProvider } from "./components/ui/tooltip";
-import { Separator } from "./components/ui/separator";
-import {
-  Frame,
-  FrameHeader,
-  FrameTitle,
-  FrameDescription,
-  FramePanel,
-  FrameFooter,
-} from "./components/reui/frame";
+import { Alert, AlertDescription } from "./components/astryx/feedback";
 import { PracticePanel } from "./components/practice/PracticePanel";
 import { useEffect, useState } from "react";
 import {
   BrowserRouter,
   HashRouter,
-  NavLink,
   Route,
   Routes,
   Link,
@@ -51,7 +43,6 @@ import {
   Languages,
   LayoutDashboard,
   GraduationCap,
-  ChevronRight,
   Check,
   ArrowUpRight,
   History as HistoryIcon,
@@ -105,11 +96,9 @@ const AppRouter =
 function App() {
   return (
     <AppRouter>
-      <TooltipProvider>
-        <SidebarProvider className="margin-app">
-          <PracticeShell />
-        </SidebarProvider>
-      </TooltipProvider>
+      <LinkProvider component={AppLink}>
+        <PracticeShell />
+      </LinkProvider>
     </AppRouter>
   );
 }
@@ -128,161 +117,157 @@ const routeNames: Record<string, string> = {
 };
 function PracticeShell() {
   const { pathname } = useLocation();
-  const { setOpenMobile, state, isMobile } = useSidebar();
-  const compact = state === "collapsed" && !isMobile;
+  const [mobile, setMobile] = useState(false);
+  const [collapsed, setCollapsed] = useState(false);
+  useEffect(() => setMobile(false), [pathname]);
   const current = routeNames[pathname] ?? "Luyện tập";
-  const closeMobile = () => setOpenMobile(false);
+  const groups = [
+    {
+      title: "Workspace",
+      items: [
+        {
+          path: "/",
+          label: "Tổng quan",
+          icon: LayoutDashboard,
+        },
+      ],
+    },
+    {
+      title: "Luyện tập",
+      items: [
+        ...skills.map((s) => ({
+          path: s.path,
+          label: s.title,
+          icon: s.icon,
+        })),
+        {
+          path: "/word-families",
+          label: "Word Families",
+          icon: Languages,
+        },
+      ],
+    },
+    {
+      title: "Bài làm của bạn",
+      items: [
+        {
+          path: "/writing-review",
+          label: "Writing Review",
+          icon: PencilLine,
+        },
+        {
+          path: "/history",
+          label: "Lịch sử bài làm",
+          icon: HistoryIcon,
+        },
+        {
+          path: "/settings",
+          label: "Sao lưu & cài đặt",
+          icon: SettingsIcon,
+        },
+      ],
+    },
+  ];
+  const navigation = groups.map((group) => (
+    <SideNavSection key={group.title} title={group.title}>
+      {group.items.map((item) => (
+        <SideNavItem
+          key={item.path}
+          href={item.path}
+          label={item.label}
+          icon={<item.icon aria-hidden="true" />}
+          isSelected={pathname === item.path}
+          onClick={() => setMobile(false)}
+        />
+      ))}
+    </SideNavSection>
+  ));
   return (
-    <>
-      <a
-        className="skip-link"
-        href="#practice-content"
-        onClick={(event) => {
+    <AppShell
+      variant="elevated"
+      height="fill"
+      data-app-shell="astryx"
+      onClickCapture={(event) => {
+        // Core focuses main itself; prevent its anchor from replacing HashRouter's route.
+        if (
+          event.target instanceof Element &&
+          event.target.closest('a[data-testid="skip-to-content"]')
+        ) {
           event.preventDefault();
-          document.getElementById("practice-content")?.focus();
-        }}
-      >
-        Đến nội dung chính
-      </a>
-      <Sidebar variant="floating" collapsible="icon">
-        <SidebarHeader>
-          <div className="workspace-brand-row">
-            <Link to="/" className="workspace-brand" onClick={closeMobile}>
-              <span className="workspace-mark" aria-hidden="true">
-                i.
-              </span>
-              <span className="group-data-[collapsible=icon]:hidden">
-                IELTS Practice
-              </span>
-            </Link>
-            <SidebarTrigger
-              aria-label="Thu gọn sidebar"
-              className="group-data-[collapsible=icon]:hidden"
+        }
+      }}
+      sideNav={
+        <SideNav
+          collapsible={{
+            hasButton: false,
+            isCollapsed: collapsed,
+            onCollapsedChange: setCollapsed,
+          }}
+          footerIcons={
+            <SideNavCollapseButton
+              label={collapsed ? "Mở sidebar" : "Thu gọn sidebar"}
             />
-          </div>
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel>Workspace</SidebarGroupLabel>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  asChild
-                  isActive={pathname === "/"}
-                  tooltip={compact ? "Tổng quan" : undefined}
-                >
-                  <NavLink to="/" onClick={closeMobile}>
-                    <LayoutDashboard aria-hidden="true" />
-                    <span>Tổng quan</span>
-                  </NavLink>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroup>
-          <SidebarSeparator />
-          <SidebarGroup>
-            <SidebarGroupLabel>Luyện tập</SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {skills.map((skill) => (
-                  <SidebarMenuItem key={skill.path}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={pathname === skill.path}
-                      tooltip={compact ? skill.title : undefined}
-                    >
-                      <NavLink to={skill.path} onClick={closeMobile}>
-                        <skill.icon aria-hidden="true" />
-                        <span>{skill.title}</span>
-                      </NavLink>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-                <SidebarMenuItem><SidebarMenuButton asChild isActive={pathname === "/word-families"} tooltip={compact ? "Word Families" : undefined}><NavLink to="/word-families" onClick={closeMobile}><Languages aria-hidden="true"/><span>Word Families</span></NavLink></SidebarMenuButton></SidebarMenuItem>
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-          <SidebarSeparator />
-          <SidebarGroup>
-            <SidebarGroupLabel>Bài làm của bạn</SidebarGroupLabel>
-            <SidebarMenu>
-              {[
-                {
-                  path: "/writing-review",
-                  label: "Writing Review",
-                  icon: PencilLine,
-                },
-                {
-                  path: "/history",
-                  label: "Lịch sử bài làm",
-                  icon: HistoryIcon,
-                },
-                {
-                  path: "/settings",
-                  label: "Sao lưu & cài đặt",
-                  icon: SettingsIcon,
-                },
-              ].map((item) => (
-                <SidebarMenuItem key={item.path}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname === item.path}
-                    tooltip={compact ? item.label : undefined}
-                  >
-                    <NavLink to={item.path} onClick={closeMobile}>
-                      <item.icon aria-hidden="true" />
-                      <span>{item.label}</span>
-                    </NavLink>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroup>
-        </SidebarContent>
-        <SidebarFooter>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton
-                asChild
-                size="lg"
-                tooltip={compact ? "Mục tiêu IELTS 6.5" : undefined}
-              >
-                <Link to="/settings" onClick={closeMobile}>
-                  <GraduationCap aria-hidden="true" />
-                  <span className="workspace-profile">
-                    <strong>IELTS General</strong>
-                    <small>Mục tiêu Overall 6.5</small>
-                  </span>
-                </Link>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarFooter>
-      </Sidebar>
-      <SidebarInset className="workspace-inset">
-        <header className="workspace-header">
-          <SidebarTrigger
-            aria-label="Toggle navigation"
-            className={state === "expanded" ? "md:hidden" : undefined}
-          />
-          <Separator
-            orientation="vertical"
-            className={state === "expanded" ? "hidden" : "h-4"}
-          />
-          <nav aria-label="breadcrumb" className="workspace-breadcrumb">
-            <Link to="/">Workspace</Link>
-            <ChevronRight size={14} aria-hidden="true" />
-            <span aria-current="page">{current}</span>
-          </nav>
-          <span className="workspace-save">
-            <Check size={14} aria-hidden="true" /> Tự động lưu
-          </span>
-        </header>
-        <div className="workspace-scroll">
-          <div
+          }
+          header={
+            <SideNavHeading
+              heading="IELTS Practice"
+              headingHref="/"
+              icon={<GraduationCap />}
+            />
+          }
+          footer={
+            <SideNavItem
+              href="/settings"
+              label="Mục tiêu Overall 6.5"
+              icon={<GraduationCap />}
+            />
+          }
+        >
+          {navigation}
+        </SideNav>
+      }
+      mobileNav={{
+        hasToggle: false,
+        isOpen: mobile,
+        onOpenChange: setMobile,
+        content: (
+          <MobileNav
+            isOpen={mobile}
+            onOpenChange={setMobile}
+            label="Sidebar"
+            header={<AstryxHeading level={2}>IELTS Practice</AstryxHeading>}
+          >
+            {navigation}
+          </MobileNav>
+        ),
+      }}
+      topNav={
+        <TopNav
+          label="Điều hướng trang"
+          heading={
+            <HStack gap={2}>
+              <MobileNavToggle label="Toggle navigation" />
+              <Text weight="medium">{current}</Text>
+            </HStack>
+          }
+          endContent={
+            <HStack gap={1} className="workspace-save">
+              <Check size={14} aria-hidden="true" />
+              <Text type="supporting" color="secondary">
+                Tự động lưu
+              </Text>
+            </HStack>
+          }
+        />
+      }
+    >
+      <Layout height="auto" contentWidth={1200} padding={4}>
+        <LayoutContent>
+          <VStack
             id="practice-content"
-            className="workspace-content"
+            gap={6}
             tabIndex={-1}
+            className="workspace-content"
           >
             <Routes>
               <Route path="/" element={<Home />} />
@@ -305,7 +290,10 @@ function PracticeShell() {
               <Route path="/word-families" element={<WordFamilies />} />
               <Route path="/writing-review" element={<WritingReview />} />
               <Route path="/grammar" element={<GrammarExercise />} />
-              <Route path="/grammar/lessons/present-tenses" element={<PresentTensesLesson />} />
+              <Route
+                path="/grammar/lessons/present-tenses"
+                element={<PresentTensesLesson />}
+              />
               <Route path="/history" element={<PracticeHistory />} />
               <Route path="/settings" element={<Settings />} />
               {[
@@ -337,25 +325,34 @@ function PracticeShell() {
                 path="*"
                 element={
                   <>
-                    <h1>Không tìm thấy trang</h1>
+                    <UIHeading level={1}>Không tìm thấy trang</UIHeading>
                     <Link to="/">Chọn kỹ năng luyện tập</Link>
                   </>
                 }
               />
             </Routes>
-          </div>
-          <footer className="workspace-footer">
-            <span>IELTS General Practice</span>
-            <span>
-              {pathname === "/word-families" ? "Thư viện bạn nhập · Chấm trực tiếp trên thiết bị" : "Nội dung và phản hồi do AI tạo · Điểm luyện tập không phải kết quả thi chính thức."}
-            </span>
-          </footer>
-        </div>
-      </SidebarInset>
-    </>
+            <HStack
+              as="footer"
+              gap={3}
+              wrap="wrap"
+              justify="between"
+              className="workspace-footer"
+            >
+              <Text type="supporting" color="secondary">
+                IELTS General Practice
+              </Text>
+              <Text type="supporting" color="secondary">
+                {pathname === "/word-families"
+                  ? "Thư viện bạn nhập · Chấm trực tiếp trên thiết bị"
+                  : "Nội dung và phản hồi do AI tạo · Điểm luyện tập không phải kết quả thi chính thức."}
+              </Text>
+            </HStack>
+          </VStack>
+        </LayoutContent>
+      </Layout>
+    </AppShell>
   );
 }
-
 function Heading({
   tag,
   title,
@@ -366,11 +363,11 @@ function Heading({
   children?: React.ReactNode;
 }) {
   return (
-    <div className="heading">
-      <div className="eyebrow">{tag}</div>
-      <h1>{title}</h1>
-      {children && <p>{children}</p>}
-    </div>
+    <VStack className="heading">
+      <VStack className="eyebrow">{tag}</VStack>
+      <UIHeading level={1}>{title}</UIHeading>
+      {children && <Text as="p">{children}</Text>}
+    </VStack>
   );
 }
 function Home() {
@@ -379,56 +376,55 @@ function Home() {
       <Heading tag="IELTS GENERAL TRAINING" title="Hôm nay bạn muốn luyện gì?">
         Chọn một kỹ năng. Tạo bài mới bằng AI. Làm bài và nhận phản hồi.
       </Heading>
-      <div className="practice-home-grid">
+      <Grid
+        columns={{
+          minWidth: 260,
+          max: 2,
+        }}
+        gap={4}
+      >
         {skills.map((s) => (
-          <Frame
-            key={s.path}
-            spacing="default"
-            dense
-            className="skill-frame [--frame-radius:var(--radius-lg)]"
-          >
-            <FrameHeader>
-              <div className="skill-frame-heading">
-                <s.icon size={16} aria-hidden="true" />
-                <div>
-                  <FrameTitle>{s.title}</FrameTitle>
-                  <FrameDescription>{s.subtitle}</FrameDescription>
-                </div>
-              </div>
-            </FrameHeader>
-            <FramePanel>
+          <Card key={s.path}>
+            <VStack gap={4}>
+              <HStack gap={3}>
+                <s.icon aria-hidden="true" />
+                <VStack gap={1}>
+                  <AstryxHeading level={2}>{s.title}</AstryxHeading>
+                  <Text color="secondary">{s.subtitle}</Text>
+                </VStack>
+              </HStack>
               <Link to={s.path} className="home-skill-link">
-                <span className="skill-frame-metric">
+                <Text type="large" weight="semibold">
                   {s.title === "Viết"
                     ? "Task 1 / 2"
                     : s.title === "Ngữ pháp"
                       ? "10–50 câu"
                       : "10 câu"}
-                </span>
-                <p>{s.description}</p>
-                <span className="home-skill-action">
-                  Bắt đầu luyện <ArrowUpRight size={16} aria-hidden="true" />
-                </span>
+                </Text>
+                <Text as="p" color="secondary">
+                  {s.description}
+                </Text>
+                <HStack gap={2}>
+                  <Text weight="medium">Bắt đầu luyện</Text>
+                  <ArrowUpRight size={16} aria-hidden="true" />
+                </HStack>
               </Link>
-            </FramePanel>
-            <FrameFooter>
-              <div className="skill-frame-footer">
-                <span>{s.meta}</span>
-                <span>AI Practice</span>
-              </div>
-            </FrameFooter>
-          </Frame>
+              <Text type="supporting" color="secondary">
+                {s.meta}
+              </Text>
+            </VStack>
+          </Card>
         ))}
-      </div>
+      </Grid>
       <HomeActivity />
-      <div className="practice-home-note">
-        <span className="status-dot" />
-        <p>
+      <VStack className="practice-home-note">
+        <Text className="status-dot" type="inherit" children={null} />
+        <Text as="p">
           Bài làm tự động lưu trên trình duyệt này. Bạn có thể dừng và tiếp tục
           khi quay lại.
-        </p>
+        </Text>
         <Link to="/history">Xem bài đã lưu →</Link>
-      </div>
+      </VStack>
     </>
   );
 }
@@ -460,7 +456,7 @@ function HomeActivity() {
     void load();
   }, []);
   return (
-    <div className="home-activity-grid">
+    <VStack className="home-activity-grid">
       <PracticePanel
         title="Bài luyện gần đây"
         description="Bài nghe, đọc và viết trên thiết bị này"
@@ -479,22 +475,22 @@ function HomeActivity() {
             </AlertDescription>
           </Alert>
         ) : !data ? (
-          <div
+          <VStack
             role="status"
             aria-label="Đang đọc bài làm"
             className="loading-question"
           >
             <Skeleton className="h-4 w-full motion-reduce:animate-none" />
             <Skeleton className="h-4 w-2/3 motion-reduce:animate-none" />
-          </div>
+          </VStack>
         ) : data.runs.length ? (
-          <div className="practice-history-list">
+          <VStack className="practice-history-list">
             {data.runs.slice(0, 5).map((run) => (
               <Link
                 key={run.id}
                 to={`/${run.exercise.settings.skill}?id=${run.id}`}
               >
-                <span>{run.exercise.title}</span>
+                <Text type="inherit">{run.exercise.title}</Text>
                 <small>
                   {skillNames[run.exercise.settings.skill]} ·{" "}
                   {new Date(run.date).toLocaleDateString("vi-VN")} ·{" "}
@@ -502,16 +498,16 @@ function HomeActivity() {
                 </small>
               </Link>
             ))}
-          </div>
+          </VStack>
         ) : (
-          <div className="home-empty">
+          <VStack className="home-empty">
             <BookOpen size={24} aria-hidden="true" />
-            <h2>Chưa có bài luyện đã lưu</h2>
-            <p>Tạo bài đầu tiên để bắt đầu lưu tiến độ tại đây.</p>
+            <UIHeading level={2}>Chưa có bài luyện đã lưu</UIHeading>
+            <Text as="p">Tạo bài đầu tiên để bắt đầu lưu tiến độ tại đây.</Text>
             <Button asChild variant="outline">
               <Link to="/listening">Tạo bài nghe</Link>
             </Button>
-          </div>
+          </VStack>
         )}
         <Button asChild variant="ghost">
           <Link to="/history">
@@ -525,40 +521,43 @@ function HomeActivity() {
       >
         {data ? (
           <dl className="workspace-metrics">
-            <div>
+            <VStack>
               <dt>Bài luyện đã tạo</dt>
               <dd>{data.runs.length + data.grammarCount}</dd>
-            </div>
-            <div>
+            </VStack>
+            <VStack>
               <dt>Bài đã hoàn thành</dt>
               <dd>
                 {data.runs.filter((r) => r.result).length +
                   data.completedGrammar}
               </dd>
-            </div>
+            </VStack>
           </dl>
         ) : (
-          <p className="muted">
+          <Text className="muted" as="p">
             {error ? "Chưa đọc được dữ liệu" : "Đang đọc tiến độ…"}
-          </p>
+          </Text>
         )}
-        <div className="workspace-goal">
-          <span>Mục tiêu Overall</span>
+        <VStack className="workspace-goal">
+          <Text type="inherit">Mục tiêu Overall</Text>
           <strong>6.5</strong>
-          <p>Nghe 7.0 · Đọc 7.0 · Viết 6.0+</p>
-        </div>
+          <Text as="p">Nghe 7.0 · Đọc 7.0 · Viết 6.0+</Text>
+        </VStack>
         <Button asChild variant="outline">
           <Link to="/settings">Sao lưu & cài đặt</Link>
         </Button>
       </PracticePanel>
-    </div>
+    </VStack>
   );
 }
-
 function PracticeHistory() {
   const [runs, setRuns] = useState<PracticeRecord[]>([]),
     [legacy, setLegacy] = useState<
-      { id: string; text: string; feedback: string }[]
+      {
+        id: string;
+        text: string;
+        feedback: string;
+      }[]
     >([]),
     [error, setError] = useState("");
   useEffect(() => {
@@ -600,13 +599,17 @@ function PracticeHistory() {
       <Heading tag="YOUR WORK" title="Lịch sử bài làm">
         Bài đã tạo, bài đang làm và phản hồi của bạn.
       </Heading>
-      {error && <p role="alert">{error}</p>}
+      {error && (
+        <Text role="alert" as="p">
+          {error}
+        </Text>
+      )}
       <PracticePanel title="Bài luyện AI">
         {runs.length ? (
-          <div className="practice-history-list">
+          <VStack className="practice-history-list">
             {runs.map((r) => (
               <Link key={r.id} to={`/${r.exercise.settings.skill}?id=${r.id}`}>
-                <span>{r.exercise.title}</span>
+                <Text type="inherit">{r.exercise.title}</Text>
                 <small>
                   {skillNames[r.exercise.settings.skill]} ·{" "}
                   {new Date(r.date).toLocaleDateString("vi-VN")} ·{" "}
@@ -614,36 +617,35 @@ function PracticeHistory() {
                 </small>
               </Link>
             ))}
-          </div>
+          </VStack>
         ) : (
-          <p>
+          <Text as="p">
             Chưa có bài Nghe, Đọc hoặc Viết mới.{" "}
             <Link to="/">Chọn một kỹ năng để bắt đầu.</Link>
-          </p>
+          </Text>
         )}
-        <p>
+        <Text as="p">
           <Link to="/grammar">Mở bài ngữ pháp và các bài đã lưu →</Link>
-        </p>
+        </Text>
       </PracticePanel>
       <PracticePanel>
         <details className="practice-history">
           <summary>Lịch sử cũ ({legacy.length} bài làm)</summary>
-          <p>
+          <Text as="p">
             Dữ liệu trước khi đổi giao diện vẫn được giữ. Bạn có thể xuất toàn
             bộ trong phần sao lưu.
-          </p>
+          </Text>
           {legacy.map((x) => (
-            <div className="answer-feedback" key={x.id}>
-              <p>{x.text}</p>
-              <p>{x.feedback}</p>
-            </div>
+            <VStack className="answer-feedback" key={x.id}>
+              <Text as="p">{x.text}</Text>
+              <Text as="p">{x.feedback}</Text>
+            </VStack>
           ))}
         </details>
       </PracticePanel>
     </>
   );
 }
-
 function Settings() {
   const [message, setMessage] = useState("");
   const refresh = async () => {};
@@ -669,24 +671,26 @@ function Settings() {
         Your learning history is stored locally in this browser.
       </Heading>
       <PracticePanel title="Learning profile">
-        <p>
+        <Text as="p">
           IELTS General Training · Current estimate 5.0–5.5 · Overall target 6.5
-        </p>
-        <p>Listening 7.0 · Reading 7.0 · Writing 6.0+</p>
-        <p>Daily plan: 180 minutes · 24 weeks</p>
-        <h2>Backup & restore</h2>
-        <p>
+        </Text>
+        <Text as="p">Listening 7.0 · Reading 7.0 · Writing 6.0+</Text>
+        <Text as="p">Daily plan: 180 minutes · 24 weeks</Text>
+        <UIHeading level={2}>Backup & restore</UIHeading>
+        <Text as="p">
           Export regularly to keep your progress when switching devices or
           clearing browser data.
-        </p>
+        </Text>
         <Button onClick={() => void backup()}>Export backup</Button>
-        <label className="field import">
+        <VStack className="field import">
           Restore backup (replaces local progress)
-          <Input
-            type="file"
+          <FileInput
+            label="Restore backup (replaces local progress)"
+            isLabelHidden
+            value={null}
             accept="application/json"
-            onChange={async (e) => {
-              const file = e.target.files?.[0];
+            onChange={async (selected) => {
+              const file = Array.isArray(selected) ? selected[0] : selected;
               if (!file) return;
               try {
                 const data = JSON.parse(await file.text());
@@ -706,16 +710,18 @@ function Settings() {
               }
             }}
           />
-        </label>
-        <p role="status">{message}</p>
-        <p>
+        </VStack>
+        <Text role="status" as="p">
+          {message}
+        </Text>
+        <Text as="p">
           Bốn kỹ năng: Nghe, Đọc, Viết và Ngữ pháp. Không có bài học lý thuyết
           hay điều kiện mở khoá.
-        </p>
-        <p>
+        </Text>
+        <Text as="p">
           Âm thanh đã tải được lưu trên thiết bị này; bản sao lưu JSON chứa bài
           làm và kết quả, không kèm file âm thanh.
-        </p>
+        </Text>
       </PracticePanel>
     </>
   );

@@ -1,3 +1,7 @@
+import { RadioList, RadioListItem } from "@astryxdesign/core/RadioList";
+import { Text } from "../astryx/typography";
+import { Heading as UIHeading } from "../astryx/typography";
+import { VStack } from "@astryxdesign/core/VStack";
 import { AssessmentReport } from "../writing/AssessmentReport";
 import { Link } from "react-router-dom";
 import { Textarea } from "../ui/textarea";
@@ -5,8 +9,8 @@ import { Input } from "../ui/input";
 // Date.now() below preserves existing saved-run timestamps and server expiry checks.
 // These C4 exceptions are data lifecycle logic, not render keys or animation.
 import { NativeSelect } from "../ui/native-select";
-import { Alert, AlertTitle, AlertDescription } from "../reui/alert";
-import { Badge } from "../reui/badge";
+import { Alert, AlertTitle, AlertDescription } from "../astryx/feedback";
+import { Badge } from "../astryx/feedback";
 import { PracticePanel, PracticeLoading } from "./PracticePanel";
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams } from "react-router-dom";
@@ -173,7 +177,10 @@ export function SkillPractice({ skill }: { skill: Skill }) {
     if (!live.current || live.current.submitted) return;
     const next = {
       ...live.current,
-      answers: { ...live.current.answers, [key]: value },
+      answers: {
+        ...live.current.answers,
+        [key]: value,
+      },
       updatedAt: Date.now(),
     };
     show(next);
@@ -203,7 +210,11 @@ export function SkillPractice({ skill }: { skill: Skill }) {
       await db.practiceRuns.put(current);
       show(current);
       const result = await gradePractice(current);
-      const next = { ...current, result, updatedAt: Date.now() };
+      const next = {
+        ...current,
+        result,
+        updatedAt: Date.now(),
+      };
       await db.practiceRuns.put(next);
       show(next);
       await refresh();
@@ -231,27 +242,29 @@ export function SkillPractice({ skill }: { skill: Skill }) {
     record?.answers.writing?.trim().split(/\s+/).filter(Boolean).length ?? 0;
   const expired = !!exercise && exercise.expiresAt <= Date.now();
   return (
-    <div className="practice-redesign">
-      <div className="heading">
-        <div className="eyebrow">IELTS GENERAL TRAINING · AI PRACTICE</div>
-        <h1>Luyện {skillNames[skill].toLowerCase()}</h1>
-        <p>
+    <VStack className="practice-redesign">
+      <VStack className="heading">
+        <VStack className="eyebrow">
+          IELTS GENERAL TRAINING · AI PRACTICE
+        </VStack>
+        <UIHeading level={1}>Luyện {skillNames[skill].toLowerCase()}</UIHeading>
+        <Text as="p">
           {skill === "listening"
             ? "Nghe audio, trả lời câu hỏi và nhận phản hồi sau khi nộp."
             : skill === "reading"
               ? "Đọc một đoạn mới, trả lời câu hỏi và đối chiếu dẫn chứng."
               : "Viết theo đề mới và nhận góp ý cụ thể cho bài của bạn."}
-        </p>
-      </div>
+        </Text>
+      </VStack>
       {skill === "writing" && (
-        <div className="writing-row">
+        <VStack className="writing-row">
           <Button asChild variant="outline">
             <Link to="/writing-assessment">Chấm bài viết có sẵn</Link>
           </Button>
           <Button asChild variant="ghost">
             <Link to="/writing-review">Writing Review</Link>
           </Button>
-        </div>
+        </VStack>
       )}
       {!loaded && <PracticeLoading title="Đang đọc bài làm đã lưu…" />}
       {loaded && !record && (
@@ -261,8 +274,8 @@ export function SkillPractice({ skill }: { skill: Skill }) {
           description="Một đề mới, phù hợp với mục tiêu của bạn."
           accessory={<Badge variant="outline">{skillNames[skill]} · AI</Badge>}
         >
-          <div className="builder-controls">
-            <label>
+          <VStack className="builder-controls">
+            <VStack>
               Độ khó
               <NativeSelect
                 aria-label="Độ khó"
@@ -274,9 +287,9 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                   <option key={l}>{l}</option>
                 ))}
               </NativeSelect>
-            </label>
+            </VStack>
             {skill === "writing" && (
-              <label>
+              <VStack>
                 Dạng bài
                 <NativeSelect
                   aria-label="Dạng bài"
@@ -287,9 +300,9 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                   <option value="task1">Task 1 · Thư (150+ từ)</option>
                   <option value="task2">Task 2 · Bài luận (250+ từ)</option>
                 </NativeSelect>
-              </label>
+              </VStack>
             )}
-            <label>
+            <VStack>
               Chủ đề (tuỳ chọn)
               <Input
                 aria-label="Chủ đề"
@@ -299,8 +312,8 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                 disabled={!!busy}
                 placeholder="Công việc, đi lại, cộng đồng…"
               />
-            </label>
-          </div>
+            </VStack>
+          </VStack>
           <Button type="button" onClick={() => void create()} disabled={!!busy}>
             {busy ? "Đang tạo bài tập…" : "Tạo bài bằng AI"}
           </Button>
@@ -319,8 +332,8 @@ export function SkillPractice({ skill }: { skill: Skill }) {
       )}
       {record && exercise && (
         <>
-          <div className="practice-toolbar">
-            <span>
+          <VStack className="practice-toolbar">
+            <Text type="inherit">
               {exercise.settings.level} ·{" "}
               {skill === "writing"
                 ? exercise.settings.task === "task1"
@@ -328,7 +341,7 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                   : "Task 2 · Bài luận"
                 : `${exercise.questions.length} câu hỏi`}{" "}
               · Tự động lưu
-            </span>
+            </Text>
             <Button
               type="button"
               variant="outline"
@@ -340,7 +353,7 @@ export function SkillPractice({ skill }: { skill: Skill }) {
             >
               Tạo bài luyện mới
             </Button>
-          </div>
+          </VStack>
           <section
             ref={work}
             className={`skill-workspace ${skill === "writing" ? "writing-workspace" : ""}`}
@@ -350,28 +363,36 @@ export function SkillPractice({ skill }: { skill: Skill }) {
               <Badge variant="outline">
                 {skillNames[skill]} · {exercise.settings.level}
               </Badge>
-              <p>{exercise.instructionsVi}</p>
+              <Text as="p">{exercise.instructionsVi}</Text>
               {skill === "reading" && (
-                <div className="reading-passage">
+                <VStack className="reading-passage">
                   {exercise.passage.split(/\n\s*\n/).map((p, i) => (
-                    <p key={i}>{p}</p>
+                    <Text key={i} as="p">
+                      {p}
+                    </Text>
                   ))}
-                </div>
+                </VStack>
               )}
               {skill === "writing" && (
                 <>
-                  <div className="writing-prompt">{exercise.writingPrompt}</div>
-                  <p className="muted">
+                  <VStack className="writing-prompt">
+                    {exercise.writingPrompt}
+                  </VStack>
+                  <Text className="muted" as="p">
                     Ít nhất {exercise.minWords} từ ·{" "}
                     {exercise.settings.task === "task1"
                       ? "Khoảng 20 phút"
                       : "Khoảng 40 phút"}
-                  </p>
+                  </Text>
                 </>
               )}
               {skill === "listening" && (
                 <>
-                  {audioLoading && <p role="status">Đang tạo audio AI…</p>}
+                  {audioLoading && (
+                    <Text role="status" as="p">
+                      Đang tạo audio AI…
+                    </Text>
+                  )}
                   {audioUrl && (
                     <audio
                       controls
@@ -386,8 +407,8 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                     />
                   )}
                   {audioError && (
-                    <div role="alert">
-                      <p>{audioError}</p>
+                    <VStack role="alert">
+                      <Text as="p">{audioError}</Text>
                       <Button
                         type="button"
                         disabled={audioLoading}
@@ -396,18 +417,18 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                       >
                         Thử tải audio lại
                       </Button>
-                    </div>
+                    </VStack>
                   )}
-                  <p className="muted">
+                  <Text className="muted" as="p">
                     Audio được tạo bằng AI. Transcript chỉ mở sau khi nộp bài.
                     Bạn có thể nghe lại để luyện tập.
-                  </p>
+                  </Text>
                 </>
               )}
               {result?.transcript && (
                 <details className="transcript">
                   <summary>Transcript và đối chiếu</summary>
-                  <p>{result.transcript}</p>
+                  <Text as="p">{result.transcript}</Text>
                 </details>
               )}
             </PracticePanel>
@@ -430,6 +451,7 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                     <Textarea
                       className="field-sizing-fixed"
                       id="writing-answer"
+                      aria-label="Viết bằng tiếng Anh"
                       rows={18}
                       value={record.answers.writing ?? ""}
                       maxLength={8000}
@@ -437,9 +459,9 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                       onChange={(e) => answer("writing", e.target.value)}
                       placeholder="Start writing here…"
                     />
-                    <p aria-live="polite">
+                    <Text aria-live="polite" as="p">
                       {words} từ / tối thiểu {exercise.minWords}
-                    </p>
+                    </Text>
                   </>
                 ) : (
                   exercise.questions.map((q) => (
@@ -452,18 +474,22 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                         {q.number}. {q.prompt}
                       </legend>
                       {q.type === "multiple_choice" ? (
-                        q.options.map((o) => (
-                          <label className="answer-choice" key={o.id}>
-                            <input
-                              type="radio"
-                              name={`question-${q.number}`}
+                        <RadioList
+                          label={`Câu ${q.number}`}
+                          isLabelHidden
+                          value={record.answers[q.number] ?? ""}
+                          isDisabled={record.submitted || !!busy}
+                          htmlName={`question-${q.number}`}
+                          onChange={(value) => answer(String(q.number), value)}
+                        >
+                          {q.options.map((o) => (
+                            <RadioListItem
+                              key={o.id}
                               value={o.id}
-                              checked={record.answers[q.number] === o.id}
-                              onChange={() => answer(String(q.number), o.id)}
+                              label={o.text}
                             />
-                            {o.text}
-                          </label>
-                        ))
+                          ))}
+                        </RadioList>
                       ) : q.type === "true_false_not_given" ? (
                         <NativeSelect
                           aria-label={`Câu ${q.number}`}
@@ -518,15 +544,15 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                   </Button>
                 )}
                 {expired && !result && (
-                  <p role="alert">
+                  <Text role="alert" as="p">
                     Bài đã hết thời hạn chấm. Nội dung và bài làm đã lưu vẫn
                     được giữ.
-                  </p>
+                  </Text>
                 )}
                 {busy === "grade" && (
-                  <p role="status">
+                  <Text role="status" as="p">
                     Đang đối chiếu bài làm. Bạn không cần nhập lại câu trả lời.
-                  </p>
+                  </Text>
                 )}
               </form>
             </PracticePanel>
@@ -537,38 +563,38 @@ export function SkillPractice({ skill }: { skill: Skill }) {
               aria-label="Kết quả chấm AI"
             >
               <Badge variant="success-light">Đã chấm bài</Badge>
-              <div className="eyebrow">PHẢN HỒI SAU KHI NỘP</div>
-              <h2>
+              <VStack className="eyebrow">PHẢN HỒI SAU KHI NỘP</VStack>
+              <UIHeading level={2}>
                 {skill === "writing"
                   ? result.bandEstimate === null
                     ? "Bài viết cần xem lại"
                     : `Band ước lượng: ${result.bandEstimate.toFixed(1)}`
                   : `Kết quả: ${result.score}/${result.maxScore}`}
-              </h2>
+              </UIHeading>
               {skill !== "writing" && (
-                <p>
+                <Text as="p">
                   Điểm của bài luyện ngắn, không quy đổi thành IELTS band. Câu
                   AI chưa chắc chắn được để riêng, không tính sai.
-                </p>
+                </Text>
               )}
               {result.items.map((item) => {
                 const reveal = result.reveals.find(
                   (q) => q.number === item.number,
                 );
                 return (
-                  <div className="answer-feedback" key={item.number}>
-                    <h3>
+                  <VStack className="answer-feedback" key={item.number}>
+                    <UIHeading level={3}>
                       Câu {item.number} ·{" "}
                       {item.status === "correct"
                         ? "Đúng"
                         : item.status === "incorrect"
                           ? "Chưa đúng"
                           : "Cần xem lại"}
-                    </h3>
-                    <p>{item.feedbackVi}</p>
+                    </UIHeading>
+                    <Text as="p">{item.feedbackVi}</Text>
                     {reveal && (
                       <>
-                        <p>
+                        <Text as="p">
                           <strong>Đáp án tham khảo:</strong>{" "}
                           {reveal.answers
                             .map(
@@ -577,23 +603,23 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                                 a,
                             )
                             .join(" / ")}
-                        </p>
+                        </Text>
                         {reveal.evidence && (
                           <blockquote>{reveal.evidence}</blockquote>
                         )}
-                        <p>{reveal.explanationVi}</p>
+                        <Text as="p">{reveal.explanationVi}</Text>
                       </>
                     )}
-                  </div>
+                  </VStack>
                 );
               })}
               {result.writing && (
                 <>
-                  <p>
+                  <Text as="p">
                     Ước lượng luyện tập bằng AI, không phải điểm IELTS chính
                     thức.
-                  </p>
-                  <div className="writing-scores">
+                  </Text>
+                  <VStack className="writing-scores">
                     {[
                       [
                         "Task Achievement / Response",
@@ -603,32 +629,32 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                       ["Lexical Resource", result.writing.vocabulary],
                       ["Grammar", result.writing.grammar],
                     ].map(([k, v]) => (
-                      <div key={k}>
-                        <span>{k}</span>
+                      <VStack key={k}>
+                        <Text type="inherit">{k}</Text>
                         <strong>{v}</strong>
-                      </div>
+                      </VStack>
                     ))}
-                  </div>
-                  <p>{result.writing.feedbackVi}</p>
-                  <h3>Điểm làm tốt</h3>
+                  </VStack>
+                  <Text as="p">{result.writing.feedbackVi}</Text>
+                  <UIHeading level={3}>Điểm làm tốt</UIHeading>
                   <ul>
                     {result.writing.strengthsVi.map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
-                  <h3>Ưu tiên cải thiện</h3>
+                  <UIHeading level={3}>Ưu tiên cải thiện</UIHeading>
                   <ul>
                     {result.writing.improvementsVi.map((t) => (
                       <li key={t}>{t}</li>
                     ))}
                   </ul>
                   {result.writing.corrections.map((c, i) => (
-                    <div className="answer-feedback" key={i}>
-                      <p>
+                    <VStack className="answer-feedback" key={i}>
+                      <Text as="p">
                         <del>{c.original}</del> → <strong>{c.corrected}</strong>
-                      </p>
-                      <p>{c.reasonVi}</p>
-                    </div>
+                      </Text>
+                      <Text as="p">{c.reasonVi}</Text>
+                    </VStack>
                   ))}
                 </>
               )}
@@ -645,9 +671,9 @@ export function SkillPractice({ skill }: { skill: Skill }) {
             <summary>
               Bài {skillNames[skill].toLowerCase()} đã lưu ({history.length})
             </summary>
-            <div className="practice-history-list">
+            <VStack className="practice-history-list">
               {history.map((r) => (
-                <button
+                <Button
                   key={r.id}
                   disabled={!!busy}
                   onClick={() => {
@@ -655,7 +681,7 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                     setError("");
                   }}
                 >
-                  <span>{r.exercise.title}</span>
+                  <Text type="inherit">{r.exercise.title}</Text>
                   <small>
                     {new Date(r.date).toLocaleDateString("vi-VN")} ·{" "}
                     {r.result
@@ -664,12 +690,12 @@ export function SkillPractice({ skill }: { skill: Skill }) {
                         ? "Chờ chấm"
                         : "Đang làm"}
                   </small>
-                </button>
+                </Button>
               ))}
-            </div>
+            </VStack>
           </details>
         </PracticePanel>
       )}
-    </div>
+    </VStack>
   );
 }

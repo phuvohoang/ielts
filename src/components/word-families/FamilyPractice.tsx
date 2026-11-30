@@ -1,11 +1,16 @@
+import { Grid } from "@astryxdesign/core/Grid";
+import { Heading as UIHeading } from "../astryx/typography";
+import { HStack } from "@astryxdesign/core/HStack";
+import { VStack } from "@astryxdesign/core/VStack";
+import { Text } from "../astryx/typography";
 import { useEffect, useRef, useState } from "react";
 import { PracticePanel } from "../practice/PracticePanel";
 import { Button } from "../ui/button";
 import { Input } from "../ui/input";
 import { NativeSelect } from "../ui/native-select";
 import { Progress } from "../ui/progress";
-import { Badge } from "../reui/badge";
-import { Alert, AlertDescription } from "../reui/alert";
+import { Badge } from "../astryx/feedback";
+import { Alert, AlertDescription } from "../astryx/feedback";
 import {
   parts,
   labels,
@@ -148,7 +153,13 @@ export function FamilyPractice({
       updatedAt: Date.now(),
       questions: old.questions.map((q, i) =>
         i === old.index
-          ? { ...q, answers: { ...q.answers, [part]: value } }
+          ? {
+              ...q,
+              answers: {
+                ...q.answers,
+                [part]: value,
+              },
+            }
           : q,
       ),
     };
@@ -227,7 +238,7 @@ export function FamilyPractice({
     visibleHistory = Math.min(historyPage, historyPages - 1);
   const recent = runs.slice(visibleHistory * 20, visibleHistory * 20 + 20);
   return (
-    <div className="flex min-w-0 flex-col gap-6">
+    <VStack className="flex min-w-0 flex-col" gap={6}>
       {error && (
         <Alert variant="destructive" role="alert">
           <AlertDescription>
@@ -248,15 +259,23 @@ export function FamilyPractice({
           </AlertDescription>
         </Alert>
       )}
-      {busy && <p role="status">Đang lưu trên thiết bị…</p>}
-      {notice && <p role="status">{notice}</p>}
+      {busy && (
+        <Text role="status" as="p">
+          Đang lưu trên thiết bị…
+        </Text>
+      )}
+      {notice && (
+        <Text role="status" as="p">
+          {notice}
+        </Text>
+      )}
       {!run && (
         <PracticePanel
           title="Thiết lập luyện tập"
           description={`${families.length} word families trong thư viện · ${incorrectIds.size} mục còn từ loại trả lời sai.`}
         >
-          <div className="flex flex-wrap gap-4">
-            <label className="flex flex-col gap-2">
+          <HStack className="flex flex-wrap" gap={4}>
+            <VStack className="flex flex-col" gap={2}>
               Số câu
               <NativeSelect
                 aria-label="Số câu"
@@ -276,8 +295,8 @@ export function FamilyPractice({
                   </option>
                 ))}
               </NativeSelect>
-            </label>
-            <label className="flex flex-col gap-2">
+            </VStack>
+            <VStack className="flex flex-col" gap={2}>
               Nguồn luyện
               <NativeSelect
                 ref={sourceControl}
@@ -297,14 +316,14 @@ export function FamilyPractice({
                   Previously incorrect words ({incorrectIds.size})
                 </option>
               </NativeSelect>
-            </label>
-          </div>
-          <p>
+            </VStack>
+          </HStack>
+          <Text as="p">
             {available.length} word families phù hợp. Chỉ chọn từ trong thư viện
             của bạn; không dùng AI. Verb được cho sẵn; chỉ chấm Noun, Adjective,
             Adverb. Mục chỉ có Verb không đưa vào bài luyện.
-          </p>
-          <div className="flex gap-2">
+          </Text>
+          <HStack className="flex" gap={2}>
             <Button
               type="button"
               size="sm"
@@ -321,9 +340,9 @@ export function FamilyPractice({
             >
               Về Word Library
             </Button>
-          </div>
+          </HStack>
           {!available.length && (
-            <p>
+            <Text as="p">
               {pool === "selected"
                 ? selectedTotal
                   ? "Các từ đã chọn chỉ có Verb. Chọn từ có Noun, Adjective hoặc Adverb để luyện."
@@ -333,7 +352,7 @@ export function FamilyPractice({
                   : families.length
                     ? "Chưa có từ phù hợp với bộ lọc này. Chọn tất cả từ hoặc nhập thêm dữ liệu."
                     : "Thư viện trống. Nhập từ trước khi luyện."}
-            </p>
+            </Text>
           )}
         </PracticePanel>
       )}
@@ -350,15 +369,21 @@ export function FamilyPractice({
             }
             aria-label="Tiến độ Word Families"
           />
-          <h3 className="font-semibold tracking-tight break-words">
+          <UIHeading
+            className="font-semibold tracking-tight break-words"
+            level={3}
+          >
             {q.family.data.meaning_vi}
             {q.verbGiven && (
               <>
                 {" "}
-                · <span lang="en">{q.family.data.verb.join(" / ") || "—"}</span>
+                ·{" "}
+                <Text lang="en" type="inherit">
+                  {q.family.data.verb.join(" / ") || "—"}
+                </Text>
               </>
             )}
-          </h3>
+          </UIHeading>
           <form
             className="flex flex-col gap-4"
             onSubmit={(e) => {
@@ -366,7 +391,7 @@ export function FamilyPractice({
               void (q.checked ? next() : check());
             }}
           >
-            <div className="grid gap-4 sm:grid-cols-2">
+            <Grid className="grid sm:grid-cols-2" gap={4}>
               {parts
                 .filter(
                   (p) =>
@@ -375,8 +400,8 @@ export function FamilyPractice({
                 .map((part, i) => {
                   const result = feedback?.find((x) => x.part === part);
                   return (
-                    <div key={part} className="flex flex-col gap-2">
-                      <label className="flex flex-col gap-2">
+                    <VStack key={part} className="flex flex-col" gap={2}>
+                      <VStack className="flex flex-col" gap={2}>
                         {labels[part]}
                         <Input
                           ref={i === 0 ? first : undefined}
@@ -395,12 +420,13 @@ export function FamilyPractice({
                           value={q.answers[part] ?? ""}
                           onChange={(e) => change(part, e.target.value)}
                         />
-                      </label>
+                      </VStack>
                       {result && (
-                        <div
+                        <VStack
                           id={`feedback-${part}`}
                           role="status"
-                          className="flex flex-col gap-2"
+                          className="flex flex-col"
+                          gap={2}
                         >
                           <Badge
                             variant={
@@ -411,33 +437,35 @@ export function FamilyPractice({
                           >
                             {result.correct ? "Đúng" : "Sai"}
                           </Badge>
-                          <p>
+                          <Text as="p">
                             Câu bạn nhập:{" "}
-                            <span
+                            <Text
                               lang="en"
                               className="whitespace-pre-wrap break-words"
+                              type="inherit"
                             >
                               {result.answer || "(để trống)"}
-                            </span>
-                          </p>
+                            </Text>
+                          </Text>
                           {!result.correct && (
-                            <p>
+                            <Text as="p">
                               Đáp án chấp nhận:{" "}
-                              <span
+                              <Text
                                 lang="en"
                                 className="whitespace-pre-wrap break-words"
+                                type="inherit"
                               >
                                 {result.accepted.join(" / ")}
-                              </span>
-                            </p>
+                              </Text>
+                            </Text>
                           )}
-                        </div>
+                        </VStack>
                       )}
-                    </div>
+                    </VStack>
                   );
                 })}
-            </div>
-            <p className="text-muted-foreground">
+            </Grid>
+            <Text className="text-muted-foreground" as="p">
               {parts
                 .filter(
                   (p) =>
@@ -451,8 +479,8 @@ export function FamilyPractice({
               )
                 ? ": — · Không có trong dữ liệu, không tính điểm."
                 : ""}
-            </p>
-            <div className="flex flex-wrap gap-2">
+            </Text>
+            <HStack className="flex flex-wrap" gap={2}>
               <Button type="submit" size="sm" disabled={busy || q.checked}>
                 Check Answers
               </Button>
@@ -483,7 +511,7 @@ export function FamilyPractice({
               >
                 Lưu và về thiết lập
               </Button>
-            </div>
+            </HStack>
           </form>
         </PracticePanel>
       )}
@@ -503,7 +531,7 @@ export function FamilyPractice({
                 </li>
               ))}
             </ul>
-            <div className="flex flex-wrap gap-2">
+            <HStack className="flex flex-wrap" gap={2}>
               <Button
                 type="button"
                 size="sm"
@@ -539,36 +567,47 @@ export function FamilyPractice({
               >
                 Về thiết lập
               </Button>
-            </div>
+            </HStack>
           </PracticePanel>
           <PracticePanel
             title="Câu trả lời sai"
             description="Giữ nguyên câu bạn đã nhập; không tự chấp nhận lỗi chính tả."
           >
             {!summary.incorrect.length ? (
-              <p>Bạn đã trả lời đúng tất cả các dạng từ có trong phiên này.</p>
+              <Text as="p">
+                Bạn đã trả lời đúng tất cả các dạng từ có trong phiên này.
+              </Text>
             ) : (
               summary.incorrect.map((item) => (
-                <div
+                <VStack
                   key={`${item.familyId}:${item.part}`}
-                  className="flex flex-col gap-2"
+                  className="flex flex-col"
+                  gap={2}
                 >
-                  <h3 className="font-semibold">
+                  <UIHeading className="font-semibold" level={3}>
                     {item.meaning} · {labels[item.part]}
-                  </h3>
-                  <p>
+                  </UIHeading>
+                  <Text as="p">
                     Bạn nhập:{" "}
-                    <span lang="en" className="whitespace-pre-wrap break-words">
+                    <Text
+                      lang="en"
+                      className="whitespace-pre-wrap break-words"
+                      type="inherit"
+                    >
                       {item.answer || "(để trống)"}
-                    </span>
-                  </p>
-                  <p>
+                    </Text>
+                  </Text>
+                  <Text as="p">
                     Đáp án:{" "}
-                    <span lang="en" className="whitespace-pre-wrap break-words">
+                    <Text
+                      lang="en"
+                      className="whitespace-pre-wrap break-words"
+                      type="inherit"
+                    >
                       {item.accepted.join(" / ")}
-                    </span>
-                  </p>
-                </div>
+                    </Text>
+                  </Text>
+                </VStack>
               ))
             )}
           </PracticePanel>
@@ -579,27 +618,29 @@ export function FamilyPractice({
         description="Từ loại sai ở lần kiểm tra gần nhất; câu đúng ở lần luyện sau sẽ gỡ điểm yếu tương ứng."
       >
         {!incorrectIds.size ? (
-          <p>Chưa có điểm yếu cần ôn. Hoàn thành một phiên để xem thống kê.</p>
+          <Text as="p">
+            Chưa có điểm yếu cần ôn. Hoàn thành một phiên để xem thống kê.
+          </Text>
         ) : (
           families
             .filter((f) => incorrectIds.has(f.id))
             .slice(0, 50)
             .map((f) => (
-              <p key={f.id}>
+              <Text key={f.id} as="p">
                 {f.data.meaning_vi}:{" "}
                 {weaknesses
                   .find((w) => w.familyId === f.id)
                   ?.incorrect.filter((p) => p !== "verb" && f.data[p].length)
                   .map((p) => labels[p])
                   .join(", ")}
-              </p>
+              </Text>
             ))
         )}
         {incorrectIds.size > 50 && (
-          <p>
+          <Text as="p">
             Hiển thị 50 mục đầu; bộ lọc luyện sai dùng toàn bộ{" "}
             {incorrectIds.size} mục.
-          </p>
+          </Text>
         )}
       </PracticePanel>
       <PracticePanel
@@ -607,19 +648,25 @@ export function FamilyPractice({
         description="Bản nháp, thứ tự câu và đáp án gốc được lưu trên thiết bị; có trong sao lưu chung."
       >
         {!runs.length ? (
-          <p>Chưa có phiên luyện. Bắt đầu từ thư viện đã nhập của bạn.</p>
+          <Text as="p">
+            Chưa có phiên luyện. Bắt đầu từ thư viện đã nhập của bạn.
+          </Text>
         ) : (
           recent.map((item) => {
             const stats = summarize(item);
             return (
-              <div key={item.id} className="flex flex-wrap items-center gap-3">
-                <span>
+              <HStack
+                key={item.id}
+                className="flex flex-wrap items-center"
+                gap={3}
+              >
+                <Text type="inherit">
                   {new Date(item.createdAt).toLocaleString("vi-VN")} ·{" "}
                   {item.questions.length} câu ·{" "}
                   {item.completed
                     ? `${stats.score}/${stats.total} điểm`
                     : `Đang luyện ${item.questions.filter((q) => q.checked).length}/${item.questions.length}`}
-                </span>
+                </Text>
                 <Button
                   type="button"
                   size="sm"
@@ -635,12 +682,12 @@ export function FamilyPractice({
                 >
                   {item.completed ? "Xem kết quả" : "Tiếp tục"}
                 </Button>
-              </div>
+              </HStack>
             );
           })
         )}
         {runs.length > 20 && (
-          <div className="flex items-center gap-3">
+          <HStack className="flex items-center" gap={3}>
             <Button
               type="button"
               variant="outline"
@@ -650,9 +697,9 @@ export function FamilyPractice({
             >
               Lịch sử trước
             </Button>
-            <span>
+            <Text type="inherit">
               Trang {visibleHistory + 1}/{historyPages}
-            </span>
+            </Text>
             <Button
               type="button"
               variant="outline"
@@ -662,9 +709,9 @@ export function FamilyPractice({
             >
               Lịch sử sau
             </Button>
-          </div>
+          </HStack>
         )}
       </PracticePanel>
-    </div>
+    </VStack>
   );
 }
