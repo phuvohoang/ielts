@@ -40,7 +40,7 @@
     --success: var(--color-success);
     --destructive: var(--color-error);
     --ring: var(--focus-outline-color);
-    --radius: var(--radius-3);
+    --radius: var(--radius-container);
   }
   .workspace-content {
     min-width: 0;
@@ -89,6 +89,8 @@
   }
   .practice-panel {
     min-width: 0;
+    margin: 0;
+    border-radius: var(--radius-container);
   }
   .practice-panel-body {
     display: flex;
@@ -787,6 +789,56 @@
   @media (max-width: 600px) {
     .writing-criteria {
       grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+/* Glass-dark-ui: decorative edges never intercept form or link interactions. */
+@layer components {
+  .border-gradient {
+    position: relative;
+  }
+  .border-gradient::before {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(
+      145deg,
+      color-mix(in srgb, var(--color-text-secondary) 22%, transparent),
+      color-mix(in srgb, var(--color-accent) 40%, transparent) 42%,
+      color-mix(in srgb, var(--color-background-purple) 30%, transparent) 72%,
+      color-mix(in srgb, var(--color-text-secondary) 10%, transparent)
+    );
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+  .skill-glass:hover {
+    border-color: var(--color-accent);
+  }
+  .home-skill-link:focus-visible {
+    outline: var(--focus-outline-width) solid var(--focus-outline-color);
+    outline-offset: var(--spacing-1);
+    border-radius: var(--radius-element);
+  }
+  @supports not (
+    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+  ) {
+    .practice-panel,
+    .astryx-card,
+    .astryx-dialog,
+    .astryx-selector-popup,
+    .astryx-app-shell-header,
+    .astryx-app-shell-sidenav {
+      background-color: var(--color-background-card);
     }
   }
 }

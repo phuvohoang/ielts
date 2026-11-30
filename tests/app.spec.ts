@@ -50,7 +50,7 @@ test("four-skill workspace removes theory, lessons and gates and keeps mobile la
     fullPage: true,
   });
 });
-test("setup selects and topic inputs share component height and a neutral theme", async ({
+test("setup selects and topic inputs share component height and an accessible dark glass theme", async ({
   page,
 }) => {
   for (const skill of ["listening", "reading", "writing"]) {
@@ -80,12 +80,28 @@ test("setup selects and topic inputs share component height and a neutral theme"
       name: "Tạo bài bằng AI",
       exact: true,
     });
-    const color = await button.evaluate(
-      (el) => getComputedStyle(el).backgroundColor,
+    const contrast = await button.evaluate((el) => {
+      const style = getComputedStyle(el);
+      const luminance = (color: string) => {
+        const rgb = color
+          .match(/[\d.]+/g)!
+          .slice(0, 3)
+          .map(Number)
+          .map((v) => {
+            const c = v / 255;
+            return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+          });
+        return rgb[0] * 0.2126 + rgb[1] * 0.7152 + rgb[2] * 0.0722;
+      };
+      const a = luminance(style.color),
+        b = luminance(style.backgroundColor);
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    });
+    expect(contrast).toBeGreaterThanOrEqual(4.5);
+    await expect(page.locator("html")).toHaveAttribute(
+      "data-astryx-scheme",
+      "dark",
     );
-    const channels = color.match(/\d+/g)!.slice(0, 3).map(Number);
-    expect(channels[0]).toBe(channels[1]);
-    expect(channels[1]).toBe(channels[2]);
     await expect(level).toBeEnabled();
     await topic.fill("Work and travel");
     await expect(topic).toHaveValue("Work and travel");

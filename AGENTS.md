@@ -3,7 +3,7 @@
 ## Preserve the learning application
 
 - The user requested a complete Astryx UI migration. Astryx is the active design system; existing ReUI/shadcn source is retained only as unused reference/tooling.
-- Keep Inter, a neutral light palette, Vietnamese learner flows and responsive layouts unless the user requests another design.
+- Keep Inter, the requested dark navy glass theme, Vietnamese learner flows and responsive layouts unless the user requests another design.
 - Preserve routes, API requests, answer/key privacy, IndexedDB data, practice sessions, drafts, scoring, results, review history and JSON/CSV/backup compatibility.
 - Use the shared Astryx adapters in `src/components/ui` for existing form handlers and native refs. They render real Astryx controls. New controls may use Astryx directly after reading their API.
 - `PracticePanel` uses Astryx Section/Stack/Heading. The shell uses AppShell/SideNav/TopNav/MobileNav. Keep text/form regions aligned and tables horizontally scrollable within their region.

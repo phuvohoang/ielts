@@ -10,7 +10,7 @@ import "@fontsource/inter/500.css";
 import App from "./App";
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <Theme theme={themes[defaultThemeSlug]} mode="light">
+    <Theme theme={themes[defaultThemeSlug]} mode="dark">
       <App />
     </Theme>
   </React.StrictMode>,
