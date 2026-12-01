@@ -49,6 +49,7 @@ export async function saveCollocation(input: unknown, id?: string) {
       items.some(
         (item) =>
           item.id !== id &&
+          !isHeaderEntry(item) &&
           normalize(item.meaning_vi) === normalize(valid.meaning_vi),
       )
     )
@@ -80,7 +81,9 @@ export async function importCollocations(
     if (!rows.length || rows.some((row) => row.error))
       throw Error("Hãy sửa các dòng báo lỗi trước khi nhập.");
     const byMeaning = new Map(
-      current.map((item) => [normalize(item.meaning_vi), item]),
+      current
+        .filter((item) => !isHeaderEntry(item))
+        .map((item) => [normalize(item.meaning_vi), item]),
     );
     const changed = rows
       .filter((row) => row.action !== "duplicate")

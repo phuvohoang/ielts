@@ -1,4 +1,4 @@
-import { isHeaderPair } from "./headers";
+import { isHeaderPair, isHeaderEntry } from "./headers";
 import { collocationInputSchema, normalize, type Collocation } from "./model";
 export type Order = "auto" | "vi-en" | "en-vi";
 export type PasteRow = {
@@ -19,7 +19,9 @@ export function previewPaste(
   const lines = text.split(/\r?\n/);
   if (lines.length > 1000) throw Error("Mỗi lần dán tối đa 1.000 dòng.");
   const known = new Map(
-    existing.map((item) => [normalize(item.meaning_vi), item]),
+    existing
+      .filter((item) => !isHeaderEntry(item))
+      .map((item) => [normalize(item.meaning_vi), item]),
   );
   const seen = new Set<string>();
   return lines.flatMap<PasteRow>((raw, line) => {

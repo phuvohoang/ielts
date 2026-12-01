@@ -115,3 +115,26 @@ it("skips paired table headers without rejecting real vocabulary", async () => {
     saveCollocation({ meaning_vi: "Nghĩa", english: ["Collocation"] }),
   ).rejects.toThrow("tiêu đề");
 });
+
+it("does not let a hidden legacy header block a legitimate word with the same meaning", async () => {
+  const header = {
+    id: "legacy-header",
+    meaning_vi: "Nghĩa",
+    english: ["Collocation"],
+    updatedAt: 1,
+  };
+  await db.collocations.put(header);
+  const word = await saveCollocation({
+    meaning_vi: "Nghĩa",
+    english: ["meaning"],
+  });
+  expect(previewPaste("meaning = Nghĩa", [word, header])[0].action).toBe(
+    "duplicate",
+  );
+  await importCollocations("meaning | significance = Nghĩa", "en-vi");
+  expect((await db.collocations.get(word.id))!.english).toEqual([
+    "meaning",
+    "significance",
+  ]);
+  expect(await db.collocations.get(header.id)).toEqual(header);
+});
