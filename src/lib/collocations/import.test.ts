@@ -95,3 +95,23 @@ it("defaults to English-left, including unaccented Vietnamese and alternatives",
     "heavy rain",
   ]);
 });
+
+it("skips paired table headers without rejecting real vocabulary", async () => {
+  const rows = previewPaste(
+    "Collocation\tNghĩa\nheavy rain\tmưa to\nEnglish = Vietnamese meaning",
+    [],
+  );
+  expect(rows.map((row) => row.action)).toEqual(["header", "add", "header"]);
+  expect(
+    await importCollocations("Collocation\tNghĩa\nheavy rain\tmưa to", "en-vi"),
+  ).toEqual({ saved: 1, skipped: 0 });
+  expect(await db.collocations.count()).toBe(1);
+  expect(
+    previewPaste("meaning = ý nghĩa\ncollocation = cụm từ", []).every(
+      (row) => row.action === "add",
+    ),
+  ).toBe(true);
+  await expect(
+    saveCollocation({ meaning_vi: "Nghĩa", english: ["Collocation"] }),
+  ).rejects.toThrow("tiêu đề");
+});

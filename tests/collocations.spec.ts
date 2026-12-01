@@ -248,3 +248,128 @@ test("bulk paste previews before saving, blocks malformed lines, updates matches
     }),
   ).toBeVisible();
 });
+
+test("ignores pasted column headers so they never become practice questions", async ({
+  page,
+}) => {
+  await page.goto("/collocations");
+  await page
+    .getByRole("textbox", { name: "Dán nhiều collocations", exact: true })
+    .fill("Collocation\tNghĩa\nheavy rain\tmưa to");
+  await page
+    .getByRole("button", { name: "Xem trước dữ liệu dán", exact: true })
+    .click();
+  await expect(
+    page.getByText("Tiêu đề — bỏ qua", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Xác nhận nhập 1 mục", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Thư viện · 1 collocations",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.getByRole("tab", { name: "Luyện tập", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Bắt đầu luyện collocations", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Câu 1/1", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "mưa to", exact: true }),
+  ).toBeVisible();
+});
+
+test("repairs a saved session containing an imported header without losing real answers", async ({
+  page,
+}) => {
+  await page.goto("/collocations");
+  await expect(
+    page.getByRole("heading", { name: "Thêm hàng loạt", exact: true }),
+  ).toBeVisible();
+  await page.evaluate(
+    () =>
+      new Promise<void>((resolve, reject) => {
+        const request = indexedDB.open("ielts-grammar-mastery");
+        request.onerror = () => reject(request.error);
+        request.onsuccess = () => {
+          const database = request.result,
+            tx = database.transaction(
+              ["collocations", "collocationRuns"],
+              "readwrite",
+            );
+          const first = {
+              id: "first",
+              meaning_vi: "mưa to",
+              english: ["heavy rain"],
+              updatedAt: 1,
+            },
+            header = {
+              id: "header",
+              meaning_vi: "Nghĩa",
+              english: ["Collocation"],
+              updatedAt: 2,
+            },
+            last = {
+              id: "last",
+              meaning_vi: "ngủ ngon",
+              english: ["sleep well"],
+              updatedAt: 3,
+            };
+          for (const item of [first, header, last])
+            tx.objectStore("collocations").put(item);
+          tx.objectStore("collocationRuns").put({
+            id: "legacy",
+            items: [first, header, last],
+            answers: ["heavy rain", "meaning", "sleep"],
+            checked: [true, true, false],
+            index: 1,
+            completed: false,
+            updatedAt: 4,
+          });
+          tx.oncomplete = () => {
+            database.close();
+            resolve();
+          };
+          tx.onabort = () => {
+            database.close();
+            reject(tx.error);
+          };
+        };
+      }),
+  );
+  await page.reload();
+  await expect(
+    page.getByRole("heading", { name: "Câu 2/2", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "ngủ ngon", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Nghĩa", exact: true }),
+  ).toHaveCount(0);
+  const answer = page.getByRole("textbox", {
+    name: "Câu trả lời tiếng Anh",
+    exact: true,
+  });
+  await expect(answer).toHaveValue("sleep");
+  await answer.fill("sleep well");
+  await page
+    .getByRole("button", { name: "Kiểm tra đáp án", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Xem kết quả", exact: true }).click();
+  await expect(
+    page.getByText("2/2 điểm · Độ chính xác 100%", { exact: true }),
+  ).toBeVisible();
+  await page.reload();
+  await page.getByRole("tab", { name: "Thư viện", exact: true }).click();
+  await expect(
+    page.getByRole("heading", {
+      name: "Thư viện · 2 collocations",
+      exact: true,
+    }),
+  ).toBeVisible();
+});

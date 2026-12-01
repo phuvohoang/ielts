@@ -1,7 +1,13 @@
 import "fake-indexeddb/auto";
 import { beforeEach, expect, it } from "vitest";
 import { db, exportBackup, importBackup } from "../db";
-import { collocationInputSchema, createRun, isCorrect, score } from "./model";
+import {
+  collocationInputSchema,
+  createRun,
+  isCorrect,
+  score,
+  withoutHeaderQuestions,
+} from "./model";
 import {
   loadCollocations,
   saveCollocation,
@@ -91,4 +97,64 @@ it("round-trips drafts/library in backups, preserves them on an older restore, a
   await expect(
     importBackup({ ...backup, collocationRuns: undefined }),
   ).rejects.toThrow();
+});
+
+it("excludes previously imported headers and repairs resumed questions without losing valid answers", async () => {
+  const header = {
+    id: "header",
+    meaning_vi: "Nghĩa",
+    english: ["Collocation"],
+    updatedAt: 1,
+  };
+  const first = {
+    id: "first",
+    meaning_vi: "mưa to",
+    english: ["heavy rain"],
+    updatedAt: 2,
+  };
+  const last = {
+    id: "last",
+    meaning_vi: "ngủ ngon",
+    english: ["sleep well"],
+    updatedAt: 3,
+  };
+  await db.collocations.bulkPut([header, first, last]);
+  await db.collocationRuns.put({
+    id: "legacy",
+    items: [first, header, last],
+    answers: ["heavy rain", "meaning", "sleep"],
+    checked: [true, true, false],
+    index: 1,
+    completed: false,
+    updatedAt: 4,
+  });
+  const data = await loadCollocations();
+  expect(data.items.map((item) => item.id).sort()).toEqual(["first", "last"]);
+  expect(data.ignoredHeaders).toBe(1);
+  expect(data.runs[0].items.map((item) => item.id)).toEqual(["first", "last"]);
+  expect(data.runs[0].answers).toEqual(["heavy rain", "sleep"]);
+  expect(data.runs[0].checked).toEqual([true, false]);
+  expect(data.runs[0].index).toBe(1);
+  expect(score(data.runs[0])).toBe(1);
+  expect(createRun([header, first, last], 10).items).toHaveLength(2);
+  expect(await db.collocations.get("header")).toEqual(header); // Raw data remains recoverable in backups.
+  const legacy = (await db.collocationRuns.get("legacy"))!;
+  expect(
+    withoutHeaderQuestions({
+      ...legacy,
+      items: [header],
+      answers: ["meaning"],
+      checked: [false],
+      index: 0,
+    }),
+  ).toBeUndefined();
+  const finished = withoutHeaderQuestions({
+    ...legacy,
+    items: [first, header],
+    answers: ["heavy rain", ""],
+    checked: [true, false],
+    index: 1,
+  })!;
+  expect(finished.completed).toBe(true);
+  expect(score(finished)).toBe(1);
 });

@@ -156,6 +156,12 @@ export function Collocations() {
           </AlertDescription>
         </Alert>
       )}
+      {!!data?.ignoredHeaders && (
+        <Text role="status">
+          Đã bỏ qua dòng tiêu đề cột trong dữ liệu cũ. Dòng này không còn xuất
+          hiện trong thư viện và bài luyện.
+        </Text>
+      )}
       {!data ? (
         <PracticeLoading title="Đang đọc Collocations">
           Khôi phục thư viện trên thiết bị…
