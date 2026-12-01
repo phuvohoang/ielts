@@ -1,3 +1,4 @@
+import { isHeaderPair, isHeaderEntry } from "./headers";
 import { collocationInputSchema, normalize, type Collocation } from "./model";
 export type Order = "auto" | "vi-en" | "en-vi";
 export type PasteRow = {
@@ -5,7 +6,7 @@ export type PasteRow = {
   meaning_vi: string;
   english: string[];
   error?: string;
-  action?: "add" | "update" | "duplicate";
+  action?: "add" | "update" | "duplicate" | "header";
 };
 const vietnamese =
   /[ăâđêôơưàáảãạằắẳẵặầấẩẫậèéẻẽẹềếểễệìíỉĩịòóỏõọồốổỗộờớởỡợùúủũụừứửữựỳýỷỹỵ]/i;
@@ -18,7 +19,9 @@ export function previewPaste(
   const lines = text.split(/\r?\n/);
   if (lines.length > 1000) throw Error("Mỗi lần dán tối đa 1.000 dòng.");
   const known = new Map(
-    existing.map((item) => [normalize(item.meaning_vi), item]),
+    existing
+      .filter((item) => !isHeaderEntry(item))
+      .map((item) => [normalize(item.meaning_vi), item]),
   );
   const seen = new Set<string>();
   return lines.flatMap<PasteRow>((raw, line) => {
@@ -35,6 +38,15 @@ export function previewPaste(
           english: [],
           error:
             "Cần đúng hai cột Anh–Việt. Dùng tab, =, : hoặc dấu - có khoảng trắng.",
+        },
+      ];
+    if (isHeaderPair(pair[0], pair[1]))
+      return [
+        {
+          line: line + 1,
+          meaning_vi: pair[1].trim(),
+          english: [pair[0].trim()],
+          action: "header",
         },
       ];
     let [vi, en] = pair.map((part) => part.trim());

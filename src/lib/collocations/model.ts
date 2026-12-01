@@ -1,3 +1,4 @@
+import { isHeaderEntry } from "./headers";
 import { z } from "zod";
 export const normalize = (value: string) =>
   value.trim().replace(/\s+/g, " ").toLowerCase();
@@ -40,6 +41,7 @@ export const collocationRunSchema = z
   );
 export type CollocationRun = z.infer<typeof collocationRunSchema>;
 export function createRun(items: Collocation[], count: number): CollocationRun {
+  items = items.filter((item) => !isHeaderEntry(item));
   if (!items.length) throw new Error("Chưa có collocation để luyện.");
   const shuffled = [...items];
   for (let i = shuffled.length - 1; i > 0; i--) {
@@ -61,3 +63,29 @@ export const score = (run: CollocationRun) =>
   run.items.filter(
     (item, i) => run.checked[i] && isCorrect(run.answers[i], item.english),
   ).length;
+
+/** Repair a loaded snapshot without changing its surviving answers or their order. */
+export function withoutHeaderQuestions(
+  run: CollocationRun,
+): CollocationRun | undefined {
+  const keep = run.items.flatMap((item, i) => (isHeaderEntry(item) ? [] : [i]));
+  if (keep.length === run.items.length) return run;
+  if (!keep.length) return undefined;
+  const checked = keep.map((i) => run.checked[i]);
+  const next = keep.findIndex((i) => i >= run.index);
+  const index =
+    next >= 0
+      ? next
+      : Math.max(
+          0,
+          checked.findIndex((v) => !v),
+        );
+  return collocationRunSchema.parse({
+    ...run,
+    items: keep.map((i) => run.items[i]),
+    answers: keep.map((i) => run.answers[i]),
+    checked,
+    index,
+    completed: run.completed || checked.every(Boolean),
+  });
+}

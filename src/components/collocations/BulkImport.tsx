@@ -35,8 +35,10 @@ export function BulkImport({
     [busy, setBusy] = useState(false);
   const invalid = rows?.some((row) => row.error),
     changed =
-      rows?.filter((row) => !row.error && row.action !== "duplicate").length ??
-      0;
+      rows?.filter(
+        (row) =>
+          !row.error && row.action !== "duplicate" && row.action !== "header",
+      ).length ?? 0;
   return (
     <PracticePanel
       title="Thêm hàng loạt"
@@ -114,6 +116,13 @@ export function BulkImport({
             {rows.filter((r) => r.action === "duplicate").length} trùng không
             đổi · {rows.filter((r) => r.error).length} dòng lỗi
           </Text>
+          {rows.some((row) => row.action === "header") && (
+            <Text>
+              Đã nhận diện{" "}
+              {rows.filter((row) => row.action === "header").length} dòng tiêu
+              đề — bỏ qua, không đưa vào bài luyện.
+            </Text>
+          )}
           <Text color="secondary">
             Mục trùng nghĩa tiếng Việt sẽ được cập nhật bằng đáp án vừa dán. Giữ
             các mục cũ khác và lịch sử luyện tập.
@@ -140,7 +149,9 @@ export function BulkImport({
                           ? "Thêm mới"
                           : row.action === "update"
                             ? "Cập nhật"
-                            : "Bỏ qua mục không đổi")}
+                            : row.action === "header"
+                              ? "Tiêu đề — bỏ qua"
+                              : "Bỏ qua mục không đổi")}
                     </TableCell>
                   </TableRow>
                 ))}
