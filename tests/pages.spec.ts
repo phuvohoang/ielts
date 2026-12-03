@@ -40,8 +40,8 @@ test("Pages serves the four-skill workspace and redirects old theory deep links"
     page.getByRole("heading", { name: "Collocations", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("button", { name: "Thêm vào thư viện", exact: true }),
-  ).toBeEnabled();
+    page.locator("summary").filter({ hasText: "Thêm một collocation" }),
+  ).toBeVisible();
   await page.reload();
   await expect(
     page.getByRole("tab", { name: "Luyện tập", exact: true }),

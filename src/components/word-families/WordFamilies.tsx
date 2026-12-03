@@ -1,3 +1,4 @@
+import { useSearchParams } from "react-router-dom";
 import { Text } from "../astryx/typography";
 import { Heading as UIHeading } from "../astryx/typography";
 import { VStack } from "@astryxdesign/core/VStack";
@@ -15,8 +16,11 @@ import { WordLibrary } from "./WordLibrary";
 import { FamilyPractice } from "./FamilyPractice";
 type Data = Awaited<ReturnType<typeof loadWordFamilies>>;
 export function WordFamilies() {
+  const [params] = useSearchParams();
   const [exercise, setExercise] = useState("recall");
-  const [tab, setTab] = useState("library"),
+  const [tab, setTab] = useState(() =>
+      params.get("tab") === "practice" ? "practice" : "library",
+    ),
     [data, setData] = useState<Data>(),
     [error, setError] = useState("");
   const [selectedPracticeRequest, setSelectedPracticeRequest] = useState(0);

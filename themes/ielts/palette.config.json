@@ -5,18 +5,18 @@
     {
       "id": "accent",
       "name": "Accent",
-      "seed": "#528cd5",
+      "seed": "#0f766e",
       "anchors": [
         {
           "mode": "light",
-          "stop": 60,
-          "color": "#528cd5",
+          "stop": 45,
+          "color": "#0f766e",
           "policy": "exact"
         },
         {
           "mode": "dark",
-          "stop": 60,
-          "color": "#528cd5",
+          "stop": 45,
+          "color": "#0f766e",
           "policy": "exact"
         }
       ]

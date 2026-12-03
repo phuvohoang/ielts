@@ -18,6 +18,10 @@ test("stores bilingual collocations, practises Vi to En privately, resumes and r
   await expect(
     page.getByRole("heading", { name: "Collocations", exact: true }),
   ).toBeVisible();
+  await page
+    .locator("summary")
+    .filter({ hasText: "Thêm một collocation" })
+    .click();
   for (const [vi, en] of [
     ["mưa to", "heavy rain"],
     ["đưa ra quyết định", "make a decision | reach a decision"],
@@ -57,6 +61,10 @@ test("stores bilingual collocations, practises Vi to En privately, resumes and r
   await expect(
     page.getByRole("button", { name: "Kiểm tra đáp án", exact: true }),
   ).toBeEnabled();
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: "Tiếp tục bài học", exact: true })
+    .click();
   await page.reload();
   await expect(answer).toHaveValue("my misspelling");
   await page
@@ -110,6 +118,10 @@ test("edits, searches, confirms deletion and preserves the saved library", async
   page,
 }) => {
   await page.goto("/collocations");
+  await page
+    .locator("summary")
+    .filter({ hasText: "Thêm một collocation" })
+    .click();
   await page
     .getByRole("textbox", { name: "Nghĩa tiếng Việt", exact: true })
     .fill("đưa ra quyết định");
@@ -178,6 +190,10 @@ test("bulk paste previews before saving, blocks malformed lines, updates matches
   page,
 }) => {
   await page.goto("/collocations");
+  await page
+    .locator("summary")
+    .filter({ hasText: "Nhập nhiều collocations" })
+    .click();
   const paste = page.getByRole("textbox", {
     name: "Dán nhiều collocations",
     exact: true,
@@ -254,6 +270,10 @@ test("ignores pasted column headers so they never become practice questions", as
 }) => {
   await page.goto("/collocations");
   await page
+    .locator("summary")
+    .filter({ hasText: "Nhập nhiều collocations" })
+    .click();
+  await page
     .getByRole("textbox", { name: "Dán nhiều collocations", exact: true })
     .fill("Collocation\tNghĩa\nheavy rain\tmưa to");
   await page
@@ -288,7 +308,10 @@ test("repairs a saved session containing an imported header without losing real 
 }) => {
   await page.goto("/collocations");
   await expect(
-    page.getByRole("heading", { name: "Thêm hàng loạt", exact: true }),
+    page.getByRole("heading", {
+      name: "Thư viện · 0 collocations",
+      exact: true,
+    }),
   ).toBeVisible();
   await page.evaluate(
     () =>

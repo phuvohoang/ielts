@@ -1,5 +1,5 @@
 import { BulkImport } from "./BulkImport";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useDeferredValue } from "react";
 import { VStack } from "@astryxdesign/core/VStack";
 import { HStack } from "@astryxdesign/core/HStack";
 import { AlertDialog } from "@astryxdesign/core/AlertDialog";
@@ -48,6 +48,8 @@ export function Collocations() {
   const [count, setCount] = useState("10"),
     [source, setSource] = useState("all"),
     [run, setRun] = useState<CollocationRun>();
+  const singleEntry = useRef<HTMLDetailsElement>(null);
+  const deferredSearch = useDeferredValue(search);
   const [saving, setSaving] = useState(0);
   const queue = useRef(Promise.resolve()),
     editor = useRef<HTMLInputElement>(null);
@@ -104,6 +106,7 @@ export function Collocations() {
       .finally(() => setSaving((n) => n - 1));
   }
   function edit(item: Collocation) {
+    if (singleEntry.current) singleEntry.current.open = true;
     setEditing(item.id);
     setMeaning(item.meaning_vi);
     setEnglish(item.english.join(" | "));
@@ -125,7 +128,7 @@ export function Collocations() {
   );
   const filtered = (data?.items ?? []).filter((item) =>
     normalize(`${item.meaning_vi} ${item.english.join(" ")}`).includes(
-      normalize(search),
+      normalize(deferredSearch),
     ),
   );
   const current = run?.items[run.index],
@@ -173,81 +176,91 @@ export function Collocations() {
             <TabsTrigger value="practice">Luyện tập</TabsTrigger>
           </TabsList>
           <TabsContent value="library" forceMount>
-            <BulkImport items={data.items} reload={reload} />
-            <PracticePanel
-              title={editing ? "Sửa collocation" : "Thêm collocation"}
-              description="Có thể lưu nhiều đáp án tiếng Anh, ngăn cách bằng dấu |. Chỉ các đáp án đã lưu được chấp nhận."
-            >
-              <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  const answers = english
-                    .split("|")
-                    .map((v) => v.trim())
-                    .filter(Boolean);
-                  if (!meaning.trim() || !answers.length) {
-                    setError("Hãy nhập cả nghĩa tiếng Việt và cụm tiếng Anh.");
-                    return;
-                  }
-                  void action(async () => {
-                    await saveCollocation(
-                      { meaning_vi: meaning, english: answers },
-                      editing,
-                    );
-                    setMeaning("");
-                    setEnglish("");
-                    setEditing(undefined);
-                    await reload();
-                  });
-                }}
+            <details className="entry-disclosure">
+              <summary>Nhập nhiều collocations</summary>
+              <BulkImport items={data.items} reload={reload} />
+            </details>
+            <details ref={singleEntry} className="entry-disclosure">
+              <summary>
+                {editing ? "Đang sửa collocation" : "Thêm một collocation"}
+              </summary>
+              <PracticePanel
+                title={editing ? "Sửa collocation" : "Thêm collocation"}
+                description="Có thể lưu nhiều đáp án tiếng Anh, ngăn cách bằng dấu |. Chỉ các đáp án đã lưu được chấp nhận."
               >
-                <VStack gap={3}>
-                  <VStack gap={1}>
-                    <Text>Cụm tiếng Anh</Text>
-                    <Input
-                      aria-label="Cụm tiếng Anh"
-                      value={english}
-                      maxLength={10000}
-                      required
-                      disabled={busy}
-                      placeholder="Ví dụ: make a decision"
-                      onChange={(e) => setEnglish(e.target.value)}
-                    />
-                  </VStack>
-                  <VStack gap={1}>
-                    <Text>Nghĩa tiếng Việt</Text>
-                    <Input
-                      ref={editor}
-                      aria-label="Nghĩa tiếng Việt"
-                      value={meaning}
-                      maxLength={500}
-                      required
-                      disabled={busy}
-                      onChange={(e) => setMeaning(e.target.value)}
-                    />
-                  </VStack>
-                  <HStack gap={2} wrap="wrap">
-                    <Button type="submit" disabled={busy}>
-                      {editing ? "Lưu thay đổi" : "Thêm vào thư viện"}
-                    </Button>
-                    {editing && (
-                      <Button
-                        type="button"
-                        variant="ghost"
+                <form
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const answers = english
+                      .split("|")
+                      .map((v) => v.trim())
+                      .filter(Boolean);
+                    if (!meaning.trim() || !answers.length) {
+                      setError(
+                        "Hãy nhập cả nghĩa tiếng Việt và cụm tiếng Anh.",
+                      );
+                      return;
+                    }
+                    void action(async () => {
+                      await saveCollocation(
+                        { meaning_vi: meaning, english: answers },
+                        editing,
+                      );
+                      setMeaning("");
+                      setEnglish("");
+                      setEditing(undefined);
+                      await reload();
+                    });
+                  }}
+                >
+                  <VStack gap={3}>
+                    <VStack gap={1}>
+                      <Text>Cụm tiếng Anh</Text>
+                      <Input
+                        aria-label="Cụm tiếng Anh"
+                        value={english}
+                        maxLength={10000}
+                        required
                         disabled={busy}
-                        onClick={() => {
-                          setEditing(undefined);
-                          setMeaning("");
-                          setEnglish("");
-                        }}
-                      >
-                        Hủy sửa
+                        placeholder="Ví dụ: make a decision"
+                        onChange={(e) => setEnglish(e.target.value)}
+                      />
+                    </VStack>
+                    <VStack gap={1}>
+                      <Text>Nghĩa tiếng Việt</Text>
+                      <Input
+                        ref={editor}
+                        aria-label="Nghĩa tiếng Việt"
+                        value={meaning}
+                        maxLength={500}
+                        required
+                        disabled={busy}
+                        onChange={(e) => setMeaning(e.target.value)}
+                      />
+                    </VStack>
+                    <HStack gap={2} wrap="wrap">
+                      <Button type="submit" disabled={busy}>
+                        {editing ? "Lưu thay đổi" : "Thêm vào thư viện"}
                       </Button>
-                    )}
-                  </HStack>
-                </VStack>
-              </form>
-            </PracticePanel>
+                      {editing && (
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          disabled={busy}
+                          onClick={() => {
+                            setEditing(undefined);
+                            setMeaning("");
+                            setEnglish("");
+                          }}
+                        >
+                          Hủy sửa
+                        </Button>
+                      )}
+                    </HStack>
+                  </VStack>
+                </form>
+              </PracticePanel>
+            </details>
             <PracticePanel
               title={`Thư viện · ${data.items.length} collocations`}
             >
