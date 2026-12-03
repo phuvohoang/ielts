@@ -4,8 +4,9 @@
 // prettier-ignore
 export const ieltsPaletteRefs = {
   accent: {
-    light: {35: '#0050a1', 60: '#528cd5', 85: '#cad6e5'},
-    dark: {30: '#064588', 60: '#528cd5', 75: '#8fb9f1'},
+    light: {45: '#0f766e', 85: '#a8e2da'},
+    dark: {30: '#03514b', 45: '#0f766e', 80: '#98d4cd'},
   },
+  white: '#ffffff',
   black: '#000000',
 };

@@ -5,7 +5,7 @@
 @import "@astryxdesign/core/astryx.css";
 @import "@astryxdesign/core/tailwind-theme.css";
 @import "tailwindcss/utilities.css" layer(utilities);
-@custom-variant dark (&:is([data-mode="dark"] *));
+@custom-variant dark (&:is([data-astryx-scheme="dark"] *));
 @theme reference inline {
   --color-background: var(--color-background-surface);
   --color-foreground: var(--color-text-primary);
@@ -793,52 +793,124 @@
   }
 }
 
-/* Glass-dark-ui: decorative edges never intercept form or link interactions. */
+/* Study Desk: layout only; surfaces and control sizes live in the Astryx theme. */
 @layer components {
-  .border-gradient {
-    position: relative;
+  .study-dashboard {
+    max-width: 100%;
   }
-  .border-gradient::before {
-    content: "";
-    position: absolute;
-    inset: -1px;
-    border-radius: inherit;
-    padding: 1px;
-    background: linear-gradient(
-      145deg,
-      color-mix(in srgb, var(--color-text-secondary) 22%, transparent),
-      color-mix(in srgb, var(--color-accent) 40%, transparent) 42%,
-      color-mix(in srgb, var(--color-background-purple) 30%, transparent) 72%,
-      color-mix(in srgb, var(--color-text-secondary) 10%, transparent)
-    );
-    -webkit-mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    mask:
-      linear-gradient(#fff 0 0) content-box,
-      linear-gradient(#fff 0 0);
-    -webkit-mask-composite: xor;
-    mask-composite: exclude;
-    pointer-events: none;
+  .study-dashboard > .heading > .eyebrow {
+    display: block;
+    color: var(--color-text-accent);
+    font-size: var(--text-supporting-size);
+    letter-spacing: 0.08em;
   }
-  .skill-glass:hover {
+  .study-dashboard > .heading h1 {
+    text-wrap: balance;
+    max-inline-size: 28ch;
+  }
+  .study-overview {
+    border-inline-start: var(--spacing-1) solid var(--color-accent);
+  }
+  .study-statistics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--spacing-4);
+    margin: 0;
+    padding-block-start: var(--spacing-5);
+    border-top: 1px solid var(--color-border);
+  }
+  .study-statistics dt {
+    color: var(--color-text-secondary);
+    font-size: var(--text-supporting-size);
+  }
+  .study-statistics dd {
+    margin: var(--spacing-1) 0 0;
+    font-size: var(--text-heading-2-size);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .study-skill-link {
+    color: inherit;
+    border-radius: var(--radius-container);
+  }
+  .study-skill {
+    height: 100%;
+    transition: border-color 160ms ease;
+  }
+  .study-skill-link:hover .study-skill {
     border-color: var(--color-accent);
   }
-  .home-skill-link:focus-visible {
-    outline: var(--focus-outline-width) solid var(--focus-outline-color);
-    outline-offset: var(--spacing-1);
+  .study-skill-icon {
+    display: inline-flex;
+    padding: var(--spacing-2);
+    background: var(--color-accent-muted);
+    color: var(--color-text-accent);
     border-radius: var(--radius-element);
   }
-  @supports not (
-    (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
-  ) {
-    .practice-panel,
-    .astryx-card,
-    .astryx-dialog,
-    .astryx-selector-popup,
-    .astryx-app-shell-header,
-    .astryx-app-shell-sidenav {
-      background-color: var(--color-background-card);
+  .study-library-link {
+    padding: var(--spacing-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-container);
+    background: var(--color-background-surface);
+  }
+  .study-library-link > .astryx-stack {
+    min-width: 0;
+  }
+  .study-library-link .astryx-stack > .astryx-stack {
+    flex: 1;
+    min-width: 0;
+  }
+  .study-library-link:hover {
+    border-color: var(--color-accent);
+  }
+  .study-skill-link:focus-visible,
+  .study-library-link:focus-visible,
+  summary:focus-visible {
+    outline: var(--focus-outline-width) solid var(--focus-outline-color);
+    outline-offset: var(--spacing-1);
+  }
+  .entry-disclosure {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-container);
+    background: var(--color-background-card);
+  }
+  .entry-disclosure > summary {
+    cursor: pointer;
+    padding: var(--spacing-4);
+    font-weight: 600;
+    min-height: var(--spacing-12);
+  }
+  .entry-disclosure[open] > summary {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .entry-disclosure > .practice-panel {
+    border: 0;
+  }
+  .entry-disclosure > .practice-panel > .astryx-section {
+    border: 0;
+  }
+  .practice-panel-body p,
+  .practice-panel-body .astryx-text {
+    overflow-wrap: anywhere;
+  }
+  @media (max-width: 600px) {
+    .study-statistics {
+      gap: var(--spacing-2);
+    }
+    .workspace-save {
+      display: none;
+    }
+    .study-dashboard .heading h1 {
+      font-size: var(--text-heading-2-size);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-app-shell] *,
+    [data-app-shell] *::before,
+    [data-app-shell] *::after {
+      scroll-behavior: auto !important;
+      animation-duration: 0s !important;
+      transition-duration: 0s !important;
     }
   }
 }

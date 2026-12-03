@@ -1,3 +1,5 @@
+import { ThemeToggle } from "./components/study/ThemePreference";
+import { LearningOverview } from "./components/study/LearningOverview";
 import { Collocations } from "./components/collocations/Collocations";
 import { Heading as UIHeading } from "./components/astryx/typography";
 import { AppShell } from "@astryxdesign/core/AppShell";
@@ -125,7 +127,7 @@ function PracticeShell() {
   const current = routeNames[pathname] ?? "Luyện tập";
   const groups = [
     {
-      title: "Workspace",
+      title: "Bắt đầu",
       items: [
         {
           path: "/",
@@ -142,16 +144,13 @@ function PracticeShell() {
           label: s.title,
           icon: s.icon,
         })),
-        {
-          path: "/collocations",
-          label: "Collocations",
-          icon: BookOpen,
-        },
-        {
-          path: "/word-families",
-          label: "Word Families",
-          icon: Languages,
-        },
+      ],
+    },
+    {
+      title: "Từ vựng của bạn",
+      items: [
+        { path: "/collocations", label: "Collocations", icon: BookOpen },
+        { path: "/word-families", label: "Word Families", icon: Languages },
       ],
     },
     {
@@ -258,11 +257,14 @@ function PracticeShell() {
             </HStack>
           }
           endContent={
-            <HStack gap={1} className="workspace-save">
-              <Check size={14} aria-hidden="true" />
-              <Text type="supporting" color="secondary">
-                Tự động lưu
-              </Text>
+            <HStack gap={3}>
+              <HStack gap={1} className="workspace-save">
+                <Check size={14} aria-hidden="true" />
+                <Text type="supporting" color="secondary">
+                  Tự động lưu
+                </Text>
+              </HStack>
+              <ThemeToggle />
             </HStack>
           }
         />
@@ -380,82 +382,116 @@ function Heading({
 }
 function Home() {
   return (
-    <>
-      <Heading tag="IELTS GENERAL TRAINING" title="Hôm nay bạn muốn luyện gì?">
-        Chọn một kỹ năng. Tạo bài mới bằng AI. Làm bài và nhận phản hồi.
-      </Heading>
-      <Grid
-        columns={{
-          minWidth: 260,
-          max: 2,
-        }}
-        gap={4}
+    <VStack gap={6} className="study-dashboard">
+      <Heading
+        tag="IELTS GENERAL TRAINING · STUDY DESK"
+        title="Hôm nay bạn muốn luyện gì?"
       >
-        {skills.map((s) => (
-          <Card key={s.path} className="border-gradient skill-glass">
-            <VStack gap={4}>
-              <HStack gap={3}>
-                <s.icon aria-hidden="true" />
-                <VStack gap={1}>
-                  <AstryxHeading level={2}>{s.title}</AstryxHeading>
-                  <Text color="secondary">{s.subtitle}</Text>
+        Mỗi buổi học, một bước tiến. Tiếp tục bài cũ hoặc chọn nội dung bạn muốn
+        cải thiện.
+      </Heading>
+      <LearningOverview />
+      <VStack gap={3}>
+        <HStack justify="between" gap={3} wrap="wrap">
+          <AstryxHeading level={2}>Luyện theo kỹ năng</AstryxHeading>
+          <Text type="supporting" color="secondary">
+            Bài mới, phản hồi theo từng câu
+          </Text>
+        </HStack>
+        <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
+          {skills.map((s) => (
+            <Link
+              key={s.path}
+              to={s.path}
+              className="home-skill-link study-skill-link"
+            >
+              <Card className="study-skill" padding={5}>
+                <VStack gap={4}>
+                  <HStack gap={3} justify="between">
+                    <HStack gap={3}>
+                      <Text className="study-skill-icon">
+                        <s.icon aria-hidden="true" />
+                      </Text>
+                      <VStack gap={0.5}>
+                        <AstryxHeading level={3}>{s.title}</AstryxHeading>
+                        <Text type="supporting" color="secondary">
+                          {s.subtitle}
+                        </Text>
+                      </VStack>
+                    </HStack>
+                    <ArrowUpRight aria-hidden="true" size={20} />
+                  </HStack>
+                  <Text as="p" color="secondary">
+                    {s.description}
+                  </Text>
+                  <HStack justify="between" gap={2}>
+                    <Text type="supporting" weight="medium">
+                      {s.title === "Viết"
+                        ? "Task 1 / 2"
+                        : s.title === "Ngữ pháp"
+                          ? "10–50 câu"
+                          : "10 câu"}
+                    </Text>
+                    <Text type="supporting" color="secondary">
+                      Bắt đầu luyện
+                    </Text>
+                  </HStack>
                 </VStack>
-              </HStack>
-              <Link to={s.path} className="home-skill-link">
-                <Text type="large" weight="semibold">
-                  {s.title === "Viết"
-                    ? "Task 1 / 2"
-                    : s.title === "Ngữ pháp"
-                      ? "10–50 câu"
-                      : "10 câu"}
-                </Text>
-                <Text as="p" color="secondary">
-                  {s.description}
-                </Text>
-                <HStack gap={2}>
-                  <Text weight="medium">Bắt đầu luyện</Text>
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </HStack>
-              </Link>
-              <Text type="supporting" color="secondary">
-                {s.meta}
-              </Text>
-            </VStack>
-          </Card>
-        ))}
-      </Grid>
-      <HomeActivity />
-      <VStack className="practice-home-note">
-        <Text className="status-dot" type="inherit" children={null} />
-        <Text as="p">
-          Bài làm tự động lưu trên trình duyệt này. Bạn có thể dừng và tiếp tục
-          khi quay lại.
-        </Text>
-        <Link to="/history">Xem bài đã lưu →</Link>
+              </Card>
+            </Link>
+          ))}
+        </Grid>
       </VStack>
-    </>
+      <VStack gap={3}>
+        <AstryxHeading level={2}>Từ vựng của bạn</AstryxHeading>
+        <Grid columns={{ minWidth: 260, max: 2 }} gap={4}>
+          <Link to="/collocations" className="study-library-link">
+            <HStack gap={3}>
+              <BookOpen aria-hidden="true" />
+              <VStack gap={1}>
+                <Text weight="semibold">Collocations</Text>
+                <Text color="secondary" type="supporting">
+                  Nhìn nghĩa Việt, nhớ cụm tiếng Anh
+                </Text>
+              </VStack>
+              <ArrowUpRight aria-hidden="true" />
+            </HStack>
+          </Link>
+          <Link to="/word-families" className="study-library-link">
+            <HStack gap={3}>
+              <Languages aria-hidden="true" />
+              <VStack gap={1}>
+                <Text weight="semibold">Word Families</Text>
+                <Text color="secondary" type="supporting">
+                  Luyện dạng từ và cách dùng trong câu
+                </Text>
+              </VStack>
+              <ArrowUpRight aria-hidden="true" />
+            </HStack>
+          </Link>
+        </Grid>
+      </VStack>
+      <HomeActivity />
+      <Text as="p" color="secondary" type="supporting">
+        Bài làm và thư viện được lưu trên thiết bị này. Sao lưu định kỳ để giữ
+        tiến độ của bạn.
+      </Text>
+    </VStack>
   );
 }
 function HomeActivity() {
   const [data, setData] = useState<{
     runs: PracticeRecord[];
-    grammarCount: number;
-    completedGrammar: number;
   }>();
   const [error, setError] = useState("");
   async function load() {
     setError("");
     try {
-      const [runs, grammar] = await Promise.all([
-        db.practiceRuns.orderBy("updatedAt").reverse().toArray(),
-        db.practiceSessions.toArray(),
-      ]);
-      setData({
-        runs,
-        grammarCount: grammar.length,
-        completedGrammar: grammar.filter((s) => s.status === "completed")
-          .length,
-      });
+      const runs = await db.practiceRuns
+        .orderBy("updatedAt")
+        .reverse()
+        .toArray();
+      setData({ runs });
     } catch {
       setError("Không đọc được bài làm đã lưu.");
     }
@@ -524,28 +560,9 @@ function HomeActivity() {
         </Button>
       </PracticePanel>
       <PracticePanel
-        title="Không gian học tập"
+        title="Mục tiêu của bạn"
         description="IELTS General Training"
       >
-        {data ? (
-          <dl className="workspace-metrics">
-            <VStack>
-              <dt>Bài luyện đã tạo</dt>
-              <dd>{data.runs.length + data.grammarCount}</dd>
-            </VStack>
-            <VStack>
-              <dt>Bài đã hoàn thành</dt>
-              <dd>
-                {data.runs.filter((r) => r.result).length +
-                  data.completedGrammar}
-              </dd>
-            </VStack>
-          </dl>
-        ) : (
-          <Text className="muted" as="p">
-            {error ? "Chưa đọc được dữ liệu" : "Đang đọc tiến độ…"}
-          </Text>
-        )}
         <VStack className="workspace-goal">
           <Text type="inherit">Mục tiêu Overall</Text>
           <strong>6.5</strong>

@@ -1,6 +1,6 @@
 # Astryx UI
 
-The learning application uses Astryx 0.7.17 with StyleX 0.19.2. Inter is retained. The current user-requested design uses a dark navy glass palette. The `ielts` theme extends Neutral, sets Inter for body/headings and a blue accent and navy dark tokens, and keeps the theme's default spacing. Preview assets are generated locally and ignored by Git.
+The learning application uses Astryx 0.7.17 with StyleX 0.19.2. Inter is retained. The current user-requested Study Desk design uses opaque navy/light surfaces and a teal action accent. The `ielts` theme extends Neutral, sets Inter for body/headings and a teal accent and paired light/dark tokens, and uses the editor's roomy spacing. Preview assets are generated locally and ignored by Git.
 
 ## Composition
 
@@ -21,7 +21,8 @@ The installed CLI documentation has a few naming/DOM differences: the TextArea e
 
 Routes, learning data, IndexedDB/backup formats, API clients, request bodies, grading, lesson content, selected-word IDs, session snapshots and history are unchanged. No Worker source or configuration changes are needed for this migration.
 
-The glass-dark-ui styling is authored in `themes/ielts/ielts.theme.ts` on top of the editor settings. Frosted cards, sections and navigation use stronger navy fills, readable light text and static background gradients. Shared panel/card edges use a masked pseudo-element with pointer-events disabled. A CSS supports fallback makes key surfaces opaque when backdrop filtering is unavailable. The application forces dark mode; theme previews still include light and dark variants for maintenance.
+The UI UX Pro Max design decisions are in `design-system/ielts-study-desk/MASTER.md`. Flat, opaque cards/sections/navigation replace decorative glass. `ThemePreference` persists the light/dark choice separately from learning data; dark is the default. `LearningOverview` reads real stored completion/library counts and links to supported unfinished sessions; it does not invent band estimates or streaks. Collocations entry forms use native disclosures, with editing explicitly opening and focusing the existing form. Theme changes affect all learning routes while preserving their requests, drafts and scoring.
+
 
 Run `npm run build`, `npm test`, `npm run test:e2e`, `npm run test:pages` and `npx @astryxdesign/cli doctor --built dist` (bundle) and `npx @astryxdesign/cli doctor --built .` (source). Tests interact with Selector through the visible combobox/listbox options and verify file import, editor focus, persistence, keyboard navigation and responsive layout on desktop/mobile. TypeScript 7 validates component declarations in the normal build; Astryx doctor's optional compiler-API prop check reports informational unavailability on TypeScript 7.
 

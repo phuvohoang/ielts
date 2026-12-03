@@ -9,16 +9,6 @@
       "source": "dial"
     },
     {
-      "thing": "surfaces",
-      "value": "glass",
-      "source": "dial"
-    },
-    {
-      "thing": "accent",
-      "value": "#528cd5",
-      "source": "dial"
-    },
-    {
       "thing": "color",
       "value": "#ffffff",
       "source": "property",
@@ -27,21 +17,40 @@
       "mode": "dark"
     },
     {
-      "thing": "background-color",
-      "value": "#4778b7",
-      "source": "property",
-      "on": "progress-bar-fill",
-      "mode": "light"
-    },
-    {
       "thing": "color",
       "value": "#ffffff",
       "source": "property",
       "on": "toast",
       "when": "type:error",
       "mode": "light"
+    },
+    {
+      "thing": "surfaces",
+      "value": "flat",
+      "source": "dial"
+    },
+    {
+      "thing": "accent",
+      "value": "#0f766e",
+      "source": "dial"
+    },
+    {
+      "thing": "spacing",
+      "value": "roomy",
+      "source": "dial"
+    },
+    {
+      "thing": "background-color",
+      "value": "var(--color-accent)",
+      "source": "property",
+      "on": "progress-bar-fill",
+      "mode": "light"
     }
   ],
-  "lifted": [],
-  "palette": "f4262831e32bc033a541e720b54c659a395ff3097c49ddcb10ad122d2d342550"
+  "lifted": [
+    "card variant:default border-style",
+    "card variant:default box-shadow",
+    "card variant:default background-color"
+  ],
+  "palette": "4052129b914009955cbcf6207fccf559716e20c8c2c34595d713d48f252151a6"
 }

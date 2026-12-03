@@ -50,7 +50,7 @@ test("four-skill workspace removes theory, lessons and gates and keeps mobile la
     fullPage: true,
   });
 });
-test("setup selects and topic inputs share component height and an accessible dark glass theme", async ({
+test("setup selects and topic inputs share component height and an accessible Study Desk theme", async ({
   page,
 }) => {
   for (const skill of ["listening", "reading", "writing"]) {
@@ -188,4 +188,100 @@ test("Astryx shell supports sidebar collapse and an accessible mobile sheet", as
     path: `test-results/margin-shell-${test.info().project.name}.png`,
     fullPage: true,
   });
+});
+
+test("Study Desk theme persists and stays usable on small screens with reduced motion", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(
+    page.getByRole("heading", { name: "Luyện theo kỹ năng", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Bắt đầu luyện tập", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Chuyển sang chế độ sáng", exact: true })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-astryx-scheme",
+    "light",
+  );
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-astryx-scheme",
+    "light",
+  );
+  for (const viewport of [
+    { width: 375, height: 812 },
+    { width: 812, height: 375 },
+  ]) {
+    await page.setViewportSize(viewport);
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+  }
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(page.locator(".study-skill").first()).toHaveCSS(
+    "transition-duration",
+    "0s",
+  );
+  await page
+    .getByRole("button", { name: "Chuyển sang chế độ tối", exact: true })
+    .click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-astryx-scheme",
+    "dark",
+  );
+});
+
+test("dashboard resumes a saved Word Families draft directly in Practice", async ({
+  page,
+}) => {
+  await page.goto("/word-families");
+  await page
+    .locator('input[type="file"]')
+    .setInputFiles({
+      name: "resume.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify([
+          {
+            meaning_vi: "Sự thành công",
+            noun: ["success"],
+            adjective: ["successful"],
+            adverb: ["successfully"],
+            verb: ["succeed"],
+          },
+        ]),
+      ),
+    });
+  await page
+    .getByRole("button", { name: "Xác nhận nhập", exact: true })
+    .click();
+  await page.getByRole("tab", { name: "Practice", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Bắt đầu luyện", exact: true })
+    .click();
+  await page
+    .getByRole("textbox", { name: "Noun", exact: true })
+    .fill("my draft");
+  await page
+    .getByRole("button", { name: "Check Answers", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Xem kết quả", exact: true }),
+  ).toBeEnabled();
+  await page.goto("/");
+  await page
+    .getByRole("link", { name: "Tiếp tục bài học", exact: true })
+    .click();
+  await expect(
+    page.getByRole("tab", { name: "Practice", exact: true }),
+  ).toHaveAttribute("aria-selected", "true");
+  await expect(
+    page.getByRole("textbox", { name: "Noun", exact: true }),
+  ).toHaveValue("my draft");
 });

@@ -49,21 +49,21 @@ export const ieltsTheme = {
     "--text-heading-6-size": "var(--font-size-xs)",
     "--text-heading-6-weight": "var(--font-weight-semibold)",
     "--text-heading-6-leading": "1.6",
-    "--text-body-size": "var(--font-size-base)",
+    "--text-body-size": "1rem",
     "--text-body-weight": "var(--font-weight-normal)",
-    "--text-body-leading": "1.4286",
+    "--text-body-leading": "1.6",
     "--text-large-size": "var(--font-size-lg)",
     "--text-large-weight": "var(--font-weight-semibold)",
     "--text-large-leading": "1.4118",
-    "--text-label-size": "var(--font-size-base)",
+    "--text-label-size": "1rem",
     "--text-label-weight": "var(--font-weight-medium)",
-    "--text-label-leading": "1.4286",
+    "--text-label-leading": "1.5",
     "--text-code-size": "var(--font-size-base)",
     "--text-code-weight": "var(--font-weight-normal)",
     "--text-code-leading": "1.4286",
-    "--text-supporting-size": "var(--font-size-sm)",
+    "--text-supporting-size": "0.8125rem",
     "--text-supporting-weight": "var(--font-weight-normal)",
-    "--text-supporting-leading": "1.6667",
+    "--text-supporting-leading": "1.5",
     "--text-display-1-size": "var(--font-size-5xl)",
     "--text-display-1-weight": "var(--font-weight-normal)",
     "--text-display-1-leading": "1.2381",
@@ -114,24 +114,24 @@ export const ieltsTheme = {
     "--color-syntax-diff-header": "transparent",
     "--color-syntax-added-marker": "var(--color-syntax-punctuation)",
     "--color-syntax-removed-marker": "var(--color-syntax-punctuation)",
-    "--color-background-surface": "light-dark(#ffffff, #0b1220)",
-    "--color-background-body": "light-dark(#f1f1f1, #020617)",
-    "--color-background-card": "light-dark(#ffffff, #0f172a)",
-    "--color-background-popover": "light-dark(#ffffff, #0f172a)",
-    "--color-background-muted": "light-dark(#f1f1f1, #18253b)",
-    "--color-accent": "light-dark(#528cd5, #60a5fa)",
-    "--color-accent-muted": "light-dark(#cad6e5, #064588)",
+    "--color-background-surface": "light-dark(#ffffff, #111923)",
+    "--color-background-body": "light-dark(#f5f7fa, #0c1118)",
+    "--color-background-card": "light-dark(#ffffff, #151f2c)",
+    "--color-background-popover": "light-dark(#ffffff, #182432)",
+    "--color-background-muted": "light-dark(#edf1f5, #202e3e)",
+    "--color-accent": "light-dark(#0f766e, #5eead4)",
+    "--color-accent-muted": "light-dark(#d5efea, #153d3b)",
     "--color-neutral": "light-dark(#0000000F, #ffffff1A)",
     "--color-overlay": "light-dark(#00000080, #000000CC)",
     "--color-overlay-hover": "light-dark(#0000000D, #ffffff0D)",
     "--color-overlay-pressed": "light-dark(#0000001A, #ffffff1A)",
-    "--color-text-primary": "light-dark(#000000, #e2e8f0)",
-    "--color-text-secondary": "light-dark(#474747, #cbd5e1)",
+    "--color-text-primary": "light-dark(#172033, #edf3fa)",
+    "--color-text-secondary": "light-dark(#4b596b, #b6c3d4)",
     "--color-text-disabled": "light-dark(#919191, #525252)",
-    "--color-text-accent": "light-dark(#0050a1, #8fb9f1)",
+    "--color-text-accent": "light-dark(#0f766e, #5eead4)",
     "--color-on-dark": "#ffffff",
     "--color-on-light": "#111111",
-    "--color-on-accent": "light-dark(#000000, #000000)",
+    "--color-on-accent": "light-dark(#ffffff, #082f2b)",
     "--color-on-success": "light-dark(#ffffff, #111111)",
     "--color-on-error": "light-dark(#ffffff, #111111)",
     "--color-on-warning": "#111111",
@@ -146,9 +146,9 @@ export const ieltsTheme = {
     "--color-on-success-muted": "light-dark(#00490b, #90ca90)",
     "--color-on-warning-muted": "light-dark(#4b3900, #eec448)",
     "--color-on-error-muted": "light-dark(#76000c, #ffaea7)",
-    "--color-icon-accent": "light-dark(#0050a1, #8fb9f1)",
-    "--color-icon-primary": "light-dark(#000000, #e2e8f0)",
-    "--color-icon-secondary": "light-dark(#6a6a6a, #b4c3d9)",
+    "--color-icon-accent": "light-dark(#0f766e, #5eead4)",
+    "--color-icon-primary": "light-dark(#172033, #edf3fa)",
+    "--color-icon-secondary": "light-dark(#526274, #b6c3d4)",
     "--color-icon-disabled": "light-dark(#919191, #525252)",
     "--color-success": "light-dark(#198100, #64af4c)",
     "--color-warning": "#ffce2f",
@@ -156,8 +156,8 @@ export const ieltsTheme = {
     "--color-success-muted": "light-dark(#bce0bb, #90ca903D)",
     "--color-error-muted": "light-dark(#ffc4be, #ff98903D)",
     "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
-    "--color-border": "light-dark(#d4d4d4, #334155)",
-    "--color-border-emphasized": "light-dark(#d4d4d4, #525252)",
+    "--color-border": "light-dark(#d4dde7, #344459)",
+    "--color-border-emphasized": "light-dark(#64748b, #64748b)",
     "--color-skeleton": "light-dark(#d4d4d4, #525252)",
     "--color-shadow": "light-dark(#0000001A, #0000004D)",
     "--color-tint-hover": "light-dark(#000000, #ffffff)",
@@ -215,7 +215,26 @@ export const ieltsTheme = {
     "--shadow-inset-selected": "inset 0px 0px 0px 2px #0074e280",
     "--shadow-inset-success": "inset 0px 0px 0px 2px #2f7d334D",
     "--shadow-inset-warning": "inset 0px 0px 0px 2px #f8d36a4D",
-    "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D"
+    "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D",
+    "--spacing-0": "0rem",
+    "--spacing-0-5": "0.141rem",
+    "--spacing-1": "0.281rem",
+    "--spacing-1-5": "0.422rem",
+    "--spacing-2": "0.563rem",
+    "--spacing-3": "0.844rem",
+    "--spacing-4": "1.125rem",
+    "--spacing-5": "1.406rem",
+    "--spacing-6": "1.688rem",
+    "--spacing-7": "1.969rem",
+    "--spacing-8": "2.25rem",
+    "--spacing-9": "2.531rem",
+    "--spacing-10": "2.813rem",
+    "--spacing-11": "3.094rem",
+    "--spacing-12": "3.375rem",
+    "--size-element-sm": "32px",
+    "--size-element-md": "36px",
+    "--size-element-lg": "41px",
+    "--focus-outline-color": "light-dark(#0f766e, #5eead4)"
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)"
@@ -322,28 +341,40 @@ export const ieltsTheme = {
     },
     "item": {
       "selected": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#4b596b, #b6c3d4)"
       }
     },
     "tree-list-item": {
       "selected": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#4b596b, #b6c3d4)"
       }
     },
     "file-input": {
       "mode:dropzone": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#4b596b, #b6c3d4)"
       }
     },
     "citation": {
       "variant:number": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#4b596b, #b6c3d4)"
       }
     },
     "button": {
       "variant:destructive": {
         "backgroundColor": "var(--color-error-muted)",
         "color": "var(--color-on-error-muted)"
+      },
+      "size:md": {
+        "minHeight": "2.75rem",
+        "minWidth": "2.75rem"
+      },
+      "size:lg": {
+        "minHeight": "3rem",
+        "minWidth": "3rem"
+      },
+      "size:sm": {
+        "minHeight": "2.75rem",
+        "minWidth": "2.75rem"
       }
     },
     "badge": {
@@ -399,7 +430,7 @@ export const ieltsTheme = {
     },
     "segmented-control-item": {
       "base": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#4b596b, #b6c3d4)"
       },
       "size:sm": {
         "height": "calc(var(--size-element-sm) - 8px)"
@@ -428,7 +459,7 @@ export const ieltsTheme = {
       "variant:neutral": {
         "backgroundColor": "light-dark(var(--color-text-secondary), #b9b9b9)",
         "@light": {
-          "backgroundColor": "#4778b7"
+          "backgroundColor": "var(--color-accent)"
         }
       },
       "variant:disabled": {
@@ -437,70 +468,76 @@ export const ieltsTheme = {
       "base": {},
       "variant:accent": {
         "@light": {
-          "backgroundColor": "#4778b7"
+          "backgroundColor": "var(--color-accent)"
         }
       },
       "variant:success": {
         "@light": {
-          "backgroundColor": "#4778b7"
+          "backgroundColor": "var(--color-accent)"
         }
       },
       "variant:warning": {
         "@light": {
-          "backgroundColor": "#4778b7"
+          "backgroundColor": "var(--color-accent)"
         }
       },
       "variant:error": {
         "@light": {
-          "backgroundColor": "#4778b7"
+          "backgroundColor": "var(--color-accent)"
         }
       }
     },
     "card": {
       "base": {
         "padding": "var(--spacing-3)",
-        "backgroundColor": "color-mix(in srgb, var(--color-background-card) 72%, transparent)",
-        "backdropFilter": "blur(14px) saturate(1.4)",
-        "borderStyle": "solid",
-        "borderWidth": "1px",
-        "borderColor": "rgb(255 255 255 / 0.22)",
-        "boxShadow": "var(--shadow-low)",
-        "@dark": {
-          "backgroundColor": "color-mix(in srgb, var(--color-background-card) 82%, transparent)",
-          "backgroundImage": "linear-gradient(180deg, rgb(255 255 255 / .045), transparent)",
-          "backdropFilter": "blur(18px) saturate(1.4)",
-          "WebkitBackdropFilter": "blur(18px) saturate(1.4)",
-          "border": "1px solid color-mix(in srgb, var(--color-text-secondary) 16%, transparent)",
-          "borderRadius": "var(--radius-container)",
-          "boxShadow": "0 16px 40px rgb(2 6 23 / .24), inset 0 1px 0 rgb(255 255 255 / .04)"
-        }
+        "borderStyle": "none",
+        "boxShadow": "none",
+        "backgroundColor": "var(--color-background-card)",
+        "--color-background-muted": "var(--color-background-card)",
+        "--color-background-gray": "light-dark(var(--color-background-card), #303030)",
+        "--color-border-emphasized": "light-dark(#c7c7c7, #525252)",
+        "backgroundImage": "none",
+        "backdropFilter": "none",
+        "WebkitBackdropFilter": "none",
+        "border": "1px solid var(--color-border)",
+        "borderRadius": "var(--radius-container)"
       },
       "variant:blue": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#525252, #b6c3d4)"
       },
       "variant:cyan": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#525252, #b6c3d4)"
       },
       "variant:green": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#525252, #b6c3d4)"
       },
       "variant:orange": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#525252, #b6c3d4)"
       },
       "variant:pink": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#525252, #b6c3d4)"
       },
       "variant:purple": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#4b596b, #b6c3d4)"
       },
       "variant:red": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#525252, #b6c3d4)"
       },
       "variant:teal": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#525252, #b6c3d4)"
       },
       "variant:yellow": {
-        "--color-text-secondary": "light-dark(#474747, #cbd5e1)"
+        "--color-text-secondary": "light-dark(#4b596b, #b6c3d4)"
+      },
+      "variant:default": {
+        "backgroundColor": "var(--color-background-card)",
+        "boxShadow": "none",
+        "borderStyle": "none",
+        "backgroundImage": "none",
+        "backdropFilter": "none",
+        "WebkitBackdropFilter": "none",
+        "border": "1px solid var(--color-border)",
+        "borderRadius": "var(--radius-container)"
       }
     },
     "section": {
@@ -508,89 +545,72 @@ export const ieltsTheme = {
         "padding": "var(--spacing-3)"
       },
       "variant:section": {
-        "@dark": {
-          "backgroundColor": "color-mix(in srgb, var(--color-background-card) 82%, transparent)",
-          "backgroundImage": "linear-gradient(180deg, rgb(255 255 255 / .045), transparent)",
-          "backdropFilter": "blur(18px) saturate(1.4)",
-          "WebkitBackdropFilter": "blur(18px) saturate(1.4)",
-          "border": "1px solid color-mix(in srgb, var(--color-text-secondary) 16%, transparent)",
-          "borderRadius": "var(--radius-container)",
-          "boxShadow": "0 16px 40px rgb(2 6 23 / .24), inset 0 1px 0 rgb(255 255 255 / .04)"
-        }
+        "backgroundColor": "var(--color-background-card)",
+        "backgroundImage": "none",
+        "backdropFilter": "none",
+        "WebkitBackdropFilter": "none",
+        "border": "1px solid var(--color-border)",
+        "borderRadius": "var(--radius-container)",
+        "boxShadow": "none"
       }
     },
     "dialog": {
       "base": {
-        "backgroundColor": "color-mix(in srgb, var(--color-background-card) 72%, transparent)",
-        "backdropFilter": "blur(14px) saturate(1.4)",
         "borderStyle": "solid",
         "borderWidth": "1px",
-        "borderColor": "rgb(255 255 255 / 0.22)",
-        "boxShadow": "var(--shadow-low)"
+        "borderColor": "var(--color-border)",
+        "boxShadow": "none"
       }
     },
     "popover": {
       "base": {
-        "backgroundColor": "color-mix(in srgb, var(--color-background-card) 72%, transparent)",
-        "backdropFilter": "blur(14px) saturate(1.4)",
         "borderStyle": "solid",
         "borderWidth": "1px",
-        "borderColor": "rgb(255 255 255 / 0.22)",
-        "boxShadow": "var(--shadow-low)"
+        "borderColor": "var(--color-border)",
+        "boxShadow": "none"
       }
     },
     "drawer": {
       "base": {
-        "backgroundColor": "color-mix(in srgb, var(--color-background-card) 72%, transparent)",
-        "backdropFilter": "blur(14px) saturate(1.4)",
         "borderStyle": "solid",
         "borderWidth": "1px",
-        "borderColor": "rgb(255 255 255 / 0.22)",
-        "boxShadow": "var(--shadow-low)"
+        "borderColor": "var(--color-border)",
+        "boxShadow": "none"
       }
     },
     "hover-card": {
       "base": {
-        "backgroundColor": "color-mix(in srgb, var(--color-background-card) 72%, transparent)",
-        "backdropFilter": "blur(14px) saturate(1.4)",
         "borderStyle": "solid",
         "borderWidth": "1px",
-        "borderColor": "rgb(255 255 255 / 0.22)",
-        "boxShadow": "var(--shadow-low)"
+        "borderColor": "var(--color-border)",
+        "boxShadow": "none"
       }
     },
     "dropdown-menu": {
       "base": {
-        "backgroundColor": "color-mix(in srgb, var(--color-background-card) 72%, transparent)",
-        "backdropFilter": "blur(14px) saturate(1.4)",
         "borderStyle": "solid",
         "borderWidth": "1px",
-        "borderColor": "rgb(255 255 255 / 0.22)",
-        "boxShadow": "var(--shadow-low)"
+        "borderColor": "var(--color-border)",
+        "boxShadow": "none"
       }
     },
     "selector-popup": {
       "base": {
-        "backgroundColor": "color-mix(in srgb, var(--color-background-card) 72%, transparent)",
-        "backdropFilter": "blur(14px) saturate(1.4)",
         "borderStyle": "solid",
         "borderWidth": "1px",
-        "borderColor": "rgb(255 255 255 / 0.22)",
-        "boxShadow": "var(--shadow-low)"
+        "borderColor": "var(--color-border)",
+        "boxShadow": "none"
       }
     },
     "banner": {
       "base": {
-        "borderStyle": "solid",
-        "borderWidth": "1px",
-        "borderColor": "rgb(255 255 255 / 0.22)",
-        "boxShadow": "var(--shadow-low)"
+        "borderStyle": "none",
+        "boxShadow": "none"
       }
     },
     "banner-frame": {
       "base": {
-        "backgroundColor": "color-mix(in srgb, var(--color-background-card) 72%, transparent)",
-        "backdropFilter": "blur(14px) saturate(1.4)"
+        "backgroundColor": "var(--color-background-muted)"
       }
     },
     "toast": {
@@ -611,38 +631,50 @@ export const ieltsTheme = {
     },
     "app-shell": {
       "base": {
-        "@dark": {
-          "backgroundColor": "var(--color-background-body)",
-          "backgroundImage": "radial-gradient(ellipse at 82% 0%, rgb(37 99 235 / .16), transparent 50%), radial-gradient(ellipse at 0% 85%, rgb(124 58 237 / .09), transparent 50%)"
-        }
+        "backgroundColor": "var(--color-background-body)",
+        "backgroundImage": "none"
       }
     },
     "app-shell-header": {
       "base": {
-        "@dark": {
-          "backgroundColor": "color-mix(in srgb, var(--color-background-surface) 88%, transparent)",
-          "backdropFilter": "blur(18px)",
-          "WebkitBackdropFilter": "blur(18px)",
-          "borderBottom": "1px solid color-mix(in srgb, var(--color-border) 60%, transparent)"
-        }
+        "backgroundColor": "var(--color-background-body)",
+        "backgroundImage": "none",
+        "backdropFilter": "none",
+        "WebkitBackdropFilter": "none",
+        "borderBottom": "1px solid var(--color-border)"
       }
     },
     "app-shell-sidenav": {
       "base": {
-        "@dark": {
-          "backgroundColor": "color-mix(in srgb, var(--color-background-surface) 72%, transparent)",
-          "backdropFilter": "blur(18px)",
-          "WebkitBackdropFilter": "blur(18px)",
-          "borderRight": "1px solid color-mix(in srgb, var(--color-border) 60%, transparent)"
-        }
+        "backgroundColor": "var(--color-background-surface)",
+        "backgroundImage": "none",
+        "backdropFilter": "none",
+        "WebkitBackdropFilter": "none",
+        "borderRight": "1px solid var(--color-border)"
+      }
+    },
+    "text-input": {
+      "base": {
+        "minHeight": "2.75rem"
+      }
+    },
+    "selector": {
+      "base": {
+        "minHeight": "2.75rem"
+      }
+    },
+    "tab": {
+      "base": {
+        "minHeight": "2.75rem"
       }
     },
     "side-nav-item": {
+      "base": {
+        "minHeight": "2.75rem"
+      },
       "selected": {
-        "@dark": {
-          "backgroundColor": "color-mix(in srgb, var(--color-accent) 16%, transparent)",
-          "color": "var(--color-text-accent)"
-        }
+        "backgroundColor": "var(--color-accent-muted)",
+        "color": "var(--color-text-accent)"
       }
     }
   },

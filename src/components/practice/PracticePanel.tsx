@@ -20,9 +20,7 @@ export const PracticePanel = forwardRef<HTMLDivElement, Props>(
         {...props}
         ref={ref}
         variant="section"
-        className={["practice-panel border-gradient", className]
-          .filter(Boolean)
-          .join(" ")}
+        className={["practice-panel", className].filter(Boolean).join(" ")}
         role={
           props.role ??
           (props["aria-label"] || props["aria-labelledby"]
