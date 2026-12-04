@@ -1,5 +1,5 @@
 import "fake-indexeddb/auto";
-import { beforeEach, expect, it, vi } from "vitest";
+import { beforeEach, expect, it } from "vitest";
 import {
   approvedVocabulary,
   approvedImport,
@@ -283,5 +283,26 @@ it("uses B1-only forms when requested, exposes no C1 planning and never generate
   ).toThrow();
   const unknown = { ...f, data: { ...f.data, noun: ["annoyance"] } };
   expect(approvedFamily(unknown)?.data.noun).toEqual([]);
-  expect(vi.isMockFunction(createRun)).toBe(false);
+});
+
+it("keeps distinct related nouns and different verb derivatives in separate semantic slots", () => {
+  for (const [root, part] of [
+    ["calculate", "noun"],
+    ["fold", "verb"],
+  ] as const) {
+    const run = createRun([family(root)], 10, "all"),
+      q = run.questions[0];
+    const slots = q.slots!.filter((s) => s.part === part);
+    expect(slots).toHaveLength(2);
+    expect(slots[0].accepted[0]).not.toBe(slots[1].accepted[0]);
+    q.variantAnswers = {
+      [slots[0].id]: slots[1].accepted[0],
+      [slots[1].id]: slots[0].accepted[0],
+    };
+    expect(
+      grade(q)
+        .filter((r) => r.part === part)
+        .every((r) => !r.correct),
+    ).toBe(true);
+  }
 });

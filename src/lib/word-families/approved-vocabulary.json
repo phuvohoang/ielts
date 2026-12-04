@@ -1836,67 +1836,47 @@
       ]
     },
     {
-      "root": "continue",
+      "root": "fold",
       "topic": "daily-life",
-      "meaning_vi": "liên tục không ngắt",
+      "meaning_vi": "gấp lại",
       "variants": [
         {
-          "id": "continue-a-1",
-          "part": "adjective",
-          "meaning_vi": "liên tục không ngắt",
+          "id": "fold-v-1",
+          "part": "verb",
+          "meaning_vi": "gấp lại",
           "accepted": [
-            "continuous"
+            "fold"
           ],
-          "cefr": "B1",
-          "group": "continue",
+          "cefr": "B2",
+          "group": "fold",
           "evidence": [
             {
-              "answer": "continuous",
-              "cefr": "B1",
-              "headword": "continue",
-              "source_pos": "adj",
+              "answer": "fold",
+              "cefr": "B2",
+              "headword": "fold",
+              "source_pos": "vT",
               "headword_description": "",
               "source_sense": ""
             }
           ]
         },
         {
-          "id": "continue-a-2",
-          "part": "adjective",
-          "meaning_vi": "được tiếp tục",
+          "id": "fold-v-2",
+          "part": "verb",
+          "meaning_vi": "mở ra",
           "accepted": [
-            "continued"
+            "unfold"
           ],
           "cefr": "B2",
-          "group": "continue",
+          "group": "fold",
           "evidence": [
             {
-              "answer": "continued",
+              "answer": "unfold",
               "cefr": "B2",
-              "headword": "continue",
-              "source_pos": "adj",
+              "headword": "fold",
+              "source_pos": "vIT",
               "headword_description": "",
-              "source_sense": ""
-            }
-          ]
-        },
-        {
-          "id": "continue-a-3",
-          "part": "adjective",
-          "meaning_vi": "vẫn đang tiếp diễn",
-          "accepted": [
-            "continuing"
-          ],
-          "cefr": "B2",
-          "group": "continue",
-          "evidence": [
-            {
-              "answer": "continuing",
-              "cefr": "B2",
-              "headword": "continue",
-              "source_pos": "adj",
-              "headword_description": "",
-              "source_sense": ""
+              "source_sense": "be flattened; be revealed"
             }
           ]
         }
