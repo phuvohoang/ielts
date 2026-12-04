@@ -38,81 +38,50 @@ async function upload(
 }
 async function expectFixedFields(page: Page) {
   const inputs = page
-    .getByRole("tabpanel", {
-      name: "Practice",
-      exact: true,
-    })
+    .getByRole("tabpanel", { name: "Practice", exact: true })
     .locator("form input");
+  const accurate = await page
+    .getByRole("heading", { name: "Độ chính xác", exact: true })
+    .count();
   await expect
     .poll(() =>
       inputs.evaluateAll((nodes) =>
-        nodes.map((node) => node.getAttribute("aria-label")),
+        nodes.map((n) => n.getAttribute("aria-label")),
       ),
     )
-    .toEqual(["Noun", "Adjective", "Adverb"]);
+    .toEqual(
+      accurate
+        ? [
+            "Noun · độ chính xác",
+            "Adjective · chính xác",
+            "Adverb · một cách chính xác",
+          ]
+        : ["Adjective · thuận lợi", "Adjective · bất lợi"],
+    );
 }
 async function fillCorrect(page: Page, wrong = false) {
   await expectFixedFields(page);
   if (
     await page
-      .getByRole("heading", {
-        name: /^Sự phân tích ·/,
-      })
+      .getByRole("heading", { name: "Độ chính xác", exact: true })
       .count()
   ) {
     await page
-      .getByLabel("Noun", {
-        exact: true,
-      })
-      .fill(wrong ? "analysys" : "  ANALYSIS  ");
+      .getByLabel("Noun · độ chính xác", { exact: true })
+      .fill(wrong ? "accurracy" : "  ACCURACY  ");
     await page
-      .getByLabel("Adjective", {
-        exact: true,
-      })
-      .fill("analytic");
+      .getByLabel("Adjective · chính xác", { exact: true })
+      .fill("accurate");
     await page
-      .getByLabel("Adverb", {
-        exact: true,
-      })
-      .fill("analytically");
-    await expect(
-      page.getByLabel("Verb", {
-        exact: true,
-      }),
-    ).toHaveCount(0);
-    await expect(
-      page.getByRole("heading", {
-        name: "Sự phân tích · analyse / analyze",
-        exact: true,
-      }),
-    ).toBeVisible();
+      .getByLabel("Adverb · một cách chính xác", { exact: true })
+      .fill("accurately");
   } else {
-    await expect(
-      page.getByRole("heading", {
-        name: "Hiệu suất · —",
-        exact: true,
-      }),
-    ).toBeVisible();
-    await expect(
-      page.getByLabel("Verb", {
-        exact: true,
-      }),
-    ).toHaveCount(0);
     await page
-      .getByLabel("Noun", {
-        exact: true,
-      })
-      .fill("efficiency");
+      .getByLabel("Adjective · thuận lợi", { exact: true })
+      .fill("favorable");
     await page
-      .getByLabel("Adjective", {
-        exact: true,
-      })
-      .fill("efficient");
-    await page
-      .getByLabel("Adverb", {
-        exact: true,
-      })
-      .fill("efficiently");
+      .getByLabel("Adjective · bất lợi", { exact: true })
+      .fill("unfavourable");
   }
 }
 test("imports only on confirmation, handles duplicates and persists edited/deleted library", async ({
@@ -237,7 +206,7 @@ test("CSV preview, local grading, missing forms, persisted drafts, results and r
   });
   await page.goto("/word-families");
   const csv =
-    "meaning_vi,noun,adjective,adverb,verb\r\nSự phân tích,analysis,analytical|analytic,analytically,analyse|analyze\r\nHiệu suất,efficiency,efficient,efficiently,";
+    "meaning_vi,noun,adjective,adverb,verb\r\nĐộ chính xác,accuracy,accurate,accurately,\r\nThuận lợi,,favourable|favorable|unfavourable|unfavorable,,";
   await expect(
     page.getByRole("button", { name: "Nhập JSON hoặc CSV", exact: true }),
   ).toBeEnabled();
@@ -287,7 +256,7 @@ test("CSV preview, local grading, missing forms, persisted drafts, results and r
     }),
   ).toHaveCount(0);
   await expect(
-    page.getByText("analysis", {
+    page.getByText("accuracy", {
       exact: true,
     }),
   ).not.toBeVisible();
@@ -297,9 +266,9 @@ test("CSV preview, local grading, missing forms, persisted drafts, results and r
   });
   await fillCorrect(page, true);
   const draft = await page
-    .getByLabel("Noun", {
-      exact: true,
-    })
+    .getByRole("tabpanel", { name: "Practice", exact: true })
+    .locator("form input")
+    .first()
     .inputValue();
   await page
     .getByRole("tab", {
@@ -314,9 +283,10 @@ test("CSV preview, local grading, missing forms, persisted drafts, results and r
     })
     .click();
   await expect(
-    page.getByLabel("Noun", {
-      exact: true,
-    }),
+    page
+      .getByRole("tabpanel", { name: "Practice", exact: true })
+      .locator("form input")
+      .first(),
   ).toHaveValue(draft);
   await expectFixedFields(page);
   // Simulate an existing draft that stored the former random field order.
@@ -353,9 +323,10 @@ test("CSV preview, local grading, missing forms, persisted drafts, results and r
     })
     .click();
   await expect(
-    page.getByLabel("Noun", {
-      exact: true,
-    }),
+    page
+      .getByRole("tabpanel", { name: "Practice", exact: true })
+      .locator("form input")
+      .first(),
   ).toHaveValue(draft);
   await expectFixedFields(page);
   await page
@@ -404,13 +375,13 @@ test("CSV preview, local grading, missing forms, persisted drafts, results and r
   ).toBeVisible();
   await expect(
     page
-      .getByText("5/6 điểm", {
+      .getByText("4/5 điểm", {
         exact: false,
       })
       .first(),
   ).toBeVisible();
   await expect(
-    page.getByText("analysys", {
+    page.getByText("accurracy", {
       exact: true,
     }),
   ).toBeVisible();
@@ -428,9 +399,9 @@ test("CSV preview, local grading, missing forms, persisted drafts, results and r
   ).toBeVisible();
   await fillCorrect(page);
   await page
-    .getByLabel("Noun", {
-      exact: true,
-    })
+    .getByRole("tabpanel", { name: "Practice", exact: true })
+    .locator("form input")
+    .first()
     .press("Enter");
   await page
     .getByRole("button", {

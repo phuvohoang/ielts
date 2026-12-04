@@ -75,7 +75,9 @@ it("bulk operations preserve IDs outside the filtered result, independently of r
 });
 it("generates exclusively selected families without duplicates, caps counts, and preserves selection after completion", async () => {
   const families = await Promise.all(
-    ["a", "b", "c"].map((n, i) => saveFamily(data(`Nghĩa ${i}`, n))),
+    ["accuracy", "absence", "ambition"].map((n, i) =>
+      saveFamily(data(`Nghĩa ${i}`, n)),
+    ),
   );
   await setFamilySelection(
     families.slice(0, 2).map((f) => f.id),
@@ -103,8 +105,9 @@ it("generates exclusively selected families without duplicates, caps counts, and
   expect(createRun(selected, "all", "selected").questions).toHaveLength(2);
   for (let index = 0; index < run.questions.length; index++) {
     run = { ...run, index };
-    run.questions[index].answers.noun =
-      run.questions[index].family.data.noun[0];
+    run.questions[index].variantAnswers = Object.fromEntries(
+      run.questions[index].slots!.map((slot) => [slot.id, slot.accepted[0]]),
+    );
     run = await checkRun(run);
   }
   await saveRun({ ...run, completed: true });
@@ -142,9 +145,9 @@ it("roundtrips selections in v8 backup and preserves valid selections when resto
   expect(await db.wordFamilySelections.count()).toBe(0);
 });
 it("upgrades v7 vocabulary/history without selecting any words or changing answers", async () => {
-  const family = await saveFamily(data("Giữ nguyên", "preserve")),
+  const family = await saveFamily(data("Giữ nguyên", "accuracy")),
     run = createRun([family], 10, "all");
-  run.questions[0].answers.noun = "original draft";
+  run.questions[0].variantAnswers = { "accurate-n-1": "original draft" };
   const schema = Object.fromEntries(
     db.tables
       .filter((t) => t.name !== "wordFamilySelections")
@@ -163,13 +166,15 @@ it("upgrades v7 vocabulary/history without selecting any words or changing answe
   await db.open();
   const loaded = await loadWordFamilies();
   expect(loaded.families).toEqual([family]);
-  expect(loaded.runs[0].questions[0].answers.noun).toBe("original draft");
+  expect(loaded.runs[0].questions[0].variantAnswers?.["accurate-n-1"]).toBe(
+    "original draft",
+  );
   expect(loaded.selections).toEqual([]);
 });
 
 it("reads selected candidates from current storage rather than an older UI snapshot", async () => {
-  const a = await saveFamily(data("Cũ", "old")),
-    b = await saveFamily(data("Mới", "new"));
+  const a = await saveFamily(data("Cũ", "accuracy")),
+    b = await saveFamily(data("Mới", "absence"));
   await setFamilySelection([a.id], true);
   const prior = (await loadWordFamilies()).selections;
   await setFamilySelection([a.id], false);

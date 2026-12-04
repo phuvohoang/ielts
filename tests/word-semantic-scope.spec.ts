@@ -1,0 +1,160 @@
+import { test, expect } from "@playwright/test";
+import { selectValue } from "./astryx";
+test.use({ viewport: { width: 375, height: 812 } });
+test("B2 curated preview, independent meanings in all classes, fixed order, local scoring and persistent review at 375px", async ({
+  page,
+}) => {
+  let calls = 0;
+  await page.route("**/api/**", (r) => {
+    calls++;
+    void r.abort();
+  });
+  await page.goto("/word-families");
+  await page
+    .getByRole("button", { name: "Xem trước bộ 100 họ từ B1–B2", exact: true })
+    .click();
+  await expect(page.getByText("100 mục mới", { exact: false })).toBeVisible();
+  await expect(
+    page.getByRole("table", { name: "Word Library", exact: true }),
+  ).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Xác nhận nhập", exact: true })
+    .click();
+  await page.getByLabel("Tìm từ hoặc nghĩa tiếng Việt").fill("directly");
+  const row = page
+    .getByRole("table", { name: "Word Library", exact: true })
+    .getByRole("row")
+    .nth(1);
+  await row.getByRole("checkbox").check();
+  await page
+    .getByRole("button", { name: "Practice selected words (1)", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Bắt đầu luyện", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Câu 1/1", exact: true }),
+  ).toBeVisible();
+  const fields = page
+    .getByRole("tabpanel", { name: "Practice", exact: true })
+    .locator("form input");
+  await page.screenshot({
+    path: test.info().outputPath("semantic-practice-375.png"),
+    fullPage: true,
+  });
+  const names = await fields.evaluateAll((els) =>
+    els.map((e) => e.getAttribute("aria-label")),
+  );
+  expect(names).toEqual([
+    "Noun · sự chỉ đạo",
+    "Adjective · gián tiếp",
+    "Adverb · đi thẳng không qua trung gian",
+    "Adverb · ngay lập tức",
+    "Verb · chỉ đường",
+    "Verb · điều hành",
+  ]);
+  const answers = [
+    "direction",
+    "indirect",
+    "directly",
+    "directly",
+    "direct",
+    "direct",
+  ];
+  for (let i = 0; i < answers.length; i++) await fields.nth(i).fill(answers[i]);
+  expect(
+    await fields.evaluateAll((els) =>
+      els.map((e) => e.getAttribute("aria-label")),
+    ),
+  ).toEqual(names);
+  await page.reload();
+  await page.getByRole("tab", { name: "Practice", exact: true }).click();
+  await expect(fields.nth(2)).toHaveValue("directly");
+  await expect(page.getByLabel("Nhóm nghĩa sau kiểm tra")).toHaveCount(0);
+  await page
+    .getByRole("button", { name: "Check Answers", exact: true })
+    .click();
+  await expect(fields.nth(2)).toHaveAttribute("aria-invalid", "true");
+  await expect(fields.nth(3)).not.toHaveAttribute("aria-invalid", "true");
+  await expect(page.getByLabel("Nhóm nghĩa sau kiểm tra")).toContainText(
+    "đi thẳng không qua trung gian: direct",
+  );
+  await expect(fields.nth(2)).toHaveValue("directly");
+  await page.screenshot({
+    path: test.info().outputPath("semantic-feedback-375.png"),
+    fullPage: true,
+  });
+  await page.getByRole("button", { name: "Xem kết quả", exact: true }).click();
+  await expect(page.getByText(/5\/6 điểm/).first()).toBeVisible();
+  await expect(
+    page.getByText("Adverb: 1/2 · 50%", { exact: true }),
+  ).toBeVisible();
+  await page
+    .getByRole("button", { name: "Retry Incorrect Words", exact: true })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Câu 1/1", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("tab", { name: "Word Library", exact: true }).click();
+  await expect(
+    page.getByText("1 word families đã chọn", { exact: true }),
+  ).toBeVisible();
+  expect(calls).toBe(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
+  await page.screenshot({
+    path: test.info().outputPath("semantic-library-375.png"),
+    fullPage: true,
+  });
+});
+test("unapproved imported words remain editable but do not enable practice; context offers B1/B2 only", async ({
+  page,
+}) => {
+  await page.goto("/word-families");
+  await page
+    .locator('input[type="file"]')
+    .setInputFiles({
+      name: "advanced.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify([
+          {
+            meaning_vi: "Chưa duyệt",
+            noun: ["epistemology"],
+            adjective: [],
+            verb: [],
+            adverb: [],
+          },
+        ]),
+      ),
+    });
+  await page
+    .getByRole("button", { name: "Xác nhận nhập", exact: true })
+    .click();
+  await expect(
+    page.getByRole("button", { name: "Sửa Chưa duyệt", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("tab", { name: "Practice", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "Bắt đầu luyện", exact: true }),
+  ).toBeDisabled();
+  await selectValue(
+    page.getByRole("combobox", { name: "Loại bài tập", exact: true }),
+    "context",
+  );
+  const level = page.getByRole("combobox", {
+    name: "Độ khó ngữ cảnh",
+    exact: true,
+  });
+  await level.click();
+  await expect(
+    page.getByRole("option", { name: "C1", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("option", { name: "C2", exact: true }),
+  ).toHaveCount(0);
+  await page.keyboard.press("Escape");
+});

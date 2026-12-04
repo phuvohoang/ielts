@@ -40,6 +40,11 @@ import {
   setFamilySelection,
   clearFamilySelection,
 } from "../../lib/word-families/storage";
+import {
+  approvedImport,
+  approvedVariants,
+  vocabularySource,
+} from "../../lib/word-families/vocabulary";
 const empty = {
   meaning_vi: "",
   noun: "",
@@ -308,8 +313,33 @@ export function WordLibrary({
       )}
       <PracticePanel
         title="Word Library"
-        description={`${families.length} word families · Dữ liệu lưu trên thiết bị này và có trong Sao lưu & cài đặt.`}
+        description={`${families.length} word families · ${families.filter((f) => approvedVariants(f).length).length} mục có biến thể được duyệt B1–B2 · Dữ liệu lưu trên thiết bị này và có trong Sao lưu & cài đặt.`}
       >
+        <Text as="p">
+          MVP IELTS 6.5: chỉ luyện biến thể B1–B2 đã duyệt, 1–3 nghĩa mỗi từ
+          loại. Từ nâng cao hoặc chưa xác minh vẫn được lưu, nhưng không đưa vào
+          phiên mới. Bộ khởi đầu gồm 100 họ từ thực dụng; không tự thêm vào thư
+          viện.
+        </Text>
+        <Text as="p">
+          <a href={vocabularySource.url} target="_blank" rel="noreferrer">
+            Nguồn CEFR: British Council Word Family Framework
+          </a>
+        </Text>
+        <Button
+          type="button"
+          size="sm"
+          variant="outline"
+          disabled={busy}
+          onClick={() => {
+            setRows(parseImport(JSON.stringify(approvedImport()), "json"));
+            setNotice(
+              "Xem trước bộ 100 họ từ. Chỉ lưu khi xác nhận; mục trùng được ghi đè theo quy tắc hiện tại.",
+            );
+          }}
+        >
+          Xem trước bộ 100 họ từ B1–B2
+        </Button>
         <HStack className="flex flex-wrap" gap={2}>
           <Button
             type="button"

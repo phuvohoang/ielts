@@ -178,14 +178,20 @@ export function ContextPractice({
   const wrongIds = contextIncorrectIds(runs, families);
   const selectedIds = new Set(selections.map((s) => s.familyId));
   const pools = {
-    all: eligibleContextFamilies(families, settings.target),
+    all: eligibleContextFamilies(
+      families,
+      settings.target,
+      settings.difficulty,
+    ),
     selected: eligibleContextFamilies(
       families.filter((f) => selectedIds.has(f.id)),
       settings.target,
+      settings.difficulty,
     ),
     incorrect: eligibleContextFamilies(
       families.filter((f) => wrongIds.has(f.id)),
       settings.target,
+      settings.difficulty,
     ),
   };
   async function generate(
@@ -249,7 +255,7 @@ export function ContextPractice({
       ) : !run ? (
         <PracticePanel
           title="Word Formation in Context"
-          description="Chọn đúng dạng từ theo ngữ cảnh. Gemini tạo câu; đáp án được chấm trực tiếp trên thiết bị."
+          description="Chọn đúng dạng từ theo ngữ cảnh. Gemini chỉ tạo ngữ cảnh B1–B2 từ biến thể đã duyệt; đáp án được chấm trực tiếp trên thiết bị."
         >
           <Grid className="grid sm:grid-cols-2" gap={4}>
             <VStack className="flex flex-col" gap={2}>
@@ -313,8 +319,10 @@ export function ContextPractice({
                   })
                 }
               >
-                {["B1", "B2", "C1", "Mixed"].map((level) => (
-                  <option key={level}>{level}</option>
+                {["B1", "B2", "Mixed"].map((level) => (
+                  <option key={level} value={level}>
+                    {level === "Mixed" ? "B1–B2" : level}
+                  </option>
                 ))}
               </NativeSelect>
             </VStack>

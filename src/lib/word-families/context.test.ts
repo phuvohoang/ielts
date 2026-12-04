@@ -30,10 +30,10 @@ import type { Env } from "../../../worker/grading";
 vi.mock("../../../worker/generation", () => ({ callStructured: vi.fn() }));
 const sample = {
   meaning_vi: "Thành công",
-  noun: ["success"],
-  adjective: ["successful"],
-  adverb: ["successfully"],
-  verb: ["succeed"],
+  noun: ["direction"],
+  adjective: ["indirect"],
+  adverb: ["directly"],
+  verb: ["direct"],
 };
 const settings: ContextSettings = {
   count: 5,
@@ -49,6 +49,7 @@ function question(t: ContextTask, index = 0): ContextQuestion {
     options: t.options,
     correct_answer: t.correct_answer,
     target_pos: t.target_pos,
+    variant_id: t.variant_id,
     explanation_vi:
       "Cần trạng từ bổ nghĩa cho động từ completed, diễn tả cách nhóm hoàn thành dự án.",
     translation_vi: "Nhóm đã hoàn thành dự án thành công.",
@@ -100,7 +101,7 @@ describe("context vocabulary and deterministic validation", () => {
       });
       expect(plan.filter((t) => t.family.id === family.id)).toHaveLength(10);
       expect(new Set(plan.map((t) => t.difficulty))).toEqual(
-        new Set(["B1", "B2", "C1"]),
+        new Set(["B1", "B2"]),
       );
       const counts = ["noun", "adjective", "adverb", "verb"].map(
         (p) => plan.filter((t) => t.target_pos === p).length,
@@ -127,9 +128,9 @@ describe("context vocabulary and deterministic validation", () => {
     expect(
       contextChoices({
         ...family,
-        data: { ...sample, adjective: ["successful", "success"] },
+        data: { ...sample, adjective: ["indirect", "direction"] },
       }).find((c) => c.part === "adjective")?.accepted,
-    ).toEqual(["successful"]);
+    ).toEqual(["indirect"]);
   });
   it("rejects foreign IDs, invented forms, alternate target options, duplicate/extra blanks, missing keys and repetitions", () => {
     const task = planContext([family], settings)[0],
@@ -227,10 +228,7 @@ describe("context generation, cache, local scoring and persistence", () => {
   it("rejects duplicate generation and changed selections; changed answer sets invalidate cache", async () => {
     mockGeneration();
     await generateContextRun(settings, () => {});
-    const updated = await saveFamily(
-      { ...sample, adverb: ["triumphantly"] },
-      family.id,
-    );
+    const updated = await saveFamily({ ...sample, adjective: [] }, family.id);
     const fetch = mockGeneration();
     await generateContextRun(settings, () => {});
     expect(fetch).toHaveBeenCalledOnce();

@@ -1,0 +1,5899 @@
+{
+  "revision": 1,
+  "source": {
+    "name": "British Council Word Family Framework",
+    "url": "https://494f9c0dda672f79b2ee-6b9e395a7343d6a0b8b7ac609388ce35.ssl.cf1.rackcdn.com/wff/index.html",
+    "data_url": "https://494f9c0dda672f79b2ee-6b9e395a7343d6a0b8b7ac609388ce35.ssl.cf1.rackcdn.com/wff/xml/words.xml",
+    "retrieved": "2026-12-04",
+    "sha256": "4c0744e41c7ceca198a4cfa043b7d2657bae2cee243159f053a9156ac8bffba7"
+  },
+  "families": [
+    {
+      "root": "accurate",
+      "topic": "employment",
+      "meaning_vi": "chính xác",
+      "variants": [
+        {
+          "id": "accurate-a-1",
+          "part": "adjective",
+          "meaning_vi": "chính xác",
+          "accepted": [
+            "accurate"
+          ],
+          "cefr": "B1",
+          "group": "accurate",
+          "evidence": [
+            {
+              "answer": "accurate",
+              "cefr": "B1",
+              "headword": "accurate",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "accurate-d-1",
+          "part": "adverb",
+          "meaning_vi": "một cách chính xác",
+          "accepted": [
+            "accurately"
+          ],
+          "cefr": "B2",
+          "group": "accurate",
+          "evidence": [
+            {
+              "answer": "accurately",
+              "cefr": "B2",
+              "headword": "accurate",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "accurate-n-1",
+          "part": "noun",
+          "meaning_vi": "độ chính xác",
+          "accepted": [
+            "accuracy"
+          ],
+          "cefr": "B2",
+          "group": "accurate",
+          "evidence": [
+            {
+              "answer": "accuracy",
+              "cefr": "B2",
+              "headword": "accurate",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "absent",
+      "topic": "employment",
+      "meaning_vi": "vắng mặt",
+      "variants": [
+        {
+          "id": "absent-a-1",
+          "part": "adjective",
+          "meaning_vi": "vắng mặt",
+          "accepted": [
+            "absent"
+          ],
+          "cefr": "B1",
+          "group": "absent",
+          "evidence": [
+            {
+              "answer": "absent",
+              "cefr": "B1",
+              "headword": "absent",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": "opp. present"
+            }
+          ]
+        },
+        {
+          "id": "absent-n-1",
+          "part": "noun",
+          "meaning_vi": "sự vắng mặt",
+          "accepted": [
+            "absence"
+          ],
+          "cefr": "B1",
+          "group": "absent",
+          "evidence": [
+            {
+              "answer": "absence",
+              "cefr": "B1",
+              "headword": "absent",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": "time absent"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "accept",
+      "topic": "society",
+      "meaning_vi": "sự tiếp nhận",
+      "variants": [
+        {
+          "id": "accept-n-1",
+          "part": "noun",
+          "meaning_vi": "sự tiếp nhận",
+          "accepted": [
+            "acceptance"
+          ],
+          "cefr": "B1",
+          "group": "accept",
+          "evidence": [
+            {
+              "answer": "acceptance",
+              "cefr": "B1",
+              "headword": "accept1",
+              "source_pos": "nU",
+              "headword_description": "receive sth",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "accept-v-1",
+          "part": "verb",
+          "meaning_vi": "chấp nhận",
+          "accepted": [
+            "accept"
+          ],
+          "cefr": "B1",
+          "group": "accept",
+          "evidence": [
+            {
+              "answer": "accept",
+              "cefr": "B1",
+              "headword": "accept2",
+              "source_pos": "vT",
+              "headword_description": "agree to sth",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "accept-a-1",
+          "part": "adjective",
+          "meaning_vi": "có thể chấp nhận",
+          "accepted": [
+            "acceptable"
+          ],
+          "cefr": "B1",
+          "group": "accept",
+          "evidence": [
+            {
+              "answer": "acceptable",
+              "cefr": "B1",
+              "headword": "accept2",
+              "source_pos": "adj",
+              "headword_description": "agree to sth",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "access",
+      "topic": "technology",
+      "meaning_vi": "truy cập",
+      "variants": [
+        {
+          "id": "access-v-1",
+          "part": "verb",
+          "meaning_vi": "truy cập",
+          "accepted": [
+            "access"
+          ],
+          "cefr": "B2",
+          "group": "access",
+          "evidence": [
+            {
+              "answer": "access",
+              "cefr": "B2",
+              "headword": "access",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "access-a-1",
+          "part": "adjective",
+          "meaning_vi": "có thể tiếp cận",
+          "accepted": [
+            "accessible"
+          ],
+          "cefr": "B2",
+          "group": "access",
+          "evidence": [
+            {
+              "answer": "accessible",
+              "cefr": "B2",
+              "headword": "access",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "accommodation",
+      "topic": "accommodation",
+      "meaning_vi": "chỗ ở",
+      "variants": [
+        {
+          "id": "accommodation-n-1",
+          "part": "noun",
+          "meaning_vi": "chỗ ở",
+          "accepted": [
+            "accommodation"
+          ],
+          "cefr": "B1",
+          "group": "accommodation",
+          "evidence": [
+            {
+              "answer": "accommodation",
+              "cefr": "B1",
+              "headword": "accommodation",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": "housing"
+            }
+          ]
+        },
+        {
+          "id": "accommodation-v-1",
+          "part": "verb",
+          "meaning_vi": "cung cấp chỗ ở",
+          "accepted": [
+            "accommodate"
+          ],
+          "cefr": "B2",
+          "group": "accommodation",
+          "evidence": [
+            {
+              "answer": "accommodate",
+              "cefr": "B2",
+              "headword": "accommodation",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": "provide housing"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "adjust",
+      "topic": "daily-life",
+      "meaning_vi": "điều chỉnh",
+      "variants": [
+        {
+          "id": "adjust-v-1",
+          "part": "verb",
+          "meaning_vi": "điều chỉnh",
+          "accepted": [
+            "adjust"
+          ],
+          "cefr": "B1",
+          "group": "adjust",
+          "evidence": [
+            {
+              "answer": "adjust",
+              "cefr": "B1",
+              "headword": "adjust",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": "alter, tune"
+            }
+          ]
+        },
+        {
+          "id": "adjust-n-1",
+          "part": "noun",
+          "meaning_vi": "sự điều chỉnh",
+          "accepted": [
+            "adjustment"
+          ],
+          "cefr": "B1",
+          "group": "adjust",
+          "evidence": [
+            {
+              "answer": "adjustment",
+              "cefr": "B1",
+              "headword": "adjust",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "advertise",
+      "topic": "shopping",
+      "meaning_vi": "quảng cáo",
+      "variants": [
+        {
+          "id": "advertise-v-1",
+          "part": "verb",
+          "meaning_vi": "quảng cáo",
+          "accepted": [
+            "advertise"
+          ],
+          "cefr": "B1",
+          "group": "advertise",
+          "evidence": [
+            {
+              "answer": "advertise",
+              "cefr": "B1",
+              "headword": "advertise",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "advertise-n-1",
+          "part": "noun",
+          "meaning_vi": "một mẫu quảng cáo",
+          "accepted": [
+            "advertisement"
+          ],
+          "cefr": "B1",
+          "group": "advertise",
+          "evidence": [
+            {
+              "answer": "advertisement",
+              "cefr": "B1",
+              "headword": "advertise",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "advertise-n-2",
+          "part": "noun",
+          "meaning_vi": "hoạt động quảng cáo",
+          "accepted": [
+            "advertising"
+          ],
+          "cefr": "B1",
+          "group": "advertise",
+          "evidence": [
+            {
+              "answer": "advertising",
+              "cefr": "B1",
+              "headword": "advertise",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "ambition",
+      "topic": "employment",
+      "meaning_vi": "hoài bão",
+      "variants": [
+        {
+          "id": "ambition-n-1",
+          "part": "noun",
+          "meaning_vi": "hoài bão",
+          "accepted": [
+            "ambition"
+          ],
+          "cefr": "B1",
+          "group": "ambition",
+          "evidence": [
+            {
+              "answer": "ambition",
+              "cefr": "B1",
+              "headword": "ambition",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "ambition-a-1",
+          "part": "adjective",
+          "meaning_vi": "có tham vọng",
+          "accepted": [
+            "ambitious"
+          ],
+          "cefr": "B2",
+          "group": "ambition",
+          "evidence": [
+            {
+              "answer": "ambitious",
+              "cefr": "B2",
+              "headword": "ambition",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "analyse",
+      "topic": "education",
+      "meaning_vi": "phân tích",
+      "variants": [
+        {
+          "id": "analyse-v-1",
+          "part": "verb",
+          "meaning_vi": "phân tích",
+          "accepted": [
+            "analyse",
+            "analyze"
+          ],
+          "cefr": "B1",
+          "group": "analyse",
+          "evidence": [
+            {
+              "answer": "analyse",
+              "cefr": "B1",
+              "headword": "analyse / analyze",
+              "source_pos": "vT Brit",
+              "headword_description": "",
+              "source_sense": ""
+            },
+            {
+              "answer": "analyze",
+              "cefr": "B1",
+              "headword": "analyse / analyze",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "analyse-n-1",
+          "part": "noun",
+          "meaning_vi": "chuyên viên phân tích",
+          "accepted": [
+            "analyst"
+          ],
+          "cefr": "B2",
+          "group": "analyse",
+          "evidence": [
+            {
+              "answer": "analyst",
+              "cefr": "B2",
+              "headword": "analyse / analyze",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "annoy",
+      "topic": "daily-life",
+      "meaning_vi": "làm khó chịu",
+      "variants": [
+        {
+          "id": "annoy-v-1",
+          "part": "verb",
+          "meaning_vi": "làm khó chịu",
+          "accepted": [
+            "annoy"
+          ],
+          "cefr": "B1",
+          "group": "annoy",
+          "evidence": [
+            {
+              "answer": "annoy",
+              "cefr": "B1",
+              "headword": "annoy",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "annoy-a-1",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy khó chịu",
+          "accepted": [
+            "annoyed"
+          ],
+          "cefr": "B1",
+          "group": "annoy",
+          "evidence": [
+            {
+              "answer": "annoyed",
+              "cefr": "B1",
+              "headword": "annoy",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "annoy-a-2",
+          "part": "adjective",
+          "meaning_vi": "gây khó chịu",
+          "accepted": [
+            "annoying"
+          ],
+          "cefr": "B1",
+          "group": "annoy",
+          "evidence": [
+            {
+              "answer": "annoying",
+              "cefr": "B1",
+              "headword": "annoy",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "anxiety",
+      "topic": "health",
+      "meaning_vi": "sự lo âu",
+      "variants": [
+        {
+          "id": "anxiety-n-1",
+          "part": "noun",
+          "meaning_vi": "sự lo âu",
+          "accepted": [
+            "anxiety"
+          ],
+          "cefr": "B1",
+          "group": "anxiety",
+          "evidence": [
+            {
+              "answer": "anxiety",
+              "cefr": "B1",
+              "headword": "anxiety / anxious",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": "worry"
+            }
+          ]
+        },
+        {
+          "id": "anxiety-a-1",
+          "part": "adjective",
+          "meaning_vi": "lo âu",
+          "accepted": [
+            "anxious"
+          ],
+          "cefr": "B1",
+          "group": "anxiety",
+          "evidence": [
+            {
+              "answer": "anxious",
+              "cefr": "B1",
+              "headword": "anxiety / anxious",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": "worried"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "apologize",
+      "topic": "customer-service",
+      "meaning_vi": "xin lỗi",
+      "variants": [
+        {
+          "id": "apologize-v-1",
+          "part": "verb",
+          "meaning_vi": "xin lỗi",
+          "accepted": [
+            "apologize"
+          ],
+          "cefr": "B1",
+          "group": "apologize",
+          "evidence": [
+            {
+              "answer": "apologize",
+              "cefr": "B1",
+              "headword": "apologize",
+              "source_pos": "vI",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "apologize-n-1",
+          "part": "noun",
+          "meaning_vi": "lời xin lỗi",
+          "accepted": [
+            "apology"
+          ],
+          "cefr": "B1",
+          "group": "apologize",
+          "evidence": [
+            {
+              "answer": "apology",
+              "cefr": "B1",
+              "headword": "apologize",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "argue",
+      "topic": "society",
+      "meaning_vi": "đưa ra lý lẽ",
+      "variants": [
+        {
+          "id": "argue-v-1",
+          "part": "verb",
+          "meaning_vi": "đưa ra lý lẽ",
+          "accepted": [
+            "argue"
+          ],
+          "cefr": "B1",
+          "group": "argue",
+          "evidence": [
+            {
+              "answer": "argue",
+              "cefr": "B1",
+              "headword": "argue",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": "persuade, give reasons"
+            }
+          ]
+        },
+        {
+          "id": "argue-n-1",
+          "part": "noun",
+          "meaning_vi": "lập luận",
+          "accepted": [
+            "argument"
+          ],
+          "cefr": "B2",
+          "group": "argue",
+          "evidence": [
+            {
+              "answer": "argument",
+              "cefr": "B2",
+              "headword": "argue",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": "reasoning"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "assign",
+      "topic": "education",
+      "meaning_vi": "giao nhiệm vụ",
+      "variants": [
+        {
+          "id": "assign-v-1",
+          "part": "verb",
+          "meaning_vi": "giao nhiệm vụ",
+          "accepted": [
+            "assign"
+          ],
+          "cefr": "B1",
+          "group": "assign",
+          "evidence": [
+            {
+              "answer": "assign",
+              "cefr": "B1",
+              "headword": "assign",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": "allocate"
+            }
+          ]
+        },
+        {
+          "id": "assign-n-1",
+          "part": "noun",
+          "meaning_vi": "bài tập được giao",
+          "accepted": [
+            "assignment"
+          ],
+          "cefr": "B1",
+          "group": "assign",
+          "evidence": [
+            {
+              "answer": "assignment",
+              "cefr": "B1",
+              "headword": "assign",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": "task, job, etc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "assist",
+      "topic": "customer-service",
+      "meaning_vi": "hỗ trợ",
+      "variants": [
+        {
+          "id": "assist-v-1",
+          "part": "verb",
+          "meaning_vi": "hỗ trợ",
+          "accepted": [
+            "assist"
+          ],
+          "cefr": "B1",
+          "group": "assist",
+          "evidence": [
+            {
+              "answer": "assist",
+              "cefr": "B1",
+              "headword": "assist",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "assist-n-1",
+          "part": "noun",
+          "meaning_vi": "người trợ giúp",
+          "accepted": [
+            "assistant"
+          ],
+          "cefr": "B1",
+          "group": "assist",
+          "evidence": [
+            {
+              "answer": "assistant",
+              "cefr": "B1",
+              "headword": "assist",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": "helper, worker"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "automatic",
+      "topic": "technology",
+      "meaning_vi": "tự động",
+      "variants": [
+        {
+          "id": "automatic-a-1",
+          "part": "adjective",
+          "meaning_vi": "tự động",
+          "accepted": [
+            "automatic"
+          ],
+          "cefr": "B2",
+          "group": "automatic",
+          "evidence": [
+            {
+              "answer": "automatic",
+              "cefr": "B2",
+              "headword": "automatic",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": "self-acting"
+            }
+          ]
+        },
+        {
+          "id": "automatic-d-1",
+          "part": "adverb",
+          "meaning_vi": "một cách tự động",
+          "accepted": [
+            "automatically"
+          ],
+          "cefr": "B1",
+          "group": "automatic",
+          "evidence": [
+            {
+              "answer": "automatically",
+              "cefr": "B1",
+              "headword": "automatic",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "benefit",
+      "topic": "society",
+      "meaning_vi": "trợ cấp",
+      "variants": [
+        {
+          "id": "benefit-n-1",
+          "part": "noun",
+          "meaning_vi": "trợ cấp",
+          "accepted": [
+            "benefit"
+          ],
+          "cefr": "B1",
+          "group": "benefit",
+          "evidence": [
+            {
+              "answer": "benefit",
+              "cefr": "B1",
+              "headword": "benefit",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": "social security payment"
+            }
+          ]
+        },
+        {
+          "id": "benefit-v-1",
+          "part": "verb",
+          "meaning_vi": "được lợi hoặc làm lợi",
+          "accepted": [
+            "benefit"
+          ],
+          "cefr": "B1",
+          "group": "benefit",
+          "evidence": [
+            {
+              "answer": "benefit",
+              "cefr": "B1",
+              "headword": "benefit",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "balance",
+      "topic": "economy",
+      "meaning_vi": "số dư",
+      "variants": [
+        {
+          "id": "balance-n-1",
+          "part": "noun",
+          "meaning_vi": "số dư",
+          "accepted": [
+            "balance"
+          ],
+          "cefr": "B2",
+          "group": "balance",
+          "evidence": [
+            {
+              "answer": "balance",
+              "cefr": "B2",
+              "headword": "balance",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": "money remaining"
+            }
+          ]
+        },
+        {
+          "id": "balance-v-1",
+          "part": "verb",
+          "meaning_vi": "giữ thăng bằng",
+          "accepted": [
+            "balance"
+          ],
+          "cefr": "B1",
+          "group": "balance",
+          "evidence": [
+            {
+              "answer": "balance",
+              "cefr": "B1",
+              "headword": "balance",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": "stand and balance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "bore",
+      "topic": "daily-life",
+      "meaning_vi": "làm chán",
+      "variants": [
+        {
+          "id": "bore-v-1",
+          "part": "verb",
+          "meaning_vi": "làm chán",
+          "accepted": [
+            "bore"
+          ],
+          "cefr": "B1",
+          "group": "bore",
+          "evidence": [
+            {
+              "answer": "bore",
+              "cefr": "B1",
+              "headword": "bore",
+              "source_pos": "vT",
+              "headword_description": "fail to interest",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "bore-a-1",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy chán",
+          "accepted": [
+            "bored"
+          ],
+          "cefr": "B1",
+          "group": "bore",
+          "evidence": [
+            {
+              "answer": "bored",
+              "cefr": "B1",
+              "headword": "bore",
+              "source_pos": "adj",
+              "headword_description": "fail to interest",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "bore-a-2",
+          "part": "adjective",
+          "meaning_vi": "gây chán",
+          "accepted": [
+            "boring"
+          ],
+          "cefr": "B1",
+          "group": "bore",
+          "evidence": [
+            {
+              "answer": "boring",
+              "cefr": "B1",
+              "headword": "bore",
+              "source_pos": "adj",
+              "headword_description": "fail to interest",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "calculate",
+      "topic": "economy",
+      "meaning_vi": "tính toán",
+      "variants": [
+        {
+          "id": "calculate-v-1",
+          "part": "verb",
+          "meaning_vi": "tính toán",
+          "accepted": [
+            "calculate"
+          ],
+          "cefr": "B1",
+          "group": "calculate",
+          "evidence": [
+            {
+              "answer": "calculate",
+              "cefr": "B1",
+              "headword": "calculate",
+              "source_pos": "vT",
+              "headword_description": "mathematical",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "calculate-n-1",
+          "part": "noun",
+          "meaning_vi": "phép tính",
+          "accepted": [
+            "calculation"
+          ],
+          "cefr": "B2",
+          "group": "calculate",
+          "evidence": [
+            {
+              "answer": "calculation",
+              "cefr": "B2",
+              "headword": "calculate",
+              "source_pos": "nCU",
+              "headword_description": "mathematical",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "calculate-n-2",
+          "part": "noun",
+          "meaning_vi": "máy tính cầm tay",
+          "accepted": [
+            "calculator"
+          ],
+          "cefr": "B1",
+          "group": "calculate",
+          "evidence": [
+            {
+              "answer": "calculator",
+              "cefr": "B1",
+              "headword": "calculate",
+              "source_pos": "nC",
+              "headword_description": "mathematical",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "calm",
+      "topic": "health",
+      "meaning_vi": "bình tĩnh",
+      "variants": [
+        {
+          "id": "calm-a-1",
+          "part": "adjective",
+          "meaning_vi": "bình tĩnh",
+          "accepted": [
+            "calm"
+          ],
+          "cefr": "B2",
+          "group": "calm",
+          "evidence": [
+            {
+              "answer": "calm",
+              "cefr": "B2",
+              "headword": "calm",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": "emotional"
+            }
+          ]
+        },
+        {
+          "id": "calm-v-1",
+          "part": "verb",
+          "meaning_vi": "làm dịu",
+          "accepted": [
+            "calm"
+          ],
+          "cefr": "B2",
+          "group": "calm",
+          "evidence": [
+            {
+              "answer": "calm",
+              "cefr": "B2",
+              "headword": "calm",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "capable",
+      "topic": "employment",
+      "meaning_vi": "khả năng",
+      "variants": [
+        {
+          "id": "capable-n-1",
+          "part": "noun",
+          "meaning_vi": "khả năng",
+          "accepted": [
+            "capability"
+          ],
+          "cefr": "B1",
+          "group": "capable",
+          "evidence": [
+            {
+              "answer": "capability",
+              "cefr": "B1",
+              "headword": "capable",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "capable-a-1",
+          "part": "adjective",
+          "meaning_vi": "có năng lực",
+          "accepted": [
+            "capable"
+          ],
+          "cefr": "B2",
+          "group": "capable",
+          "evidence": [
+            {
+              "answer": "capable",
+              "cefr": "B2",
+              "headword": "capable",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": "skilled, talented"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "certain",
+      "topic": "daily-life",
+      "meaning_vi": "sự chắc chắn",
+      "variants": [
+        {
+          "id": "certain-n-1",
+          "part": "noun",
+          "meaning_vi": "sự chắc chắn",
+          "accepted": [
+            "certainty"
+          ],
+          "cefr": "B2",
+          "group": "certain",
+          "evidence": [
+            {
+              "answer": "certainty",
+              "cefr": "B2",
+              "headword": "certain1",
+              "source_pos": "nC",
+              "headword_description": "sure, in no doubt",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "certain-n-2",
+          "part": "noun",
+          "meaning_vi": "sự không chắc chắn",
+          "accepted": [
+            "uncertainty"
+          ],
+          "cefr": "B2",
+          "group": "certain",
+          "evidence": [
+            {
+              "answer": "uncertainty",
+              "cefr": "B2",
+              "headword": "certain1",
+              "source_pos": "nCU",
+              "headword_description": "sure, in no doubt",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "certain-a-1",
+          "part": "adjective",
+          "meaning_vi": "không chắc chắn",
+          "accepted": [
+            "uncertain"
+          ],
+          "cefr": "B2",
+          "group": "certain",
+          "evidence": [
+            {
+              "answer": "uncertain",
+              "cefr": "B2",
+              "headword": "certain1",
+              "source_pos": "neg adj",
+              "headword_description": "sure, in no doubt",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "comfort",
+      "topic": "accommodation",
+      "meaning_vi": "sự thoải mái",
+      "variants": [
+        {
+          "id": "comfort-n-1",
+          "part": "noun",
+          "meaning_vi": "sự thoải mái",
+          "accepted": [
+            "comfort"
+          ],
+          "cefr": "B1",
+          "group": "comfort",
+          "evidence": [
+            {
+              "answer": "comfort",
+              "cefr": "B1",
+              "headword": "comfort1",
+              "source_pos": "nCU",
+              "headword_description": "pleasant feelings, surroundings, etc",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "comfort-a-1",
+          "part": "adjective",
+          "meaning_vi": "không thoải mái",
+          "accepted": [
+            "uncomfortable"
+          ],
+          "cefr": "B2",
+          "group": "comfort",
+          "evidence": [
+            {
+              "answer": "uncomfortable",
+              "cefr": "B2",
+              "headword": "comfort1",
+              "source_pos": "neg adj",
+              "headword_description": "pleasant feelings, surroundings, etc",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "compare",
+      "topic": "education",
+      "meaning_vi": "có thể so sánh",
+      "variants": [
+        {
+          "id": "compare-a-1",
+          "part": "adjective",
+          "meaning_vi": "có thể so sánh",
+          "accepted": [
+            "comparable"
+          ],
+          "cefr": "B2",
+          "group": "compare",
+          "evidence": [
+            {
+              "answer": "comparable",
+              "cefr": "B2",
+              "headword": "compare",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "compare-a-2",
+          "part": "adjective",
+          "meaning_vi": "mang tính so sánh",
+          "accepted": [
+            "comparative"
+          ],
+          "cefr": "B2",
+          "group": "compare",
+          "evidence": [
+            {
+              "answer": "comparative",
+              "cefr": "B2",
+              "headword": "compare",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "compete",
+      "topic": "employment",
+      "meaning_vi": "có tính cạnh tranh",
+      "variants": [
+        {
+          "id": "compete-a-1",
+          "part": "adjective",
+          "meaning_vi": "có tính cạnh tranh",
+          "accepted": [
+            "competitive"
+          ],
+          "cefr": "B1",
+          "group": "compete",
+          "evidence": [
+            {
+              "answer": "competitive",
+              "cefr": "B1",
+              "headword": "compete / competition",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "compete-n-1",
+          "part": "noun",
+          "meaning_vi": "đối thủ cạnh tranh",
+          "accepted": [
+            "competitor"
+          ],
+          "cefr": "B2",
+          "group": "compete",
+          "evidence": [
+            {
+              "answer": "competitor",
+              "cefr": "B2",
+              "headword": "compete / competition",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "confidence",
+      "topic": "employment",
+      "meaning_vi": "sự tự tin hoặc tin tưởng",
+      "variants": [
+        {
+          "id": "confidence-n-1",
+          "part": "noun",
+          "meaning_vi": "sự tự tin hoặc tin tưởng",
+          "accepted": [
+            "confidence"
+          ],
+          "cefr": "B1",
+          "group": "confidence",
+          "evidence": [
+            {
+              "answer": "confidence",
+              "cefr": "B1",
+              "headword": "confidence2",
+              "source_pos": "nU",
+              "headword_description": "certainty, etc",
+              "source_sense": "trust"
+            }
+          ]
+        },
+        {
+          "id": "confidence-a-1",
+          "part": "adjective",
+          "meaning_vi": "tự tin",
+          "accepted": [
+            "confident"
+          ],
+          "cefr": "B1",
+          "group": "confidence",
+          "evidence": [
+            {
+              "answer": "confident",
+              "cefr": "B1",
+              "headword": "confidence2",
+              "source_pos": "adj",
+              "headword_description": "certainty, etc",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "confuse",
+      "topic": "education",
+      "meaning_vi": "sự bối rối",
+      "variants": [
+        {
+          "id": "confuse-n-1",
+          "part": "noun",
+          "meaning_vi": "sự bối rối",
+          "accepted": [
+            "confusion"
+          ],
+          "cefr": "B1",
+          "group": "confuse",
+          "evidence": [
+            {
+              "answer": "confusion",
+              "cefr": "B1",
+              "headword": "confuse",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "confuse-v-1",
+          "part": "verb",
+          "meaning_vi": "làm bối rối",
+          "accepted": [
+            "confuse"
+          ],
+          "cefr": "B1",
+          "group": "confuse",
+          "evidence": [
+            {
+              "answer": "confuse",
+              "cefr": "B1",
+              "headword": "confuse",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "confuse-a-1",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy bối rối",
+          "accepted": [
+            "confused"
+          ],
+          "cefr": "B1",
+          "group": "confuse",
+          "evidence": [
+            {
+              "answer": "confused",
+              "cefr": "B1",
+              "headword": "confuse",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "confuse-a-2",
+          "part": "adjective",
+          "meaning_vi": "gây bối rối",
+          "accepted": [
+            "confusing"
+          ],
+          "cefr": "B1",
+          "group": "confuse",
+          "evidence": [
+            {
+              "answer": "confusing",
+              "cefr": "B1",
+              "headword": "confuse",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "connect",
+      "topic": "technology",
+      "meaning_vi": "nối máy điện thoại",
+      "variants": [
+        {
+          "id": "connect-v-1",
+          "part": "verb",
+          "meaning_vi": "nối máy điện thoại",
+          "accepted": [
+            "connect"
+          ],
+          "cefr": "B1",
+          "group": "connect",
+          "evidence": [
+            {
+              "answer": "connect",
+              "cefr": "B1",
+              "headword": "connect1",
+              "source_pos": "vT",
+              "headword_description": "join, etc",
+              "source_sense": "put through by phone"
+            }
+          ]
+        },
+        {
+          "id": "connect-n-1",
+          "part": "noun",
+          "meaning_vi": "kết nối điện hoặc điện thoại",
+          "accepted": [
+            "connection"
+          ],
+          "cefr": "B1",
+          "group": "connect",
+          "evidence": [
+            {
+              "answer": "connection",
+              "cefr": "B1",
+              "headword": "connect1",
+              "source_pos": "nC",
+              "headword_description": "join, etc",
+              "source_sense": "electrical, telephone, etc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "consider",
+      "topic": "society",
+      "meaning_vi": "biết quan tâm",
+      "variants": [
+        {
+          "id": "consider-a-1",
+          "part": "adjective",
+          "meaning_vi": "biết quan tâm",
+          "accepted": [
+            "considerate"
+          ],
+          "cefr": "B1",
+          "group": "consider",
+          "evidence": [
+            {
+              "answer": "considerate",
+              "cefr": "B1",
+              "headword": "consider2",
+              "source_pos": "adj",
+              "headword_description": "give attention to sb’s feelings",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "consider-v-1",
+          "part": "verb",
+          "meaning_vi": "quan tâm đến cảm xúc người khác",
+          "accepted": [
+            "consider"
+          ],
+          "cefr": "B2",
+          "group": "consider",
+          "evidence": [
+            {
+              "answer": "consider",
+              "cefr": "B2",
+              "headword": "consider2",
+              "source_pos": "vT",
+              "headword_description": "give attention to sb’s feelings",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "consider-n-1",
+          "part": "noun",
+          "meaning_vi": "sự quan tâm đến cảm xúc người khác",
+          "accepted": [
+            "consideration"
+          ],
+          "cefr": "B2",
+          "group": "consider",
+          "evidence": [
+            {
+              "answer": "consideration",
+              "cefr": "B2",
+              "headword": "consider2",
+              "source_pos": "nU",
+              "headword_description": "give attention to sb’s feelings",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "consistent",
+      "topic": "employment",
+      "meaning_vi": "nhất quán",
+      "variants": [
+        {
+          "id": "consistent-a-1",
+          "part": "adjective",
+          "meaning_vi": "nhất quán",
+          "accepted": [
+            "consistent"
+          ],
+          "cefr": "B1",
+          "group": "consistent",
+          "evidence": [
+            {
+              "answer": "consistent",
+              "cefr": "B1",
+              "headword": "consistent",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "consistent-d-1",
+          "part": "adverb",
+          "meaning_vi": "một cách nhất quán",
+          "accepted": [
+            "consistently"
+          ],
+          "cefr": "B2",
+          "group": "consistent",
+          "evidence": [
+            {
+              "answer": "consistently",
+              "cefr": "B2",
+              "headword": "consistent",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "construct",
+      "topic": "accommodation",
+      "meaning_vi": "xây dựng",
+      "variants": [
+        {
+          "id": "construct-v-1",
+          "part": "verb",
+          "meaning_vi": "xây dựng",
+          "accepted": [
+            "construct"
+          ],
+          "cefr": "B1",
+          "group": "construct",
+          "evidence": [
+            {
+              "answer": "construct",
+              "cefr": "B1",
+              "headword": "construct",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "construct-n-1",
+          "part": "noun",
+          "meaning_vi": "công trình xây dựng",
+          "accepted": [
+            "construction"
+          ],
+          "cefr": "B1",
+          "group": "construct",
+          "evidence": [
+            {
+              "answer": "construction",
+              "cefr": "B1",
+              "headword": "construct",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "consult",
+      "topic": "health",
+      "meaning_vi": "tham khảo ý kiến",
+      "variants": [
+        {
+          "id": "consult-v-1",
+          "part": "verb",
+          "meaning_vi": "tham khảo ý kiến",
+          "accepted": [
+            "consult"
+          ],
+          "cefr": "B1",
+          "group": "consult",
+          "evidence": [
+            {
+              "answer": "consult",
+              "cefr": "B1",
+              "headword": "consult",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "consult-n-1",
+          "part": "noun",
+          "meaning_vi": "chuyên viên tư vấn",
+          "accepted": [
+            "consultant"
+          ],
+          "cefr": "B1",
+          "group": "consult",
+          "evidence": [
+            {
+              "answer": "consultant",
+              "cefr": "B1",
+              "headword": "consult",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "consult-n-2",
+          "part": "noun",
+          "meaning_vi": "buổi tư vấn",
+          "accepted": [
+            "consultation"
+          ],
+          "cefr": "B1",
+          "group": "consult",
+          "evidence": [
+            {
+              "answer": "consultation",
+              "cefr": "B1",
+              "headword": "consult",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "consume",
+      "topic": "environment",
+      "meaning_vi": "tiêu thụ",
+      "variants": [
+        {
+          "id": "consume-v-1",
+          "part": "verb",
+          "meaning_vi": "tiêu thụ",
+          "accepted": [
+            "consume"
+          ],
+          "cefr": "B1",
+          "group": "consume",
+          "evidence": [
+            {
+              "answer": "consume",
+              "cefr": "B1",
+              "headword": "consume",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "consume-n-1",
+          "part": "noun",
+          "meaning_vi": "sự tiêu thụ",
+          "accepted": [
+            "consumption"
+          ],
+          "cefr": "B1",
+          "group": "consume",
+          "evidence": [
+            {
+              "answer": "consumption",
+              "cefr": "B1",
+              "headword": "consume",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "fold",
+      "topic": "daily-life",
+      "meaning_vi": "gấp lại",
+      "variants": [
+        {
+          "id": "fold-v-1",
+          "part": "verb",
+          "meaning_vi": "gấp lại",
+          "accepted": [
+            "fold"
+          ],
+          "cefr": "B2",
+          "group": "fold",
+          "evidence": [
+            {
+              "answer": "fold",
+              "cefr": "B2",
+              "headword": "fold",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "fold-v-2",
+          "part": "verb",
+          "meaning_vi": "mở ra",
+          "accepted": [
+            "unfold"
+          ],
+          "cefr": "B2",
+          "group": "fold",
+          "evidence": [
+            {
+              "answer": "unfold",
+              "cefr": "B2",
+              "headword": "fold",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": "be flattened; be revealed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "convert",
+      "topic": "technology",
+      "meaning_vi": "chuyển đổi",
+      "variants": [
+        {
+          "id": "convert-v-1",
+          "part": "verb",
+          "meaning_vi": "chuyển đổi",
+          "accepted": [
+            "convert"
+          ],
+          "cefr": "B1",
+          "group": "convert",
+          "evidence": [
+            {
+              "answer": "convert",
+              "cefr": "B1",
+              "headword": "convert",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": "change"
+            }
+          ]
+        },
+        {
+          "id": "convert-n-1",
+          "part": "noun",
+          "meaning_vi": "sự chuyển đổi",
+          "accepted": [
+            "conversion"
+          ],
+          "cefr": "B2",
+          "group": "convert",
+          "evidence": [
+            {
+              "answer": "conversion",
+              "cefr": "B2",
+              "headword": "convert",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "cooperate",
+      "topic": "employment",
+      "meaning_vi": "hợp tác",
+      "variants": [
+        {
+          "id": "cooperate-v-1",
+          "part": "verb",
+          "meaning_vi": "hợp tác",
+          "accepted": [
+            "cooperate"
+          ],
+          "cefr": "B2",
+          "group": "cooperate",
+          "evidence": [
+            {
+              "answer": "cooperate",
+              "cefr": "B2",
+              "headword": "cooperative",
+              "source_pos": "vI",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "cooperate-n-1",
+          "part": "noun",
+          "meaning_vi": "sự hợp tác",
+          "accepted": [
+            "cooperation"
+          ],
+          "cefr": "B1",
+          "group": "cooperate",
+          "evidence": [
+            {
+              "answer": "cooperation",
+              "cefr": "B1",
+              "headword": "cooperative",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "cooperate-a-1",
+          "part": "adjective",
+          "meaning_vi": "sẵn lòng hợp tác",
+          "accepted": [
+            "cooperative"
+          ],
+          "cefr": "B2",
+          "group": "cooperate",
+          "evidence": [
+            {
+              "answer": "cooperative",
+              "cefr": "B2",
+              "headword": "cooperative",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "correct",
+      "topic": "education",
+      "meaning_vi": "sửa cho đúng",
+      "variants": [
+        {
+          "id": "correct-v-1",
+          "part": "verb",
+          "meaning_vi": "sửa cho đúng",
+          "accepted": [
+            "correct"
+          ],
+          "cefr": "B2",
+          "group": "correct",
+          "evidence": [
+            {
+              "answer": "correct",
+              "cefr": "B2",
+              "headword": "correct",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": "rectify"
+            }
+          ]
+        },
+        {
+          "id": "correct-a-1",
+          "part": "adjective",
+          "meaning_vi": "không đúng",
+          "accepted": [
+            "incorrect"
+          ],
+          "cefr": "B1",
+          "group": "correct",
+          "evidence": [
+            {
+              "answer": "incorrect",
+              "cefr": "B1",
+              "headword": "correct",
+              "source_pos": "neg adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "correct-d-1",
+          "part": "adverb",
+          "meaning_vi": "một cách đúng đắn",
+          "accepted": [
+            "correctly"
+          ],
+          "cefr": "B2",
+          "group": "correct",
+          "evidence": [
+            {
+              "answer": "correctly",
+              "cefr": "B2",
+              "headword": "correct",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "courage",
+      "topic": "society",
+      "meaning_vi": "lòng can đảm",
+      "variants": [
+        {
+          "id": "courage-n-1",
+          "part": "noun",
+          "meaning_vi": "lòng can đảm",
+          "accepted": [
+            "courage"
+          ],
+          "cefr": "B2",
+          "group": "courage",
+          "evidence": [
+            {
+              "answer": "courage",
+              "cefr": "B2",
+              "headword": "courage",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "courage-n-2",
+          "part": "noun",
+          "meaning_vi": "sự động viên",
+          "accepted": [
+            "encouragement"
+          ],
+          "cefr": "B2",
+          "group": "courage",
+          "evidence": [
+            {
+              "answer": "encouragement",
+              "cefr": "B2",
+              "headword": "courage",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": "giving confidence"
+            }
+          ]
+        },
+        {
+          "id": "courage-a-1",
+          "part": "adjective",
+          "meaning_vi": "can đảm",
+          "accepted": [
+            "courageous"
+          ],
+          "cefr": "B2",
+          "group": "courage",
+          "evidence": [
+            {
+              "answer": "courageous",
+              "cefr": "B2",
+              "headword": "courage",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "courage-a-2",
+          "part": "adjective",
+          "meaning_vi": "mang tính khích lệ",
+          "accepted": [
+            "encouraging"
+          ],
+          "cefr": "B2",
+          "group": "courage",
+          "evidence": [
+            {
+              "answer": "encouraging",
+              "cefr": "B2",
+              "headword": "courage",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "delay",
+      "topic": "transport",
+      "meaning_vi": "sự chậm trễ",
+      "variants": [
+        {
+          "id": "delay-n-1",
+          "part": "noun",
+          "meaning_vi": "sự chậm trễ",
+          "accepted": [
+            "delay"
+          ],
+          "cefr": "B1",
+          "group": "delay",
+          "evidence": [
+            {
+              "answer": "delay",
+              "cefr": "B1",
+              "headword": "delay",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "delay-v-1",
+          "part": "verb",
+          "meaning_vi": "làm chậm trễ",
+          "accepted": [
+            "delay"
+          ],
+          "cefr": "B1",
+          "group": "delay",
+          "evidence": [
+            {
+              "answer": "delay",
+              "cefr": "B1",
+              "headword": "delay",
+              "source_pos": "vIT usu pass",
+              "headword_description": "",
+              "source_sense": "happen later"
+            }
+          ]
+        },
+        {
+          "id": "delay-a-1",
+          "part": "adjective",
+          "meaning_vi": "bị chậm trễ",
+          "accepted": [
+            "delayed"
+          ],
+          "cefr": "B1",
+          "group": "delay",
+          "evidence": [
+            {
+              "answer": "delayed",
+              "cefr": "B1",
+              "headword": "delay",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "delight",
+      "topic": "customer-service",
+      "meaning_vi": "niềm vui lớn",
+      "variants": [
+        {
+          "id": "delight-n-1",
+          "part": "noun",
+          "meaning_vi": "niềm vui lớn",
+          "accepted": [
+            "delight"
+          ],
+          "cefr": "B2",
+          "group": "delight",
+          "evidence": [
+            {
+              "answer": "delight",
+              "cefr": "B2",
+              "headword": "delight",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "delight-v-1",
+          "part": "verb",
+          "meaning_vi": "làm rất vui",
+          "accepted": [
+            "delight"
+          ],
+          "cefr": "B2",
+          "group": "delight",
+          "evidence": [
+            {
+              "answer": "delight",
+              "cefr": "B2",
+              "headword": "delight",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "delight-a-1",
+          "part": "adjective",
+          "meaning_vi": "rất vui mừng",
+          "accepted": [
+            "delighted"
+          ],
+          "cefr": "B2",
+          "group": "delight",
+          "evidence": [
+            {
+              "answer": "delighted",
+              "cefr": "B2",
+              "headword": "delight",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "develop",
+      "topic": "accommodation",
+      "meaning_vi": "xây dựng khu đất",
+      "variants": [
+        {
+          "id": "develop-v-1",
+          "part": "verb",
+          "meaning_vi": "xây dựng khu đất",
+          "accepted": [
+            "develop"
+          ],
+          "cefr": "B1",
+          "group": "develop",
+          "evidence": [
+            {
+              "answer": "develop",
+              "cefr": "B1",
+              "headword": "develop2",
+              "source_pos": "vT",
+              "headword_description": "build",
+              "source_sense": "build property etc"
+            }
+          ]
+        },
+        {
+          "id": "develop-n-1",
+          "part": "noun",
+          "meaning_vi": "đơn vị phát triển bất động sản",
+          "accepted": [
+            "developer"
+          ],
+          "cefr": "B2",
+          "group": "develop",
+          "evidence": [
+            {
+              "answer": "developer",
+              "cefr": "B2",
+              "headword": "develop2",
+              "source_pos": "nC",
+              "headword_description": "build",
+              "source_sense": "builder"
+            }
+          ]
+        },
+        {
+          "id": "develop-n-2",
+          "part": "noun",
+          "meaning_vi": "dự án xây dựng",
+          "accepted": [
+            "development"
+          ],
+          "cefr": "B2",
+          "group": "develop",
+          "evidence": [
+            {
+              "answer": "development",
+              "cefr": "B2",
+              "headword": "develop2",
+              "source_pos": "nC",
+              "headword_description": "build",
+              "source_sense": "building project"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "differ",
+      "topic": "society",
+      "meaning_vi": "khác nhau",
+      "variants": [
+        {
+          "id": "differ-v-1",
+          "part": "verb",
+          "meaning_vi": "khác nhau",
+          "accepted": [
+            "differ"
+          ],
+          "cefr": "B1",
+          "group": "differ",
+          "evidence": [
+            {
+              "answer": "differ",
+              "cefr": "B1",
+              "headword": "differ / different / differentiate",
+              "source_pos": "vI",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "differ-d-1",
+          "part": "adverb",
+          "meaning_vi": "theo cách khác",
+          "accepted": [
+            "differently"
+          ],
+          "cefr": "B1",
+          "group": "differ",
+          "evidence": [
+            {
+              "answer": "differently",
+              "cefr": "B1",
+              "headword": "differ / different / differentiate",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "direct",
+      "topic": "transport",
+      "meaning_vi": "chỉ đường",
+      "variants": [
+        {
+          "id": "direct-v-1",
+          "part": "verb",
+          "meaning_vi": "chỉ đường",
+          "accepted": [
+            "direct"
+          ],
+          "cefr": "B1",
+          "group": "direct",
+          "evidence": [
+            {
+              "answer": "direct",
+              "cefr": "B1",
+              "headword": "direct2",
+              "source_pos": "vT",
+              "headword_description": "aim",
+              "source_sense": "show the way"
+            }
+          ]
+        },
+        {
+          "id": "direct-v-2",
+          "part": "verb",
+          "meaning_vi": "điều hành",
+          "accepted": [
+            "direct"
+          ],
+          "cefr": "B1",
+          "group": "direct",
+          "evidence": [
+            {
+              "answer": "direct",
+              "cefr": "B1",
+              "headword": "direct3",
+              "source_pos": "vT",
+              "headword_description": "organize, control, instruct",
+              "source_sense": "control, organize"
+            }
+          ]
+        },
+        {
+          "id": "direct-n-1",
+          "part": "noun",
+          "meaning_vi": "sự chỉ đạo",
+          "accepted": [
+            "direction"
+          ],
+          "cefr": "B1",
+          "group": "direct",
+          "evidence": [
+            {
+              "answer": "direction",
+              "cefr": "B1",
+              "headword": "direct3",
+              "source_pos": "nU",
+              "headword_description": "organize, control, instruct",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "direct-d-1",
+          "part": "adverb",
+          "meaning_vi": "đi thẳng không qua trung gian",
+          "accepted": [
+            "direct"
+          ],
+          "cefr": "B1",
+          "group": "direct",
+          "evidence": [
+            {
+              "answer": "direct",
+              "cefr": "B1",
+              "headword": "direct1",
+              "source_pos": "adv",
+              "headword_description": "straight, non-stop",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "direct-d-2",
+          "part": "adverb",
+          "meaning_vi": "ngay lập tức",
+          "accepted": [
+            "directly"
+          ],
+          "cefr": "B2",
+          "group": "direct",
+          "evidence": [
+            {
+              "answer": "directly",
+              "cefr": "B2",
+              "headword": "direct1",
+              "source_pos": "adv",
+              "headword_description": "straight, non-stop",
+              "source_sense": "immediately"
+            }
+          ]
+        },
+        {
+          "id": "direct-a-1",
+          "part": "adjective",
+          "meaning_vi": "gián tiếp",
+          "accepted": [
+            "indirect"
+          ],
+          "cefr": "B2",
+          "group": "direct",
+          "evidence": [
+            {
+              "answer": "indirect",
+              "cefr": "B2",
+              "headword": "direct1",
+              "source_pos": "neg adj",
+              "headword_description": "straight, non-stop",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "disappoint",
+      "topic": "customer-service",
+      "meaning_vi": "làm thất vọng",
+      "variants": [
+        {
+          "id": "disappoint-v-1",
+          "part": "verb",
+          "meaning_vi": "làm thất vọng",
+          "accepted": [
+            "disappoint"
+          ],
+          "cefr": "B1",
+          "group": "disappoint",
+          "evidence": [
+            {
+              "answer": "disappoint",
+              "cefr": "B1",
+              "headword": "disappoint",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "disappoint-n-1",
+          "part": "noun",
+          "meaning_vi": "sự thất vọng",
+          "accepted": [
+            "disappointment"
+          ],
+          "cefr": "B2",
+          "group": "disappoint",
+          "evidence": [
+            {
+              "answer": "disappointment",
+              "cefr": "B2",
+              "headword": "disappoint",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "disappoint-a-1",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy thất vọng",
+          "accepted": [
+            "disappointed"
+          ],
+          "cefr": "B2",
+          "group": "disappoint",
+          "evidence": [
+            {
+              "answer": "disappointed",
+              "cefr": "B2",
+              "headword": "disappoint",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "diverse",
+      "topic": "society",
+      "meaning_vi": "đa dạng",
+      "variants": [
+        {
+          "id": "diverse-a-1",
+          "part": "adjective",
+          "meaning_vi": "đa dạng",
+          "accepted": [
+            "diverse"
+          ],
+          "cefr": "B2",
+          "group": "diverse",
+          "evidence": [
+            {
+              "answer": "diverse",
+              "cefr": "B2",
+              "headword": "diverse",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "diverse-n-1",
+          "part": "noun",
+          "meaning_vi": "sự đa dạng",
+          "accepted": [
+            "diversity"
+          ],
+          "cefr": "B2",
+          "group": "diverse",
+          "evidence": [
+            {
+              "answer": "diversity",
+              "cefr": "B2",
+              "headword": "diverse",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "drama",
+      "topic": "society",
+      "meaning_vi": "kịch nghệ",
+      "variants": [
+        {
+          "id": "drama-n-1",
+          "part": "noun",
+          "meaning_vi": "kịch nghệ",
+          "accepted": [
+            "drama"
+          ],
+          "cefr": "B1",
+          "group": "drama",
+          "evidence": [
+            {
+              "answer": "drama",
+              "cefr": "B1",
+              "headword": "drama",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": "play, theatre"
+            }
+          ]
+        },
+        {
+          "id": "drama-a-1",
+          "part": "adjective",
+          "meaning_vi": "đột ngột và đáng chú ý",
+          "accepted": [
+            "dramatic"
+          ],
+          "cefr": "B1",
+          "group": "drama",
+          "evidence": [
+            {
+              "answer": "dramatic",
+              "cefr": "B1",
+              "headword": "drama",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": "sudden, surprising"
+            }
+          ]
+        },
+        {
+          "id": "drama-d-1",
+          "part": "adverb",
+          "meaning_vi": "một cách đáng kể",
+          "accepted": [
+            "dramatically"
+          ],
+          "cefr": "B2",
+          "group": "drama",
+          "evidence": [
+            {
+              "answer": "dramatically",
+              "cefr": "B2",
+              "headword": "drama",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "educate",
+      "topic": "education",
+      "meaning_vi": "giáo dục",
+      "variants": [
+        {
+          "id": "educate-v-1",
+          "part": "verb",
+          "meaning_vi": "giáo dục",
+          "accepted": [
+            "educate"
+          ],
+          "cefr": "B1",
+          "group": "educate",
+          "evidence": [
+            {
+              "answer": "educate",
+              "cefr": "B1",
+              "headword": "educate",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "educate-n-1",
+          "part": "noun",
+          "meaning_vi": "nhà giáo dục",
+          "accepted": [
+            "educator"
+          ],
+          "cefr": "B1",
+          "group": "educate",
+          "evidence": [
+            {
+              "answer": "educator",
+              "cefr": "B1",
+              "headword": "educate",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "educate-a-1",
+          "part": "adjective",
+          "meaning_vi": "có học thức",
+          "accepted": [
+            "educated"
+          ],
+          "cefr": "B1",
+          "group": "educate",
+          "evidence": [
+            {
+              "answer": "educated",
+              "cefr": "B1",
+              "headword": "educate",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "educate-a-2",
+          "part": "adjective",
+          "meaning_vi": "ít được học hành",
+          "accepted": [
+            "uneducated"
+          ],
+          "cefr": "B2",
+          "group": "educate",
+          "evidence": [
+            {
+              "answer": "uneducated",
+              "cefr": "B2",
+              "headword": "educate",
+              "source_pos": "neg adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "efficient",
+      "topic": "employment",
+      "meaning_vi": "hiệu suất",
+      "variants": [
+        {
+          "id": "efficient-n-1",
+          "part": "noun",
+          "meaning_vi": "hiệu suất",
+          "accepted": [
+            "efficiency"
+          ],
+          "cefr": "B1",
+          "group": "efficient",
+          "evidence": [
+            {
+              "answer": "efficiency",
+              "cefr": "B1",
+              "headword": "efficient",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "efficient-a-1",
+          "part": "adjective",
+          "meaning_vi": "hiệu quả trong sử dụng nguồn lực",
+          "accepted": [
+            "efficient"
+          ],
+          "cefr": "B1",
+          "group": "efficient",
+          "evidence": [
+            {
+              "answer": "efficient",
+              "cefr": "B1",
+              "headword": "efficient",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "emit",
+      "topic": "environment",
+      "meaning_vi": "thải ra",
+      "variants": [
+        {
+          "id": "emit-v-1",
+          "part": "verb",
+          "meaning_vi": "thải ra",
+          "accepted": [
+            "emit"
+          ],
+          "cefr": "B2",
+          "group": "emit",
+          "evidence": [
+            {
+              "answer": "emit",
+              "cefr": "B2",
+              "headword": "emit",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "emit-n-1",
+          "part": "noun",
+          "meaning_vi": "chất hoặc lượng thải ra",
+          "accepted": [
+            "emission"
+          ],
+          "cefr": "B2",
+          "group": "emit",
+          "evidence": [
+            {
+              "answer": "emission",
+              "cefr": "B2",
+              "headword": "emit",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "employ",
+      "topic": "employment",
+      "meaning_vi": "thất nghiệp",
+      "variants": [
+        {
+          "id": "employ-a-1",
+          "part": "adjective",
+          "meaning_vi": "thất nghiệp",
+          "accepted": [
+            "unemployed"
+          ],
+          "cefr": "B1",
+          "group": "employ",
+          "evidence": [
+            {
+              "answer": "unemployed",
+              "cefr": "B1",
+              "headword": "employ1",
+              "source_pos": "neg adj",
+              "headword_description": "give work to sb",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "employ-n-1",
+          "part": "noun",
+          "meaning_vi": "tình trạng thất nghiệp",
+          "accepted": [
+            "unemployment"
+          ],
+          "cefr": "B2",
+          "group": "employ",
+          "evidence": [
+            {
+              "answer": "unemployment",
+              "cefr": "B2",
+              "headword": "employ1",
+              "source_pos": "nU",
+              "headword_description": "give work to sb",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "enjoy",
+      "topic": "daily-life",
+      "meaning_vi": "thú vị",
+      "variants": [
+        {
+          "id": "enjoy-a-1",
+          "part": "adjective",
+          "meaning_vi": "thú vị",
+          "accepted": [
+            "enjoyable"
+          ],
+          "cefr": "B2",
+          "group": "enjoy",
+          "evidence": [
+            {
+              "answer": "enjoyable",
+              "cefr": "B2",
+              "headword": "enjoy",
+              "source_pos": "adj",
+              "headword_description": "see also @ joy",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "enjoy-n-1",
+          "part": "noun",
+          "meaning_vi": "niềm vui thích",
+          "accepted": [
+            "enjoyment"
+          ],
+          "cefr": "B2",
+          "group": "enjoy",
+          "evidence": [
+            {
+              "answer": "enjoyment",
+              "cefr": "B2",
+              "headword": "enjoy",
+              "source_pos": "nU",
+              "headword_description": "see also @ joy",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "enthusiasm",
+      "topic": "employment",
+      "meaning_vi": "sự nhiệt tình",
+      "variants": [
+        {
+          "id": "enthusiasm-n-1",
+          "part": "noun",
+          "meaning_vi": "sự nhiệt tình",
+          "accepted": [
+            "enthusiasm"
+          ],
+          "cefr": "B1",
+          "group": "enthusiasm",
+          "evidence": [
+            {
+              "answer": "enthusiasm",
+              "cefr": "B1",
+              "headword": "enthusiasm",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "enthusiasm-a-1",
+          "part": "adjective",
+          "meaning_vi": "nhiệt tình",
+          "accepted": [
+            "enthusiastic"
+          ],
+          "cefr": "B2",
+          "group": "enthusiasm",
+          "evidence": [
+            {
+              "answer": "enthusiastic",
+              "cefr": "B2",
+              "headword": "enthusiasm",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "equal",
+      "topic": "society",
+      "meaning_vi": "sự bình đẳng",
+      "variants": [
+        {
+          "id": "equal-n-1",
+          "part": "noun",
+          "meaning_vi": "sự bình đẳng",
+          "accepted": [
+            "equality"
+          ],
+          "cefr": "B2",
+          "group": "equal",
+          "evidence": [
+            {
+              "answer": "equality",
+              "cefr": "B2",
+              "headword": "equal",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "equal-v-1",
+          "part": "verb",
+          "meaning_vi": "bằng với",
+          "accepted": [
+            "equal"
+          ],
+          "cefr": "B1",
+          "group": "equal",
+          "evidence": [
+            {
+              "answer": "equal",
+              "cefr": "B1",
+              "headword": "equal",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "estimate",
+      "topic": "economy",
+      "meaning_vi": "bản ước tính",
+      "variants": [
+        {
+          "id": "estimate-n-1",
+          "part": "noun",
+          "meaning_vi": "bản ước tính",
+          "accepted": [
+            "estimate"
+          ],
+          "cefr": "B1",
+          "group": "estimate",
+          "evidence": [
+            {
+              "answer": "estimate",
+              "cefr": "B1",
+              "headword": "estimate",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "estimate-a-1",
+          "part": "adjective",
+          "meaning_vi": "được ước tính",
+          "accepted": [
+            "estimated"
+          ],
+          "cefr": "B2",
+          "group": "estimate",
+          "evidence": [
+            {
+              "answer": "estimated",
+              "cefr": "B2",
+              "headword": "estimate",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "evaluate",
+      "topic": "education",
+      "meaning_vi": "đánh giá",
+      "variants": [
+        {
+          "id": "evaluate-v-1",
+          "part": "verb",
+          "meaning_vi": "đánh giá",
+          "accepted": [
+            "evaluate"
+          ],
+          "cefr": "B1",
+          "group": "evaluate",
+          "evidence": [
+            {
+              "answer": "evaluate",
+              "cefr": "B1",
+              "headword": "evaluate",
+              "source_pos": "vT",
+              "headword_description": "see also @ value",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "evaluate-n-1",
+          "part": "noun",
+          "meaning_vi": "sự đánh giá",
+          "accepted": [
+            "evaluation"
+          ],
+          "cefr": "B1",
+          "group": "evaluate",
+          "evidence": [
+            {
+              "answer": "evaluation",
+              "cefr": "B1",
+              "headword": "evaluate",
+              "source_pos": "nCU",
+              "headword_description": "see also @ value",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "excite",
+      "topic": "daily-life",
+      "meaning_vi": "làm hào hứng",
+      "variants": [
+        {
+          "id": "excite-v-1",
+          "part": "verb",
+          "meaning_vi": "làm hào hứng",
+          "accepted": [
+            "excite"
+          ],
+          "cefr": "B1",
+          "group": "excite",
+          "evidence": [
+            {
+              "answer": "excite",
+              "cefr": "B1",
+              "headword": "excite",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "excite-n-1",
+          "part": "noun",
+          "meaning_vi": "sự hào hứng",
+          "accepted": [
+            "excitement"
+          ],
+          "cefr": "B1",
+          "group": "excite",
+          "evidence": [
+            {
+              "answer": "excitement",
+              "cefr": "B1",
+              "headword": "excite",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "excite-a-1",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy hào hứng",
+          "accepted": [
+            "excited"
+          ],
+          "cefr": "B1",
+          "group": "excite",
+          "evidence": [
+            {
+              "answer": "excited",
+              "cefr": "B1",
+              "headword": "excite",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "excite-a-2",
+          "part": "adjective",
+          "meaning_vi": "gây hào hứng",
+          "accepted": [
+            "exciting"
+          ],
+          "cefr": "B1",
+          "group": "excite",
+          "evidence": [
+            {
+              "answer": "exciting",
+              "cefr": "B1",
+              "headword": "excite",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "expect",
+      "topic": "daily-life",
+      "meaning_vi": "cho rằng điều gì sẽ xảy ra",
+      "variants": [
+        {
+          "id": "expect-v-1",
+          "part": "verb",
+          "meaning_vi": "cho rằng điều gì sẽ xảy ra",
+          "accepted": [
+            "expect"
+          ],
+          "cefr": "B2",
+          "group": "expect",
+          "evidence": [
+            {
+              "answer": "expect",
+              "cefr": "B2",
+              "headword": "expect",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": "believe, suppose"
+            }
+          ]
+        },
+        {
+          "id": "expect-a-1",
+          "part": "adjective",
+          "meaning_vi": "được dự kiến",
+          "accepted": [
+            "expected"
+          ],
+          "cefr": "B1",
+          "group": "expect",
+          "evidence": [
+            {
+              "answer": "expected",
+              "cefr": "B1",
+              "headword": "expect",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "expect-a-2",
+          "part": "adjective",
+          "meaning_vi": "bất ngờ",
+          "accepted": [
+            "unexpected"
+          ],
+          "cefr": "B2",
+          "group": "expect",
+          "evidence": [
+            {
+              "answer": "unexpected",
+              "cefr": "B2",
+              "headword": "expect",
+              "source_pos": "neg adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "extend",
+      "topic": "accommodation",
+      "meaning_vi": "mở rộng",
+      "variants": [
+        {
+          "id": "extend-v-1",
+          "part": "verb",
+          "meaning_vi": "mở rộng",
+          "accepted": [
+            "extend"
+          ],
+          "cefr": "B1",
+          "group": "extend",
+          "evidence": [
+            {
+              "answer": "extend",
+              "cefr": "B1",
+              "headword": "extend / extension",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": "increase, make bigger"
+            }
+          ]
+        },
+        {
+          "id": "extend-n-1",
+          "part": "noun",
+          "meaning_vi": "phần mở rộng",
+          "accepted": [
+            "extension"
+          ],
+          "cefr": "B1",
+          "group": "extend",
+          "evidence": [
+            {
+              "answer": "extension",
+              "cefr": "B1",
+              "headword": "extend / extension",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "extend-a-1",
+          "part": "adjective",
+          "meaning_vi": "rộng lớn",
+          "accepted": [
+            "extensive"
+          ],
+          "cefr": "B1",
+          "group": "extend",
+          "evidence": [
+            {
+              "answer": "extensive",
+              "cefr": "B1",
+              "headword": "extend / extension",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "extend-a-2",
+          "part": "adjective",
+          "meaning_vi": "được kéo dài",
+          "accepted": [
+            "extended"
+          ],
+          "cefr": "B2",
+          "group": "extend",
+          "evidence": [
+            {
+              "answer": "extended",
+              "cefr": "B2",
+              "headword": "extend / extension",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "fail",
+      "topic": "education",
+      "meaning_vi": "không làm được",
+      "variants": [
+        {
+          "id": "fail-v-1",
+          "part": "verb",
+          "meaning_vi": "không làm được",
+          "accepted": [
+            "fail"
+          ],
+          "cefr": "B2",
+          "group": "fail",
+          "evidence": [
+            {
+              "answer": "fail",
+              "cefr": "B2",
+              "headword": "fail",
+              "source_pos": "vI",
+              "headword_description": "",
+              "source_sense": "not do sth"
+            }
+          ]
+        },
+        {
+          "id": "fail-n-1",
+          "part": "noun",
+          "meaning_vi": "sự không làm được",
+          "accepted": [
+            "failure"
+          ],
+          "cefr": "B2",
+          "group": "fail",
+          "evidence": [
+            {
+              "answer": "failure",
+              "cefr": "B2",
+              "headword": "fail",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": "not doing sth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "favour",
+      "topic": "customer-service",
+      "meaning_vi": "thuận lợi",
+      "variants": [
+        {
+          "id": "favour-a-1",
+          "part": "adjective",
+          "meaning_vi": "thuận lợi",
+          "accepted": [
+            "favourable",
+            "favorable"
+          ],
+          "cefr": "B2",
+          "group": "favour",
+          "evidence": [
+            {
+              "answer": "favourable",
+              "cefr": "B2",
+              "headword": "favour / favor2",
+              "source_pos": "adj Brit",
+              "headword_description": "like, support",
+              "source_sense": ""
+            },
+            {
+              "answer": "favorable",
+              "cefr": "B2",
+              "headword": "favour / favor2",
+              "source_pos": "adj Am",
+              "headword_description": "like, support",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "favour-a-2",
+          "part": "adjective",
+          "meaning_vi": "bất lợi",
+          "accepted": [
+            "unfavourable",
+            "unfavorable"
+          ],
+          "cefr": "B2",
+          "group": "favour",
+          "evidence": [
+            {
+              "answer": "unfavourable",
+              "cefr": "B2",
+              "headword": "favour / favor2",
+              "source_pos": "neg adj Brit",
+              "headword_description": "like, support",
+              "source_sense": ""
+            },
+            {
+              "answer": "unfavorable",
+              "cefr": "B2",
+              "headword": "favour / favor2",
+              "source_pos": "neg adj Am",
+              "headword_description": "like, support",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "finance",
+      "topic": "economy",
+      "meaning_vi": "nguồn tiền",
+      "variants": [
+        {
+          "id": "finance-n-1",
+          "part": "noun",
+          "meaning_vi": "nguồn tiền",
+          "accepted": [
+            "finance"
+          ],
+          "cefr": "B1",
+          "group": "finance",
+          "evidence": [
+            {
+              "answer": "finance",
+              "cefr": "B1",
+              "headword": "finance",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": "money"
+            }
+          ]
+        },
+        {
+          "id": "finance-v-1",
+          "part": "verb",
+          "meaning_vi": "cấp vốn",
+          "accepted": [
+            "finance"
+          ],
+          "cefr": "B1",
+          "group": "finance",
+          "evidence": [
+            {
+              "answer": "finance",
+              "cefr": "B1",
+              "headword": "finance",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "fit",
+      "topic": "health",
+      "meaning_vi": "khỏe mạnh",
+      "variants": [
+        {
+          "id": "fit-a-1",
+          "part": "adjective",
+          "meaning_vi": "khỏe mạnh",
+          "accepted": [
+            "fit"
+          ],
+          "cefr": "B1",
+          "group": "fit",
+          "evidence": [
+            {
+              "answer": "fit",
+              "cefr": "B1",
+              "headword": "fit3",
+              "source_pos": "adj",
+              "headword_description": "healthy",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "fit-n-1",
+          "part": "noun",
+          "meaning_vi": "thể lực",
+          "accepted": [
+            "fitness"
+          ],
+          "cefr": "B2",
+          "group": "fit",
+          "evidence": [
+            {
+              "answer": "fitness",
+              "cefr": "B2",
+              "headword": "fit3",
+              "source_pos": "nU",
+              "headword_description": "healthy",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "fit-v-1",
+          "part": "verb",
+          "meaning_vi": "vừa kích cỡ",
+          "accepted": [
+            "fit"
+          ],
+          "cefr": "B1",
+          "group": "fit",
+          "evidence": [
+            {
+              "answer": "fit",
+              "cefr": "B1",
+              "headword": "fit2",
+              "source_pos": "vI",
+              "headword_description": "suit, be suitable",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "fit-v-2",
+          "part": "verb",
+          "meaning_vi": "lắp đặt",
+          "accepted": [
+            "fit"
+          ],
+          "cefr": "B2",
+          "group": "fit",
+          "evidence": [
+            {
+              "answer": "fit",
+              "cefr": "B2",
+              "headword": "fit5",
+              "source_pos": "vT",
+              "headword_description": "install",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "flexible",
+      "topic": "employment",
+      "meaning_vi": "linh hoạt",
+      "variants": [
+        {
+          "id": "flexible-a-1",
+          "part": "adjective",
+          "meaning_vi": "linh hoạt",
+          "accepted": [
+            "flexible"
+          ],
+          "cefr": "B1",
+          "group": "flexible",
+          "evidence": [
+            {
+              "answer": "flexible",
+              "cefr": "B1",
+              "headword": "flexible",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "flexible-n-1",
+          "part": "noun",
+          "meaning_vi": "sự linh hoạt",
+          "accepted": [
+            "flexibility"
+          ],
+          "cefr": "B2",
+          "group": "flexible",
+          "evidence": [
+            {
+              "answer": "flexibility",
+              "cefr": "B2",
+              "headword": "flexible",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "harm",
+      "topic": "environment",
+      "meaning_vi": "tác hại",
+      "variants": [
+        {
+          "id": "harm-n-1",
+          "part": "noun",
+          "meaning_vi": "tác hại",
+          "accepted": [
+            "harm"
+          ],
+          "cefr": "B2",
+          "group": "harm",
+          "evidence": [
+            {
+              "answer": "harm",
+              "cefr": "B2",
+              "headword": "harm",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "harm-v-1",
+          "part": "verb",
+          "meaning_vi": "gây hại",
+          "accepted": [
+            "harm"
+          ],
+          "cefr": "B2",
+          "group": "harm",
+          "evidence": [
+            {
+              "answer": "harm",
+              "cefr": "B2",
+              "headword": "harm",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "honest",
+      "topic": "society",
+      "meaning_vi": "trung thực",
+      "variants": [
+        {
+          "id": "honest-a-1",
+          "part": "adjective",
+          "meaning_vi": "trung thực",
+          "accepted": [
+            "honest"
+          ],
+          "cefr": "B1",
+          "group": "honest",
+          "evidence": [
+            {
+              "answer": "honest",
+              "cefr": "B1",
+              "headword": "honest",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "honest-a-2",
+          "part": "adjective",
+          "meaning_vi": "không trung thực",
+          "accepted": [
+            "dishonest"
+          ],
+          "cefr": "B1",
+          "group": "honest",
+          "evidence": [
+            {
+              "answer": "dishonest",
+              "cefr": "B1",
+              "headword": "honest",
+              "source_pos": "neg adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "interest",
+      "topic": "economy",
+      "meaning_vi": "tiền lãi",
+      "variants": [
+        {
+          "id": "interest-n-1",
+          "part": "noun",
+          "meaning_vi": "tiền lãi",
+          "accepted": [
+            "interest"
+          ],
+          "cefr": "B1",
+          "group": "interest",
+          "evidence": [
+            {
+              "answer": "interest",
+              "cefr": "B1",
+              "headword": "interest2",
+              "source_pos": "nU",
+              "headword_description": "money paid / earned",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "interest-v-1",
+          "part": "verb",
+          "meaning_vi": "làm quan tâm",
+          "accepted": [
+            "interest"
+          ],
+          "cefr": "B2",
+          "group": "interest",
+          "evidence": [
+            {
+              "answer": "interest",
+              "cefr": "B2",
+              "headword": "interest1",
+              "source_pos": "vT",
+              "headword_description": "attention, involvement, etc",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "manage",
+      "topic": "employment",
+      "meaning_vi": "xoay xở",
+      "variants": [
+        {
+          "id": "manage-v-1",
+          "part": "verb",
+          "meaning_vi": "xoay xở",
+          "accepted": [
+            "manage"
+          ],
+          "cefr": "B1",
+          "group": "manage",
+          "evidence": [
+            {
+              "answer": "manage",
+              "cefr": "B1",
+              "headword": "manage1",
+              "source_pos": "vI",
+              "headword_description": "succeed, cope",
+              "source_sense": "cope with sb / sth"
+            }
+          ]
+        },
+        {
+          "id": "manage-v-2",
+          "part": "verb",
+          "meaning_vi": "quản lý",
+          "accepted": [
+            "manage"
+          ],
+          "cefr": "B2",
+          "group": "manage",
+          "evidence": [
+            {
+              "answer": "manage",
+              "cefr": "B2",
+              "headword": "manage2",
+              "source_pos": "vT",
+              "headword_description": "organize, control",
+              "source_sense": "oversee"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "organize",
+      "topic": "employment",
+      "meaning_vi": "cách tổ chức",
+      "variants": [
+        {
+          "id": "organize-n-1",
+          "part": "noun",
+          "meaning_vi": "cách tổ chức",
+          "accepted": [
+            "organization"
+          ],
+          "cefr": "B1",
+          "group": "organize",
+          "evidence": [
+            {
+              "answer": "organization",
+              "cefr": "B1",
+              "headword": "organize / organization1",
+              "source_pos": "nCU",
+              "headword_description": "arrange / arrangement",
+              "source_sense": "arrangement, system"
+            }
+          ]
+        },
+        {
+          "id": "organize-n-2",
+          "part": "noun",
+          "meaning_vi": "người tổ chức",
+          "accepted": [
+            "organizer"
+          ],
+          "cefr": "B2",
+          "group": "organize",
+          "evidence": [
+            {
+              "answer": "organizer",
+              "cefr": "B2",
+              "headword": "organize / organization1",
+              "source_pos": "nC",
+              "headword_description": "arrange / arrangement",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "participate",
+      "topic": "society",
+      "meaning_vi": "tham gia",
+      "variants": [
+        {
+          "id": "participate-v-1",
+          "part": "verb",
+          "meaning_vi": "tham gia",
+          "accepted": [
+            "participate"
+          ],
+          "cefr": "B1",
+          "group": "participate",
+          "evidence": [
+            {
+              "answer": "participate",
+              "cefr": "B1",
+              "headword": "participate",
+              "source_pos": "vI",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "participate-n-1",
+          "part": "noun",
+          "meaning_vi": "người tham gia",
+          "accepted": [
+            "participant"
+          ],
+          "cefr": "B1",
+          "group": "participate",
+          "evidence": [
+            {
+              "answer": "participant",
+              "cefr": "B1",
+              "headword": "participate",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "participate-n-2",
+          "part": "noun",
+          "meaning_vi": "sự tham gia",
+          "accepted": [
+            "participation"
+          ],
+          "cefr": "B1",
+          "group": "participate",
+          "evidence": [
+            {
+              "answer": "participation",
+              "cefr": "B1",
+              "headword": "participate",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "patience",
+      "topic": "customer-service",
+      "meaning_vi": "sự kiên nhẫn",
+      "variants": [
+        {
+          "id": "patience-n-1",
+          "part": "noun",
+          "meaning_vi": "sự kiên nhẫn",
+          "accepted": [
+            "patience"
+          ],
+          "cefr": "B1",
+          "group": "patience",
+          "evidence": [
+            {
+              "answer": "patience",
+              "cefr": "B1",
+              "headword": "patience / patient1",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "patience-a-1",
+          "part": "adjective",
+          "meaning_vi": "kiên nhẫn",
+          "accepted": [
+            "patient"
+          ],
+          "cefr": "B1",
+          "group": "patience",
+          "evidence": [
+            {
+              "answer": "patient",
+              "cefr": "B1",
+              "headword": "patience / patient1",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "permit",
+      "topic": "transport",
+      "meaning_vi": "sự cho phép",
+      "variants": [
+        {
+          "id": "permit-n-1",
+          "part": "noun",
+          "meaning_vi": "sự cho phép",
+          "accepted": [
+            "permission"
+          ],
+          "cefr": "B1",
+          "group": "permit",
+          "evidence": [
+            {
+              "answer": "permission",
+              "cefr": "B1",
+              "headword": "permit / permission",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "permit-n-2",
+          "part": "noun",
+          "meaning_vi": "giấy phép",
+          "accepted": [
+            "permit"
+          ],
+          "cefr": "B2",
+          "group": "permit",
+          "evidence": [
+            {
+              "answer": "permit",
+              "cefr": "B2",
+              "headword": "permit / permission",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "personal",
+      "topic": "daily-life",
+      "meaning_vi": "thuộc cơ thể",
+      "variants": [
+        {
+          "id": "personal-a-1",
+          "part": "adjective",
+          "meaning_vi": "thuộc cơ thể",
+          "accepted": [
+            "personal"
+          ],
+          "cefr": "B1",
+          "group": "personal",
+          "evidence": [
+            {
+              "answer": "personal",
+              "cefr": "B1",
+              "headword": "person / personal",
+              "source_pos": "adj",
+              "headword_description": "see also @ people",
+              "source_sense": "bodily"
+            }
+          ]
+        },
+        {
+          "id": "personal-d-1",
+          "part": "adverb",
+          "meaning_vi": "đích thân hoặc về phần mình",
+          "accepted": [
+            "personally"
+          ],
+          "cefr": "B1",
+          "group": "personal",
+          "evidence": [
+            {
+              "answer": "personally",
+              "cefr": "B1",
+              "headword": "person / personal",
+              "source_pos": "adv",
+              "headword_description": "see also @ people",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "predict",
+      "topic": "environment",
+      "meaning_vi": "dự đoán",
+      "variants": [
+        {
+          "id": "predict-v-1",
+          "part": "verb",
+          "meaning_vi": "dự đoán",
+          "accepted": [
+            "predict"
+          ],
+          "cefr": "B1",
+          "group": "predict",
+          "evidence": [
+            {
+              "answer": "predict",
+              "cefr": "B1",
+              "headword": "predict",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "predict-n-1",
+          "part": "noun",
+          "meaning_vi": "lời dự đoán",
+          "accepted": [
+            "prediction"
+          ],
+          "cefr": "B2",
+          "group": "predict",
+          "evidence": [
+            {
+              "answer": "prediction",
+              "cefr": "B2",
+              "headword": "predict",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "produce",
+      "topic": "economy",
+      "meaning_vi": "sản xuất phim hoặc chương trình",
+      "variants": [
+        {
+          "id": "produce-v-1",
+          "part": "verb",
+          "meaning_vi": "sản xuất phim hoặc chương trình",
+          "accepted": [
+            "produce"
+          ],
+          "cefr": "B1",
+          "group": "produce",
+          "evidence": [
+            {
+              "answer": "produce",
+              "cefr": "B1",
+              "headword": "produce2",
+              "source_pos": "vT",
+              "headword_description": "make film, TV programme, etc",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "produce-n-1",
+          "part": "noun",
+          "meaning_vi": "nhà sản xuất",
+          "accepted": [
+            "producer"
+          ],
+          "cefr": "B1",
+          "group": "produce",
+          "evidence": [
+            {
+              "answer": "producer",
+              "cefr": "B1",
+              "headword": "produce1",
+              "source_pos": "nC",
+              "headword_description": "make",
+              "source_sense": "manufacturer"
+            }
+          ]
+        },
+        {
+          "id": "produce-n-2",
+          "part": "noun",
+          "meaning_vi": "hoạt động sản xuất",
+          "accepted": [
+            "production"
+          ],
+          "cefr": "B2",
+          "group": "produce",
+          "evidence": [
+            {
+              "answer": "production",
+              "cefr": "B2",
+              "headword": "produce1",
+              "source_pos": "nCU",
+              "headword_description": "make",
+              "source_sense": "things made; output"
+            }
+          ]
+        },
+        {
+          "id": "produce-n-3",
+          "part": "noun",
+          "meaning_vi": "năng suất",
+          "accepted": [
+            "productivity"
+          ],
+          "cefr": "B2",
+          "group": "produce",
+          "evidence": [
+            {
+              "answer": "productivity",
+              "cefr": "B2",
+              "headword": "produce1",
+              "source_pos": "nU",
+              "headword_description": "make",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "produce-a-1",
+          "part": "adjective",
+          "meaning_vi": "có năng suất cao",
+          "accepted": [
+            "productive"
+          ],
+          "cefr": "B2",
+          "group": "produce",
+          "evidence": [
+            {
+              "answer": "productive",
+              "cefr": "B2",
+              "headword": "produce1",
+              "source_pos": "adj",
+              "headword_description": "make",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "profession",
+      "topic": "employment",
+      "meaning_vi": "nghề nghiệp",
+      "variants": [
+        {
+          "id": "profession-n-1",
+          "part": "noun",
+          "meaning_vi": "nghề nghiệp",
+          "accepted": [
+            "profession"
+          ],
+          "cefr": "B1",
+          "group": "profession",
+          "evidence": [
+            {
+              "answer": "profession",
+              "cefr": "B1",
+              "headword": "profession",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": "type of work"
+            }
+          ]
+        },
+        {
+          "id": "profession-n-2",
+          "part": "noun",
+          "meaning_vi": "người hành nghề chuyên môn",
+          "accepted": [
+            "professional"
+          ],
+          "cefr": "B1",
+          "group": "profession",
+          "evidence": [
+            {
+              "answer": "professional",
+              "cefr": "B1",
+              "headword": "profession",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": "sb in a profession"
+            }
+          ]
+        },
+        {
+          "id": "profession-a-1",
+          "part": "adjective",
+          "meaning_vi": "chuyên nghiệp",
+          "accepted": [
+            "professional"
+          ],
+          "cefr": "B1",
+          "group": "profession",
+          "evidence": [
+            {
+              "answer": "professional",
+              "cefr": "B1",
+              "headword": "profession",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": "not amateur"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "qualify",
+      "topic": "education",
+      "meaning_vi": "đạt bằng cấp",
+      "variants": [
+        {
+          "id": "qualify-v-1",
+          "part": "verb",
+          "meaning_vi": "đạt bằng cấp",
+          "accepted": [
+            "qualify"
+          ],
+          "cefr": "B1",
+          "group": "qualify",
+          "evidence": [
+            {
+              "answer": "qualify",
+              "cefr": "B1",
+              "headword": "qualify1 / qualification",
+              "source_pos": "vIT",
+              "headword_description": "certify / certification",
+              "source_sense": "graduate"
+            }
+          ]
+        },
+        {
+          "id": "qualify-v-2",
+          "part": "verb",
+          "meaning_vi": "đủ điều kiện",
+          "accepted": [
+            "qualify"
+          ],
+          "cefr": "B1",
+          "group": "qualify",
+          "evidence": [
+            {
+              "answer": "qualify",
+              "cefr": "B1",
+              "headword": "qualify2",
+              "source_pos": "vIT",
+              "headword_description": "be eligible",
+              "source_sense": "be eligible"
+            }
+          ]
+        },
+        {
+          "id": "qualify-n-1",
+          "part": "noun",
+          "meaning_vi": "bằng cấp",
+          "accepted": [
+            "qualification"
+          ],
+          "cefr": "B1",
+          "group": "qualify",
+          "evidence": [
+            {
+              "answer": "qualification",
+              "cefr": "B1",
+              "headword": "qualify1 / qualification",
+              "source_pos": "nC",
+              "headword_description": "certify / certification",
+              "source_sense": "certificate, etc"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "reason",
+      "topic": "society",
+      "meaning_vi": "lý trí",
+      "variants": [
+        {
+          "id": "reason-n-1",
+          "part": "noun",
+          "meaning_vi": "lý trí",
+          "accepted": [
+            "reason"
+          ],
+          "cefr": "B1",
+          "group": "reason",
+          "evidence": [
+            {
+              "answer": "reason",
+              "cefr": "B1",
+              "headword": "reason / reasonable1",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": "logic"
+            }
+          ]
+        },
+        {
+          "id": "reason-v-1",
+          "part": "verb",
+          "meaning_vi": "lập luận",
+          "accepted": [
+            "reason"
+          ],
+          "cefr": "B2",
+          "group": "reason",
+          "evidence": [
+            {
+              "answer": "reason",
+              "cefr": "B2",
+              "headword": "reason / reasonable1",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "reason-d-1",
+          "part": "adverb",
+          "meaning_vi": "một cách hợp lý",
+          "accepted": [
+            "reasonably"
+          ],
+          "cefr": "B2",
+          "group": "reason",
+          "evidence": [
+            {
+              "answer": "reasonably",
+              "cefr": "B2",
+              "headword": "reason / reasonable1",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": "logically"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "recruit",
+      "topic": "employment",
+      "meaning_vi": "tuyển dụng",
+      "variants": [
+        {
+          "id": "recruit-v-1",
+          "part": "verb",
+          "meaning_vi": "tuyển dụng",
+          "accepted": [
+            "recruit"
+          ],
+          "cefr": "B2",
+          "group": "recruit",
+          "evidence": [
+            {
+              "answer": "recruit",
+              "cefr": "B2",
+              "headword": "recruit",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "recruit-n-1",
+          "part": "noun",
+          "meaning_vi": "hoạt động tuyển dụng",
+          "accepted": [
+            "recruitment"
+          ],
+          "cefr": "B2",
+          "group": "recruit",
+          "evidence": [
+            {
+              "answer": "recruitment",
+              "cefr": "B2",
+              "headword": "recruit",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "refund",
+      "topic": "shopping",
+      "meaning_vi": "khoản hoàn tiền",
+      "variants": [
+        {
+          "id": "refund-n-1",
+          "part": "noun",
+          "meaning_vi": "khoản hoàn tiền",
+          "accepted": [
+            "refund"
+          ],
+          "cefr": "B2",
+          "group": "refund",
+          "evidence": [
+            {
+              "answer": "refund",
+              "cefr": "B2",
+              "headword": "refund",
+              "source_pos": "nC",
+              "headword_description": "see also @ fund",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "refund-v-1",
+          "part": "verb",
+          "meaning_vi": "hoàn tiền",
+          "accepted": [
+            "refund"
+          ],
+          "cefr": "B2",
+          "group": "refund",
+          "evidence": [
+            {
+              "answer": "refund",
+              "cefr": "B2",
+              "headword": "refund",
+              "source_pos": "vT",
+              "headword_description": "see also @ fund",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "register",
+      "topic": "education",
+      "meaning_vi": "danh sách chính thức",
+      "variants": [
+        {
+          "id": "register-n-1",
+          "part": "noun",
+          "meaning_vi": "danh sách chính thức",
+          "accepted": [
+            "register"
+          ],
+          "cefr": "B1",
+          "group": "register",
+          "evidence": [
+            {
+              "answer": "register",
+              "cefr": "B1",
+              "headword": "register",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": "official list"
+            }
+          ]
+        },
+        {
+          "id": "register-v-1",
+          "part": "verb",
+          "meaning_vi": "đăng ký",
+          "accepted": [
+            "register"
+          ],
+          "cefr": "B1",
+          "group": "register",
+          "evidence": [
+            {
+              "answer": "register",
+              "cefr": "B1",
+              "headword": "register",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": "join a list, subscribe"
+            }
+          ]
+        },
+        {
+          "id": "register-n-2",
+          "part": "noun",
+          "meaning_vi": "việc đăng ký",
+          "accepted": [
+            "registration"
+          ],
+          "cefr": "B1",
+          "group": "register",
+          "evidence": [
+            {
+              "answer": "registration",
+              "cefr": "B1",
+              "headword": "register",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "relate",
+      "topic": "society",
+      "meaning_vi": "mối liên hệ",
+      "variants": [
+        {
+          "id": "relate-n-1",
+          "part": "noun",
+          "meaning_vi": "mối liên hệ",
+          "accepted": [
+            "relation"
+          ],
+          "cefr": "B1",
+          "group": "relate",
+          "evidence": [
+            {
+              "answer": "relation",
+              "cefr": "B1",
+              "headword": "relate1 / relationship",
+              "source_pos": "nCU",
+              "headword_description": "connect / connection",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "relate-n-2",
+          "part": "noun",
+          "meaning_vi": "mối quan hệ",
+          "accepted": [
+            "relationship"
+          ],
+          "cefr": "B1",
+          "group": "relate",
+          "evidence": [
+            {
+              "answer": "relationship",
+              "cefr": "B1",
+              "headword": "relate1 / relationship",
+              "source_pos": "nC",
+              "headword_description": "connect / connection",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "relate-n-3",
+          "part": "noun",
+          "meaning_vi": "người họ hàng",
+          "accepted": [
+            "relative"
+          ],
+          "cefr": "B1",
+          "group": "relate",
+          "evidence": [
+            {
+              "answer": "relative",
+              "cefr": "B1",
+              "headword": "relate3 / relation / relative",
+              "source_pos": "nC",
+              "headword_description": "be a family member",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "relate-a-1",
+          "part": "adjective",
+          "meaning_vi": "có liên quan",
+          "accepted": [
+            "related"
+          ],
+          "cefr": "B1",
+          "group": "relate",
+          "evidence": [
+            {
+              "answer": "related",
+              "cefr": "B1",
+              "headword": "relate1 / relationship",
+              "source_pos": "adj",
+              "headword_description": "connect / connection",
+              "source_sense": "connected, associated"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "relax",
+      "topic": "health",
+      "meaning_vi": "thư giãn",
+      "variants": [
+        {
+          "id": "relax-v-1",
+          "part": "verb",
+          "meaning_vi": "thư giãn",
+          "accepted": [
+            "relax"
+          ],
+          "cefr": "B1",
+          "group": "relax",
+          "evidence": [
+            {
+              "answer": "relax",
+              "cefr": "B1",
+              "headword": "relax",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "relax-a-1",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy thư giãn",
+          "accepted": [
+            "relaxed"
+          ],
+          "cefr": "B1",
+          "group": "relax",
+          "evidence": [
+            {
+              "answer": "relaxed",
+              "cefr": "B1",
+              "headword": "relax",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "relax-a-2",
+          "part": "adjective",
+          "meaning_vi": "mang lại sự thư giãn",
+          "accepted": [
+            "relaxing"
+          ],
+          "cefr": "B1",
+          "group": "relax",
+          "evidence": [
+            {
+              "answer": "relaxing",
+              "cefr": "B1",
+              "headword": "relax",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "reserve",
+      "topic": "accommodation",
+      "meaning_vi": "đặt trước",
+      "variants": [
+        {
+          "id": "reserve-v-1",
+          "part": "verb",
+          "meaning_vi": "đặt trước",
+          "accepted": [
+            "reserve"
+          ],
+          "cefr": "B1",
+          "group": "reserve",
+          "evidence": [
+            {
+              "answer": "reserve",
+              "cefr": "B1",
+              "headword": "reserve1",
+              "source_pos": "vT",
+              "headword_description": "set aside for sb / sth",
+              "source_sense": "book"
+            }
+          ]
+        },
+        {
+          "id": "reserve-v-2",
+          "part": "verb",
+          "meaning_vi": "giữ riêng cho ai",
+          "accepted": [
+            "reserve"
+          ],
+          "cefr": "B2",
+          "group": "reserve",
+          "evidence": [
+            {
+              "answer": "reserve",
+              "cefr": "B2",
+              "headword": "reserve1",
+              "source_pos": "vT",
+              "headword_description": "set aside for sb / sth",
+              "source_sense": "keep for sb / sth"
+            }
+          ]
+        },
+        {
+          "id": "reserve-n-1",
+          "part": "noun",
+          "meaning_vi": "việc đặt trước",
+          "accepted": [
+            "reservation"
+          ],
+          "cefr": "B1",
+          "group": "reserve",
+          "evidence": [
+            {
+              "answer": "reservation",
+              "cefr": "B1",
+              "headword": "reserve1",
+              "source_pos": "nCU",
+              "headword_description": "set aside for sb / sth",
+              "source_sense": "booking"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "retire",
+      "topic": "employment",
+      "meaning_vi": "nghỉ hưu",
+      "variants": [
+        {
+          "id": "retire-v-1",
+          "part": "verb",
+          "meaning_vi": "nghỉ hưu",
+          "accepted": [
+            "retire"
+          ],
+          "cefr": "B1",
+          "group": "retire",
+          "evidence": [
+            {
+              "answer": "retire",
+              "cefr": "B1",
+              "headword": "retire",
+              "source_pos": "vI",
+              "headword_description": "end one's career",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "retire-n-1",
+          "part": "noun",
+          "meaning_vi": "việc nghỉ hưu",
+          "accepted": [
+            "retirement"
+          ],
+          "cefr": "B1",
+          "group": "retire",
+          "evidence": [
+            {
+              "answer": "retirement",
+              "cefr": "B1",
+              "headword": "retire",
+              "source_pos": "nCU",
+              "headword_description": "end one's career",
+              "source_sense": "leaving one's job"
+            }
+          ]
+        },
+        {
+          "id": "retire-a-1",
+          "part": "adjective",
+          "meaning_vi": "đã nghỉ hưu",
+          "accepted": [
+            "retired"
+          ],
+          "cefr": "B2",
+          "group": "retire",
+          "evidence": [
+            {
+              "answer": "retired",
+              "cefr": "B2",
+              "headword": "retire",
+              "source_pos": "adj",
+              "headword_description": "end one's career",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "satisfy",
+      "topic": "customer-service",
+      "meaning_vi": "sự hài lòng",
+      "variants": [
+        {
+          "id": "satisfy-n-1",
+          "part": "noun",
+          "meaning_vi": "sự hài lòng",
+          "accepted": [
+            "satisfaction"
+          ],
+          "cefr": "B1",
+          "group": "satisfy",
+          "evidence": [
+            {
+              "answer": "satisfaction",
+              "cefr": "B1",
+              "headword": "satisfy / satisfaction",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "satisfy-a-1",
+          "part": "adjective",
+          "meaning_vi": "đạt yêu cầu",
+          "accepted": [
+            "satisfactory"
+          ],
+          "cefr": "B1",
+          "group": "satisfy",
+          "evidence": [
+            {
+              "answer": "satisfactory",
+              "cefr": "B1",
+              "headword": "satisfy / satisfaction",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "satisfy-a-2",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy hài lòng",
+          "accepted": [
+            "satisfied"
+          ],
+          "cefr": "B1",
+          "group": "satisfy",
+          "evidence": [
+            {
+              "answer": "satisfied",
+              "cefr": "B1",
+              "headword": "satisfy / satisfaction",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "sensitive",
+      "topic": "health",
+      "meaning_vi": "nhạy cảm",
+      "variants": [
+        {
+          "id": "sensitive-a-1",
+          "part": "adjective",
+          "meaning_vi": "nhạy cảm",
+          "accepted": [
+            "sensitive"
+          ],
+          "cefr": "B1",
+          "group": "sensitive",
+          "evidence": [
+            {
+              "answer": "sensitive",
+              "cefr": "B1",
+              "headword": "sensitive",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "sensitive-n-1",
+          "part": "noun",
+          "meaning_vi": "độ nhạy cảm",
+          "accepted": [
+            "sensitivity"
+          ],
+          "cefr": "B2",
+          "group": "sensitive",
+          "evidence": [
+            {
+              "answer": "sensitivity",
+              "cefr": "B2",
+              "headword": "sensitive",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "separate",
+      "topic": "society",
+      "meaning_vi": "chia tay",
+      "variants": [
+        {
+          "id": "separate-v-1",
+          "part": "verb",
+          "meaning_vi": "chia tay",
+          "accepted": [
+            "separate"
+          ],
+          "cefr": "B1",
+          "group": "separate",
+          "evidence": [
+            {
+              "answer": "separate",
+              "cefr": "B1",
+              "headword": "separate",
+              "source_pos": "vI",
+              "headword_description": "",
+              "source_sense": "end relationship"
+            }
+          ]
+        },
+        {
+          "id": "separate-n-1",
+          "part": "noun",
+          "meaning_vi": "sự chia tách",
+          "accepted": [
+            "separation"
+          ],
+          "cefr": "B2",
+          "group": "separate",
+          "evidence": [
+            {
+              "answer": "separation",
+              "cefr": "B2",
+              "headword": "separate",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "separate-d-1",
+          "part": "adverb",
+          "meaning_vi": "một cách riêng biệt",
+          "accepted": [
+            "separately"
+          ],
+          "cefr": "B2",
+          "group": "separate",
+          "evidence": [
+            {
+              "answer": "separately",
+              "cefr": "B2",
+              "headword": "separate",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "similar",
+      "topic": "society",
+      "meaning_vi": "điểm tương đồng",
+      "variants": [
+        {
+          "id": "similar-n-1",
+          "part": "noun",
+          "meaning_vi": "điểm tương đồng",
+          "accepted": [
+            "similarity"
+          ],
+          "cefr": "B1",
+          "group": "similar",
+          "evidence": [
+            {
+              "answer": "similarity",
+              "cefr": "B1",
+              "headword": "similar",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "similar-d-1",
+          "part": "adverb",
+          "meaning_vi": "tương tự như vậy",
+          "accepted": [
+            "similarly"
+          ],
+          "cefr": "B1",
+          "group": "similar",
+          "evidence": [
+            {
+              "answer": "similarly",
+              "cefr": "B1",
+              "headword": "similar",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "special",
+      "topic": "employment",
+      "meaning_vi": "chuyên gia",
+      "variants": [
+        {
+          "id": "special-n-1",
+          "part": "noun",
+          "meaning_vi": "chuyên gia",
+          "accepted": [
+            "specialist"
+          ],
+          "cefr": "B1",
+          "group": "special",
+          "evidence": [
+            {
+              "answer": "specialist",
+              "cefr": "B1",
+              "headword": "special",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "special-a-1",
+          "part": "adjective",
+          "meaning_vi": "thuộc chuyên môn",
+          "accepted": [
+            "specialist"
+          ],
+          "cefr": "B1",
+          "group": "special",
+          "evidence": [
+            {
+              "answer": "specialist",
+              "cefr": "B1",
+              "headword": "special",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "special-v-1",
+          "part": "verb",
+          "meaning_vi": "chuyên về",
+          "accepted": [
+            "specialize"
+          ],
+          "cefr": "B2",
+          "group": "special",
+          "evidence": [
+            {
+              "answer": "specialize",
+              "cefr": "B2",
+              "headword": "special",
+              "source_pos": "vI",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "special-d-1",
+          "part": "adverb",
+          "meaning_vi": "cho mục đích riêng",
+          "accepted": [
+            "specially"
+          ],
+          "cefr": "B2",
+          "group": "special",
+          "evidence": [
+            {
+              "answer": "specially",
+              "cefr": "B2",
+              "headword": "special",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "stable",
+      "topic": "economy",
+      "meaning_vi": "ổn định",
+      "variants": [
+        {
+          "id": "stable-a-1",
+          "part": "adjective",
+          "meaning_vi": "ổn định",
+          "accepted": [
+            "stable"
+          ],
+          "cefr": "B1",
+          "group": "stable",
+          "evidence": [
+            {
+              "answer": "stable",
+              "cefr": "B1",
+              "headword": "stable1",
+              "source_pos": "adj",
+              "headword_description": "unchanging",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "stable-n-1",
+          "part": "noun",
+          "meaning_vi": "sự ổn định",
+          "accepted": [
+            "stability"
+          ],
+          "cefr": "B2",
+          "group": "stable",
+          "evidence": [
+            {
+              "answer": "stability",
+              "cefr": "B2",
+              "headword": "stable1",
+              "source_pos": "nU",
+              "headword_description": "unchanging",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "stable-v-1",
+          "part": "verb",
+          "meaning_vi": "làm ổn định",
+          "accepted": [
+            "stabilize"
+          ],
+          "cefr": "B2",
+          "group": "stable",
+          "evidence": [
+            {
+              "answer": "stabilize",
+              "cefr": "B2",
+              "headword": "stable1",
+              "source_pos": "vIT",
+              "headword_description": "unchanging",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "store",
+      "topic": "technology",
+      "meaning_vi": "lưu trữ",
+      "variants": [
+        {
+          "id": "store-v-1",
+          "part": "verb",
+          "meaning_vi": "lưu trữ",
+          "accepted": [
+            "store"
+          ],
+          "cefr": "B1",
+          "group": "store",
+          "evidence": [
+            {
+              "answer": "store",
+              "cefr": "B1",
+              "headword": "store1",
+              "source_pos": "vT",
+              "headword_description": "place for storing things",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "store-n-1",
+          "part": "noun",
+          "meaning_vi": "việc lưu trữ",
+          "accepted": [
+            "storage"
+          ],
+          "cefr": "B1",
+          "group": "store",
+          "evidence": [
+            {
+              "answer": "storage",
+              "cefr": "B1",
+              "headword": "store1",
+              "source_pos": "nU",
+              "headword_description": "place for storing things",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "store-n-2",
+          "part": "noun",
+          "meaning_vi": "nguồn dự trữ",
+          "accepted": [
+            "store"
+          ],
+          "cefr": "B1",
+          "group": "store",
+          "evidence": [
+            {
+              "answer": "store",
+              "cefr": "B1",
+              "headword": "store1",
+              "source_pos": "nC",
+              "headword_description": "place for storing things",
+              "source_sense": "supply of sth"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "stress",
+      "topic": "employment",
+      "meaning_vi": "sự nhấn mạnh",
+      "variants": [
+        {
+          "id": "stress-n-1",
+          "part": "noun",
+          "meaning_vi": "sự nhấn mạnh",
+          "accepted": [
+            "stress"
+          ],
+          "cefr": "B1",
+          "group": "stress",
+          "evidence": [
+            {
+              "answer": "stress",
+              "cefr": "B1",
+              "headword": "stress2",
+              "source_pos": "nCU",
+              "headword_description": "emphasize",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "stress-v-1",
+          "part": "verb",
+          "meaning_vi": "nhấn mạnh",
+          "accepted": [
+            "stress"
+          ],
+          "cefr": "B1",
+          "group": "stress",
+          "evidence": [
+            {
+              "answer": "stress",
+              "cefr": "B1",
+              "headword": "stress2",
+              "source_pos": "vT",
+              "headword_description": "emphasize",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "surprise",
+      "topic": "daily-life",
+      "meaning_vi": "làm ngạc nhiên",
+      "variants": [
+        {
+          "id": "surprise-v-1",
+          "part": "verb",
+          "meaning_vi": "làm ngạc nhiên",
+          "accepted": [
+            "surprise"
+          ],
+          "cefr": "B1",
+          "group": "surprise",
+          "evidence": [
+            {
+              "answer": "surprise",
+              "cefr": "B1",
+              "headword": "surprise",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "surprise-a-1",
+          "part": "adjective",
+          "meaning_vi": "gây ngạc nhiên",
+          "accepted": [
+            "surprising"
+          ],
+          "cefr": "B1",
+          "group": "surprise",
+          "evidence": [
+            {
+              "answer": "surprising",
+              "cefr": "B1",
+              "headword": "surprise",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "surprise-d-1",
+          "part": "adverb",
+          "meaning_vi": "một cách đáng ngạc nhiên",
+          "accepted": [
+            "surprisingly"
+          ],
+          "cefr": "B1",
+          "group": "surprise",
+          "evidence": [
+            {
+              "answer": "surprisingly",
+              "cefr": "B1",
+              "headword": "surprise",
+              "source_pos": "adv",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "sympathy",
+      "topic": "society",
+      "meaning_vi": "sự cảm thông",
+      "variants": [
+        {
+          "id": "sympathy-n-1",
+          "part": "noun",
+          "meaning_vi": "sự cảm thông",
+          "accepted": [
+            "sympathy"
+          ],
+          "cefr": "B1",
+          "group": "sympathy",
+          "evidence": [
+            {
+              "answer": "sympathy",
+              "cefr": "B1",
+              "headword": "sympathy",
+              "source_pos": "nCU",
+              "headword_description": "feeling of pity, etc",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "sympathy-a-1",
+          "part": "adjective",
+          "meaning_vi": "biết cảm thông",
+          "accepted": [
+            "sympathetic"
+          ],
+          "cefr": "B1",
+          "group": "sympathy",
+          "evidence": [
+            {
+              "answer": "sympathetic",
+              "cefr": "B1",
+              "headword": "sympathy",
+              "source_pos": "adj",
+              "headword_description": "feeling of pity, etc",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "sympathy-v-1",
+          "part": "verb",
+          "meaning_vi": "cảm thông",
+          "accepted": [
+            "sympathize"
+          ],
+          "cefr": "B1",
+          "group": "sympathy",
+          "evidence": [
+            {
+              "answer": "sympathize",
+              "cefr": "B1",
+              "headword": "sympathy",
+              "source_pos": "vI",
+              "headword_description": "feeling of pity, etc",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "tax",
+      "topic": "economy",
+      "meaning_vi": "việc đánh thuế",
+      "variants": [
+        {
+          "id": "tax-n-1",
+          "part": "noun",
+          "meaning_vi": "việc đánh thuế",
+          "accepted": [
+            "taxation"
+          ],
+          "cefr": "B1",
+          "group": "tax",
+          "evidence": [
+            {
+              "answer": "taxation",
+              "cefr": "B1",
+              "headword": "tax",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "tax-n-2",
+          "part": "noun",
+          "meaning_vi": "người nộp thuế",
+          "accepted": [
+            "taxpayer"
+          ],
+          "cefr": "B2",
+          "group": "tax",
+          "evidence": [
+            {
+              "answer": "taxpayer",
+              "cefr": "B2",
+              "headword": "tax",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": "see also @ pay / payer"
+            }
+          ]
+        },
+        {
+          "id": "tax-v-1",
+          "part": "verb",
+          "meaning_vi": "đánh thuế",
+          "accepted": [
+            "tax"
+          ],
+          "cefr": "B2",
+          "group": "tax",
+          "evidence": [
+            {
+              "answer": "tax",
+              "cefr": "B2",
+              "headword": "tax",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "trade",
+      "topic": "economy",
+      "meaning_vi": "mua bán",
+      "variants": [
+        {
+          "id": "trade-v-1",
+          "part": "verb",
+          "meaning_vi": "mua bán",
+          "accepted": [
+            "trade"
+          ],
+          "cefr": "B1",
+          "group": "trade",
+          "evidence": [
+            {
+              "answer": "trade",
+              "cefr": "B1",
+              "headword": "trade",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": "buy and sell"
+            }
+          ]
+        },
+        {
+          "id": "trade-n-1",
+          "part": "noun",
+          "meaning_vi": "người kinh doanh",
+          "accepted": [
+            "trader"
+          ],
+          "cefr": "B2",
+          "group": "trade",
+          "evidence": [
+            {
+              "answer": "trader",
+              "cefr": "B2",
+              "headword": "trade",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "trade-n-2",
+          "part": "noun",
+          "meaning_vi": "hoạt động giao dịch",
+          "accepted": [
+            "trading"
+          ],
+          "cefr": "B2",
+          "group": "trade",
+          "evidence": [
+            {
+              "answer": "trading",
+              "cefr": "B2",
+              "headword": "trade",
+              "source_pos": "nU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "translate",
+      "topic": "education",
+      "meaning_vi": "dịch",
+      "variants": [
+        {
+          "id": "translate-v-1",
+          "part": "verb",
+          "meaning_vi": "dịch",
+          "accepted": [
+            "translate"
+          ],
+          "cefr": "B1",
+          "group": "translate",
+          "evidence": [
+            {
+              "answer": "translate",
+              "cefr": "B1",
+              "headword": "translate",
+              "source_pos": "vIT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "translate-n-1",
+          "part": "noun",
+          "meaning_vi": "bản dịch",
+          "accepted": [
+            "translation"
+          ],
+          "cefr": "B1",
+          "group": "translate",
+          "evidence": [
+            {
+              "answer": "translation",
+              "cefr": "B1",
+              "headword": "translate",
+              "source_pos": "nCU",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "translate-n-2",
+          "part": "noun",
+          "meaning_vi": "người dịch",
+          "accepted": [
+            "translator"
+          ],
+          "cefr": "B1",
+          "group": "translate",
+          "evidence": [
+            {
+              "answer": "translator",
+              "cefr": "B1",
+              "headword": "translate",
+              "source_pos": "nC",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "transport",
+      "topic": "transport",
+      "meaning_vi": "vận chuyển",
+      "variants": [
+        {
+          "id": "transport-v-1",
+          "part": "verb",
+          "meaning_vi": "vận chuyển",
+          "accepted": [
+            "transport"
+          ],
+          "cefr": "B1",
+          "group": "transport",
+          "evidence": [
+            {
+              "answer": "transport",
+              "cefr": "B1",
+              "headword": "transport",
+              "source_pos": "vT",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "transport-n-1",
+          "part": "noun",
+          "meaning_vi": "việc vận chuyển",
+          "accepted": [
+            "transportation"
+          ],
+          "cefr": "B1",
+          "group": "transport",
+          "evidence": [
+            {
+              "answer": "transportation",
+              "cefr": "B1",
+              "headword": "transport",
+              "source_pos": "nU esp Am",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "root": "vision",
+      "topic": "technology",
+      "meaning_vi": "có thể nhìn thấy",
+      "variants": [
+        {
+          "id": "vision-a-1",
+          "part": "adjective",
+          "meaning_vi": "có thể nhìn thấy",
+          "accepted": [
+            "visible"
+          ],
+          "cefr": "B1",
+          "group": "vision",
+          "evidence": [
+            {
+              "answer": "visible",
+              "cefr": "B1",
+              "headword": "vision / visible / visual",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "vision-a-2",
+          "part": "adjective",
+          "meaning_vi": "không thể nhìn thấy",
+          "accepted": [
+            "invisible"
+          ],
+          "cefr": "B2",
+          "group": "vision",
+          "evidence": [
+            {
+              "answer": "invisible",
+              "cefr": "B2",
+              "headword": "vision / visible / visual",
+              "source_pos": "neg adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        },
+        {
+          "id": "vision-a-3",
+          "part": "adjective",
+          "meaning_vi": "thuộc thị giác",
+          "accepted": [
+            "visual"
+          ],
+          "cefr": "B1",
+          "group": "vision",
+          "evidence": [
+            {
+              "answer": "visual",
+              "cefr": "B1",
+              "headword": "vision / visible / visual",
+              "source_pos": "adj",
+              "headword_description": "",
+              "source_sense": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -181,9 +181,9 @@ test("navigates into selected mode, practises only chosen words, keeps choices a
     void r.abort();
   });
   await upload(page, [
-    family("Alpha", "alpha"),
-    family("Beta", "beta"),
-    family("Không chọn", "gamma"),
+    family("Alpha", "accuracy"),
+    family("Beta", "absence"),
+    family("Không chọn", "ambition"),
   ]);
   await page
     .getByRole("checkbox", {
@@ -245,10 +245,8 @@ test("navigates into selected mode, practises only chosen words, keeps choices a
     expect(["Alpha", "Beta"]).toContain(prompt);
     seen.push(prompt);
     await page
-      .getByLabel("Noun", {
-        exact: true,
-      })
-      .fill(prompt.toLowerCase());
+      .getByRole("textbox", { name: /^Noun ·/ })
+      .fill(prompt === "Alpha" ? "accuracy" : "absence");
     await page
       .getByRole("button", {
         name: "Check Answers",

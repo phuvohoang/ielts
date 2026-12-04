@@ -7,6 +7,7 @@ import {
   validateContextQuestion,
   type ContextQuestion,
 } from "../src/lib/word-families/context-model";
+import { approvedVariants } from "../src/lib/word-families/vocabulary";
 const reviewSchema = z
   .object({
     reviews: z
@@ -41,6 +42,7 @@ export async function generateWordContext(env: Env, raw: unknown) {
         options: task.options,
         correct_answer: task.correct_answer,
         target_pos: task.target_pos,
+        variant_id: task.variant_id,
         explanation_vi:
           "Kiểm tra cấu trúc của kế hoạch trước khi sinh câu hỏi.",
         translation_vi: "Kiểm tra kế hoạch.",
@@ -64,8 +66,17 @@ export async function generateWordContext(env: Env, raw: unknown) {
         const generated = contextResponseSchema.parse(
           await callStructured(
             env,
-            `${safety} You are an IELTS General Training English teacher. Produce one question per task IN EXACT TASK ORDER. Use precisely the supplied family ID, target_pos, correct_answer and option spellings. Each natural English sentence must contain exactly one _____ blank. The supplied answer must insert directly with no inflection or other changes. Use workplace, community, travel, education and everyday IELTS contexts appropriate to B1/B2/C1 difficulty. Every sentence in this batch must be distinct and not in avoid. Include all supplied options but no POS labels in them. Include a detailed Vietnamese explanation identifying the syntactic clue (what the form modifies or its role) AND the semantic fit, plus an accurate Vietnamese translation of the completed sentence. Do not assume same-POS alternatives are interchangeable; use ONLY the assigned form. SELF-CHECK by inserting EACH displayed option: exactly the designated correct answer must be grammatical AND semantically natural. Reject ambiguous readings and rewrite before returning. Never expose word forms or solutions elsewhere in the gapped sentence. Use precise grammar terminology: describe to + base verb as a to-infinitive, and reserve bare infinitive for constructions without to. Translate constructions and idioms by their contextual meaning (manage to do = succeed in doing, NOT administrate); prefer idiomatic Vietnamese to literal word-for-word translations. Avoid redundant or awkward collocations such as successfully managed to. Quote the actual words immediately surrounding the gap when explaining adjacency; never say immediately after a verb when an object or degree adverb intervenes. Translate linking-verb constructions idiomatically (prove + adjective = turn out to be, not demonstrate).`,
-            { tasks, avoid, feedback },
+            `${safety} You are an IELTS General Training English teacher. Produce one question per task IN EXACT TASK ORDER. Use precisely the supplied family ID, target_pos, correct_answer and option spellings. Each natural English sentence must contain exactly one _____ blank. The supplied answer must insert directly with no inflection or other changes. Use workplace, community, travel, education and everyday IELTS contexts at B1–B2 only, never C1/C2. The MVP targets practical IELTS General Band 6.5: use high-frequency everyday language, short clear clauses, and no rare, archaic, technical or highly academic vocabulary. Never generate new family members, negative forms, -ed/-ing forms or spelling variants: all answer forms and options MUST come from the approved task. Echo variant_id exactly and use the supplied approved_variant Vietnamese meaning, not a different sense of the same spelling. Treat positive/negative and -ed/-ing adjectives as distinct meanings. Do not raise vocabulary difficulty based on performance. Every sentence in this batch must be distinct and not in avoid. Include all supplied options but no POS labels in them. Include a detailed Vietnamese explanation identifying the syntactic clue (what the form modifies or its role) AND the semantic fit, plus an accurate Vietnamese translation of the completed sentence. Do not assume same-POS alternatives are interchangeable; use ONLY the assigned form. SELF-CHECK by inserting EACH displayed option: exactly the designated correct answer must be grammatical AND semantically natural. Reject ambiguous readings and rewrite before returning. Never expose word forms or solutions elsewhere in the gapped sentence. Use precise grammar terminology: describe to + base verb as a to-infinitive, and reserve bare infinitive for constructions without to. Translate constructions and idioms by their contextual meaning (manage to do = succeed in doing, NOT administrate); prefer idiomatic Vietnamese to literal word-for-word translations. Avoid redundant or awkward collocations such as successfully managed to. Quote the actual words immediately surrounding the gap when explaining adjacency; never say immediately after a verb when an object or degree adverb intervenes. Translate linking-verb constructions idiomatically (prove + adjective = turn out to be, not demonstrate).`,
+            {
+              tasks: tasks.map((task) => ({
+                ...task,
+                approved_variant: approvedVariants(task.family).find(
+                  (v) => v.id === task.variant_id,
+                ),
+              })),
+              avoid,
+              feedback,
+            },
             contextResponseSchema,
             "word_context_author",
             signal,
@@ -99,12 +110,15 @@ export async function generateWordContext(env: Env, raw: unknown) {
         const checked = reviewSchema.parse(
           await callStructured(
             env,
-            `${safety} Independently audit these multiple-choice IELTS word-formation items. Do NOT trust the author's key or explanation. For EACH item in order, substitute EVERY option unchanged into the blank and return ALL options that produce grammatical, semantically natural English under ANY reasonable reading. Return the original sentence exactly. Check the intended POS, selected CEFR difficulty, completed-sentence grammar/naturalness, Vietnamese translation, and whether explanation_vi correctly teaches an actual grammatical clue rather than merely repeating the key. Flag ambiguity, incorrect imported POS, required inflections, translations or misleading teaching. Never rubber-stamp the key. Reject imprecise grammar terminology, in particular calling an entire to + base verb construction a bare infinitive. Check Vietnamese idioms carefully: manage to do is not quản lý việc làm. Verify the explanation describes the actual syntactic role and the translation preserves the predicate meaning rather than translating a lexical fragment literally. Check every quoted adjacency claim against the original sentence character-for-character. An intervening object, adverb or other phrase makes a claim of immediately before/after false; reject it even if the general POS rule is correct. Verify linking verbs such as prove + adjective are not mistranslated as demonstrate.`,
+            `${safety} Independently audit these multiple-choice IELTS word-formation items. Do NOT trust the author's key or explanation. For EACH item in order, substitute EVERY option unchanged into the blank and return ALL options that produce grammatical, semantically natural English under ANY reasonable reading. Return the original sentence exactly. Reject any sentence, explanation or translation requiring vocabulary above B2 or an unapproved meaning/derivative. Check the intended POS, approved semantic variant, selected B1/B2 difficulty, completed-sentence grammar/naturalness, Vietnamese translation, and whether explanation_vi correctly teaches an actual grammatical clue rather than merely repeating the key. Flag ambiguity, incorrect imported POS, required inflections, translations or misleading teaching. Never rubber-stamp the key. Reject imprecise grammar terminology, in particular calling an entire to + base verb construction a bare infinitive. Check Vietnamese idioms carefully: manage to do is not quản lý việc làm. Verify the explanation describes the actual syntactic role and the translation preserves the predicate meaning rather than translating a lexical fragment literally. Check every quoted adjacency claim against the original sentence character-for-character. An intervening object, adverb or other phrase makes a claim of immediately before/after false; reject it even if the general POS rule is correct. Verify linking verbs such as prove + adjective are not mistranslated as demonstrate.`,
             {
               questions: candidates.map((c) => c.question),
               tasks: candidates.map((c) => ({
                 difficulty: input.tasks[c.index].difficulty,
                 family: input.tasks[c.index].family.data,
+                approved_variant: approvedVariants(
+                  input.tasks[c.index].family,
+                ).find((v) => v.id === input.tasks[c.index].variant_id),
               })),
             },
             reviewSchema,
