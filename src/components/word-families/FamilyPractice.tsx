@@ -22,6 +22,7 @@ import {
   type Weakness,
   type Selection,
   practiceFamilies,
+  practiceIncorrectIds,
   selectedFamilies,
 } from "../../lib/word-families/model";
 import {
@@ -80,15 +81,7 @@ export function FamilyPractice({
     current.current = next;
     setRun(next);
   }
-  const incorrectIds = new Set(
-    weaknesses
-      .filter((w) =>
-        w.incorrect.some(
-          (p) => families.find((f) => f.id === w.familyId)?.data[p].length,
-        ),
-      )
-      .map((w) => w.familyId),
-  );
+  const incorrectIds = practiceIncorrectIds(families, weaknesses);
   const selectedTotal = selectedFamilies(families, selections).length;
   const selectedCount = practiceFamilies(
     families,

@@ -6,7 +6,14 @@ import {
   approvedVariants,
   approvedFamily,
 } from "./vocabulary";
-import { createRun, grade, summarize, type Family, resumeRun } from "./model";
+import {
+  practiceIncorrectIds,
+  createRun,
+  grade,
+  summarize,
+  type Family,
+  resumeRun,
+} from "./model";
 import { db, exportBackup, importBackup } from "../db";
 import {
   saveFamily,
@@ -305,4 +312,21 @@ it("keeps distinct related nouns and different verb derivatives in separate sema
         .every((r) => !r.correct),
     ).toBe(true);
   }
+});
+
+it("excludes obsolete advanced POS weaknesses from the available incorrect pool while retaining approved Verb weaknesses", () => {
+  const f = family("analyse");
+  f.data.noun = ["analysis"];
+  expect(
+    practiceIncorrectIds(
+      [f],
+      [{ familyId: f.id, incorrect: ["noun"], updatedAt: 1 }],
+    ).size,
+  ).toBe(0);
+  expect(
+    practiceIncorrectIds(
+      [f],
+      [{ familyId: f.id, incorrect: ["verb"], updatedAt: 1 }],
+    ).has(f.id),
+  ).toBe(true);
 });

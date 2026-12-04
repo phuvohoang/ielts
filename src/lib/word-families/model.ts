@@ -297,6 +297,23 @@ export function practiceFamilies(
   );
 }
 
+export function practiceIncorrectIds(
+  families: Family[],
+  weaknesses: Weakness[],
+) {
+  const current = new Map(
+    families.map((family) => [
+      family.id,
+      new Set(approvedVariants(family).map((v) => v.part)),
+    ]),
+  );
+  return new Set(
+    weaknesses
+      .filter((w) => w.incorrect.some((p) => current.get(w.familyId)?.has(p)))
+      .map((w) => w.familyId),
+  );
+}
+
 export function hasPracticeForms(family: Family) {
   return approvedVariants(family).length > 0;
 }
