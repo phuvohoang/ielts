@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { approvedVariants } from "./vocabulary";
 export const parts = ["noun", "adjective", "adverb", "verb"] as const;
 export type Part = (typeof parts)[number];
 export const labels: Record<Part, string> = {
@@ -56,16 +57,39 @@ const answerSchema = z
   })
   .strict();
 export type Answers = z.infer<typeof answerSchema>;
-export const questionSchema = z.object({
-  family: familySchema,
-  order: z
-    .array(z.enum(parts))
-    .length(4)
-    .refine((v) => new Set(v).size === 4),
-  answers: answerSchema,
-  checked: z.boolean(),
-  verbGiven: z.boolean().optional(),
-});
+export const semanticSlotSchema = z
+  .object({
+    id: z.string().min(1),
+    part: z.enum(parts),
+    meaning_vi: z.string().min(1),
+    accepted: z.array(z.string().min(1)).min(1),
+    cefr: z.enum(["B1", "B2"]),
+    group: z.string().min(1),
+  })
+  .strict();
+export type SemanticSlot = z.infer<typeof semanticSlotSchema>;
+export const questionSchema = z
+  .object({
+    family: familySchema,
+    order: z
+      .array(z.enum(parts))
+      .length(4)
+      .refine((v) => new Set(v).size === 4),
+    answers: answerSchema,
+    checked: z.boolean(),
+    verbGiven: z.boolean().optional(),
+    slots: z.array(semanticSlotSchema).min(1).max(12).optional(),
+    variantAnswers: z.record(z.string(), z.string().max(500)).optional(),
+  })
+  .refine(
+    (q) =>
+      !q.slots ||
+      (new Set(q.slots.map((s) => s.id)).size === q.slots.length &&
+        Object.keys(q.variantAnswers ?? {}).every((id) =>
+          q.slots!.some((s) => s.id === id),
+        )),
+    "Ô nghĩa không hợp lệ.",
+  );
 export type Question = z.infer<typeof questionSchema>;
 export const runSchema = z
   .object({
@@ -103,12 +127,28 @@ export const weaknessSchema = z.object({
 });
 export type Weakness = z.infer<typeof weaknessSchema>;
 export function grade(question: Question) {
+  if (question.slots)
+    return question.slots.map((slot) => ({
+      id: slot.id,
+      meaning: slot.meaning_vi,
+      group: slot.group,
+      part: slot.part,
+      answer: question.variantAnswers?.[slot.id] ?? "",
+      accepted: slot.accepted,
+      correct: slot.accepted.some(
+        (a) =>
+          normalize(a) === normalize(question.variantAnswers?.[slot.id] ?? ""),
+      ),
+    }));
   return parts
     .filter(
       (p) =>
         question.family.data[p].length && !(question.verbGiven && p === "verb"),
     )
     .map((part) => ({
+      id: part,
+      meaning: question.family.data.meaning_vi,
+      group: question.family.id,
       part,
       answer: question.answers[part] ?? "",
       accepted: question.family.data[part],
@@ -123,7 +163,7 @@ export function summarize(run: Run) {
     grade(q).map((item) => ({
       ...item,
       familyId: q.family.id,
-      meaning: q.family.data.meaning_vi,
+      familyMeaning: q.family.data.meaning_vi,
     })),
   );
   const score = graded.filter((x) => x.correct).length,
@@ -189,7 +229,18 @@ export function createRun(
     completed: false,
     questions: selected.map((family) => ({
       family,
-      verbGiven: true,
+      verbGiven: false,
+      slots: approvedVariants(family).map(
+        ({ id, part, meaning_vi, accepted, cefr, group }) => ({
+          id,
+          part,
+          meaning_vi,
+          accepted,
+          cefr,
+          group,
+        }),
+      ),
+      variantAnswers: {},
       order: [...parts],
       answers: {},
       checked: false,
@@ -247,13 +298,15 @@ export function practiceFamilies(
 }
 
 export function hasPracticeForms(family: Family) {
-  return parts.some((p) => p !== "verb" && family.data[p].length);
+  return approvedVariants(family).length > 0;
 }
 export function resumeRun(run: Run): Run {
   return run.completed
     ? run
     : {
         ...run,
-        questions: run.questions.map((q) => ({ ...q, verbGiven: true })),
+        questions: run.questions.map((q) =>
+          q.slots ? q : { ...q, verbGiven: true },
+        ),
       };
 }

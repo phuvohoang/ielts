@@ -6,6 +6,7 @@ import {
   contextRunSchema,
   cachedContextSchema,
   validateContextQuestion,
+  assertApprovedTask,
   planContext,
   eligibleContextFamilies,
   contextIncorrectIds,
@@ -24,6 +25,10 @@ export async function contextSource(
   settings: ContextSettings,
   allowedIds?: Set<string>,
 ) {
+  if (!["B1", "B2", "Mixed"].includes(settings.difficulty))
+    throw Error(
+      "MVP chỉ hỗ trợ B1–B2. Chọn B2 để tạo phiên mới; lịch sử cũ vẫn được giữ.",
+    );
   return db.transaction(
     "r",
     db.wordFamilies,
@@ -47,6 +52,7 @@ export async function contextSource(
               )),
         ),
         settings.target,
+        settings.difficulty,
       );
     },
   );
@@ -78,6 +84,7 @@ function taskFor(item: CachedContext, family: Family): ContextTask {
     options: item.question.options,
     target_pos: item.question.target_pos,
     correct_answer: item.question.correct_answer,
+    variant_id: item.question.variant_id,
   };
 }
 export async function generateContextRun(
@@ -239,13 +246,21 @@ export async function retryContext(run: ContextRun, incorrectOnly: boolean) {
   const eligible = new Map(
     (await contextSource(run.settings)).map((f) => [f.id, fingerprint(f)]),
   );
-  const questions = run.questions.filter(
-    (q) =>
-      eligible.get(q.item.family.id) === fingerprint(q.item.family) &&
-      (!incorrectOnly ||
-        (q.answer !== undefined &&
-          normalize(q.answer) !== normalize(q.item.question.correct_answer))),
-  );
+  const questions = run.questions.filter((q) => {
+    try {
+      if (q.item.revision !== contextRevision) return false;
+      assertApprovedTask(taskFor(q.item, q.item.family));
+      validateContextQuestion(q.item.question, taskFor(q.item, q.item.family));
+      return (
+        eligible.get(q.item.family.id) === fingerprint(q.item.family) &&
+        (!incorrectOnly ||
+          (q.answer !== undefined &&
+            normalize(q.answer) !== normalize(q.item.question.correct_answer)))
+      );
+    } catch {
+      return false;
+    }
+  });
   if (!questions.length)
     throw Error(
       "Không còn câu phù hợp với thư viện và nguồn từ hiện tại để làm lại.",

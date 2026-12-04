@@ -241,23 +241,21 @@ test("dashboard resumes a saved Word Families draft directly in Practice", async
   page,
 }) => {
   await page.goto("/word-families");
-  await page
-    .locator('input[type="file"]')
-    .setInputFiles({
-      name: "resume.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(
-        JSON.stringify([
-          {
-            meaning_vi: "Sự thành công",
-            noun: ["success"],
-            adjective: ["successful"],
-            adverb: ["successfully"],
-            verb: ["succeed"],
-          },
-        ]),
-      ),
-    });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "resume.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify([
+        {
+          meaning_vi: "Độ chính xác",
+          noun: ["accuracy"],
+          adjective: ["accurate"],
+          adverb: ["accurately"],
+          verb: [],
+        },
+      ]),
+    ),
+  });
   await page
     .getByRole("button", { name: "Xác nhận nhập", exact: true })
     .click();
@@ -266,7 +264,7 @@ test("dashboard resumes a saved Word Families draft directly in Practice", async
     .getByRole("button", { name: "Bắt đầu luyện", exact: true })
     .click();
   await page
-    .getByRole("textbox", { name: "Noun", exact: true })
+    .getByRole("textbox", { name: "Noun · độ chính xác", exact: true })
     .fill("my draft");
   await page
     .getByRole("button", { name: "Check Answers", exact: true })
@@ -282,6 +280,6 @@ test("dashboard resumes a saved Word Families draft directly in Practice", async
     page.getByRole("tab", { name: "Practice", exact: true }),
   ).toHaveAttribute("aria-selected", "true");
   await expect(
-    page.getByRole("textbox", { name: "Noun", exact: true }),
+    page.getByRole("textbox", { name: "Noun · độ chính xác", exact: true }),
   ).toHaveValue("my draft");
 });

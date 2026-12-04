@@ -2,11 +2,11 @@ import { selectValue, expectSelected } from "./astryx";
 import { test, expect, type Page } from "@playwright/test";
 const words = [
   {
-    meaning_vi: "Thành công",
-    noun: ["success"],
-    adjective: ["successful"],
-    adverb: ["successfully"],
-    verb: ["succeed"],
+    meaning_vi: "Độ chính xác",
+    noun: ["accuracy"],
+    adjective: ["accurate"],
+    adverb: ["accurately"],
+    verb: [],
   },
   {
     meaning_vi: "Cẩn thận",
@@ -69,7 +69,7 @@ async function setup(page: Page) {
     .click();
   await page
     .getByRole("checkbox", {
-      name: "Select Thành công",
+      name: "Select Độ chính xác",
       exact: true,
     })
     .check();
@@ -124,8 +124,9 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
             };
           };
           target_pos: string;
+          variant_id: string;
         }) =>
-          t.family.data.meaning_vi === "Thành công" &&
+          t.family.data.meaning_vi === "Độ chính xác" &&
           t.target_pos === "adverb",
       ),
     ).toBe(true);
@@ -139,12 +140,14 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
             options: string[];
             correct_answer: string;
             target_pos: string;
+            variant_id: string;
           }) => ({
             word_family_id: t.family.id,
-            sentence: `The company has _____ completed project ${++serial}.`,
+            sentence: `Please check the figures _____ before meeting ${++serial}.`,
             options: t.options,
             correct_answer: t.correct_answer,
             target_pos: t.target_pos,
+            variant_id: t.variant_id,
             explanation_vi:
               "Cần trạng từ bổ nghĩa cho động từ completed, diễn tả cách công ty hoàn thành dự án.",
             translation_vi: "Công ty đã hoàn thành dự án thành công.",
@@ -169,9 +172,9 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
   const options = page.getByRole("button", {
     name: /^Lựa chọn \d:/,
   });
-  await expect(options).toHaveCount(4);
+  await expect(options).toHaveCount(3);
   const wrong = page.getByRole("button", {
-    name: /^Lựa chọn \d: success$/,
+    name: /^Lựa chọn \d: accuracy$/,
   });
   const wrongIndex = Number(
     (await wrong.getAttribute("aria-label"))!.match(/\d/)![0],
@@ -184,7 +187,7 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
     }),
   ).toBeVisible();
   await expect(
-    page.getByText(/Đáp án: successfully · Từ loại: Adverb/),
+    page.getByText(/Đáp án: accurately · Từ loại: Adverb/),
   ).toBeVisible();
   await page.reload();
   await page
@@ -201,7 +204,7 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
     "context",
   );
   await expect(
-    page.getByText("Câu bạn chọn: success", {
+    page.getByText("Câu bạn chọn: accuracy", {
       exact: true,
     }),
   ).toBeVisible();
@@ -218,7 +221,7 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
     );
     await page
       .getByRole("button", {
-        name: /^Lựa chọn \d: successfully$/,
+        name: /^Lựa chọn \d: accurately$/,
       })
       .click();
     await page
@@ -269,7 +272,7 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
   await expect(panel).toHaveText("Word Formation in Context · Câu 1/1");
   await page
     .getByRole("button", {
-      name: /^Lựa chọn \d: successfully$/,
+      name: /^Lựa chọn \d: accurately$/,
     })
     .click();
   await page
@@ -313,7 +316,7 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
     })
     .click();
   await expect(
-    page.getByLabel("Noun", {
+    page.getByLabel("Noun · độ chính xác", {
       exact: true,
     }),
   ).toBeVisible();
@@ -342,14 +345,16 @@ test("invalid generated options are never displayed; retry recovers and empty se
               options: string[];
               correct_answer: string;
               target_pos: string;
+              variant_id: string;
             },
             i: number,
           ) => ({
             word_family_id: t.family.id,
-            sentence: `The company has _____ completed report ${i + 1}.`,
+            sentence: `Please check the figures _____ before meeting ${i + 1}.`,
             options: invalid ? ["invented", "bad"] : t.options,
             correct_answer: t.correct_answer,
             target_pos: t.target_pos,
+            variant_id: t.variant_id,
             explanation_vi:
               "Cần trạng từ bổ nghĩa cho completed để diễn tả cách hoàn thành hành động.",
             translation_vi: "Công ty đã hoàn thành bản báo cáo thành công.",

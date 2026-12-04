@@ -84,9 +84,7 @@ export function FamilyPractice({
     weaknesses
       .filter((w) =>
         w.incorrect.some(
-          (p) =>
-            p !== "verb" &&
-            families.find((f) => f.id === w.familyId)?.data[p].length,
+          (p) => families.find((f) => f.id === w.familyId)?.data[p].length,
         ),
       )
       .map((w) => w.familyId),
@@ -145,7 +143,7 @@ export function FamilyPractice({
       setBusy(false);
     }
   }
-  function change(part: (typeof parts)[number], value: string) {
+  function change(part: string, value: string) {
     const old = current.current;
     if (!old || old.questions[old.index].checked || locked.current) return;
     const next = {
@@ -155,10 +153,11 @@ export function FamilyPractice({
         i === old.index
           ? {
               ...q,
-              answers: {
-                ...q.answers,
-                [part]: value,
-              },
+              ...(q.slots
+                ? { variantAnswers: { ...q.variantAnswers, [part]: value } }
+                : {
+                    answers: { ...q.answers, [part]: value },
+                  }),
             }
           : q,
       ),
@@ -320,8 +319,9 @@ export function FamilyPractice({
           </HStack>
           <Text as="p">
             {available.length} word families phù hợp. Chỉ chọn từ trong thư viện
-            của bạn; không dùng AI. Verb được cho sẵn; chỉ chấm Noun, Adjective,
-            Adverb. Mục chỉ có Verb không đưa vào bài luyện.
+            của bạn và bộ đã duyệt B1–B2; không dùng AI. Mỗi nghĩa có ô riêng,
+            tối đa 3 biến thể mỗi từ loại. Ưu tiên Noun và Adjective; không tự
+            tạo dạng còn thiếu.
           </Text>
           <HStack className="flex" gap={2}>
             <Button
@@ -345,10 +345,10 @@ export function FamilyPractice({
             <Text as="p">
               {pool === "selected"
                 ? selectedTotal
-                  ? "Các từ đã chọn chỉ có Verb. Chọn từ có Noun, Adjective hoặc Adverb để luyện."
+                  ? "Các từ đã chọn chưa có biến thể B1–B2 được duyệt. Dữ liệu vẫn được giữ trong thư viện."
                   : "Chưa chọn word family nào. Vào Word Library và chọn từ để bắt đầu luyện."
                 : families.length && !allCount
-                  ? "Thư viện chưa có Noun, Adjective hoặc Adverb để luyện."
+                  ? "Thư viện chưa có biến thể được duyệt B1–B2. Có thể nhập bộ 100 họ từ ở Word Library."
                   : families.length
                     ? "Chưa có từ phù hợp với bộ lọc này. Chọn tất cả từ hoặc nhập thêm dữ liệu."
                     : "Thư viện trống. Nhập từ trước khi luyện."}
@@ -384,6 +384,30 @@ export function FamilyPractice({
               </>
             )}
           </UIHeading>
+          {q.checked && q.slots && (
+            <VStack gap={3} aria-label="Nhóm nghĩa sau kiểm tra">
+              <Text as="p">
+                Các nghĩa liên quan trong họ từ này — mỗi ô được chấm riêng:
+              </Text>
+              {parts.map((part) => {
+                const slots = q.slots!.filter((s) => s.part === part);
+                return slots.length ? (
+                  <VStack key={part} gap={2}>
+                    <UIHeading level={4}>{labels[part]}</UIHeading>
+                    {slots.map((slot) => (
+                      <Text as="p" key={slot.id}>
+                        {slot.meaning_vi}:{" "}
+                        <Text lang="en" type="inherit">
+                          {slot.accepted.join(" / ")}
+                        </Text>{" "}
+                        · {slot.cefr}
+                      </Text>
+                    ))}
+                  </VStack>
+                ) : null;
+              })}
+            </VStack>
+          )}
           <form
             className="flex flex-col gap-4"
             onSubmit={(e) => {
@@ -392,78 +416,92 @@ export function FamilyPractice({
             }}
           >
             <Grid className="grid sm:grid-cols-2" gap={4}>
-              {parts
-                .filter(
-                  (p) =>
-                    q.family.data[p].length && !(q.verbGiven && p === "verb"),
-                )
-                .map((part, i) => {
-                  const result = feedback?.find((x) => x.part === part);
-                  return (
-                    <VStack key={part} className="flex flex-col" gap={2}>
-                      <VStack className="flex flex-col" gap={2}>
-                        {labels[part]}
-                        <Input
-                          ref={i === 0 ? first : undefined}
-                          aria-label={labels[part]}
-                          className={
-                            result?.correct ? "border-success" : undefined
+              {(
+                q.slots ??
+                parts
+                  .filter(
+                    (p) =>
+                      q.family.data[p].length && !(q.verbGiven && p === "verb"),
+                  )
+                  .map((part) => ({
+                    id: part,
+                    part,
+                    meaning_vi: "",
+                    accepted: q.family.data[part],
+                  }))
+              ).map((slot, i) => {
+                const { part, id } = slot;
+                const result = feedback?.find((x) => x.id === id);
+                const label = slot.meaning_vi
+                  ? `${labels[part]} · ${slot.meaning_vi}`
+                  : labels[part];
+                return (
+                  <VStack key={id} className="flex min-w-0 flex-col" gap={2}>
+                    <VStack className="flex flex-col" gap={2}>
+                      <Text as="p">{label}</Text>
+                      <Input
+                        ref={i === 0 ? first : undefined}
+                        aria-label={label}
+                        className={
+                          result?.correct ? "border-success" : undefined
+                        }
+                        aria-invalid={result ? !result.correct : undefined}
+                        aria-describedby={result ? `feedback-${id}` : undefined}
+                        autoComplete="off"
+                        spellCheck={false}
+                        maxLength={500}
+                        disabled={busy || q.checked}
+                        value={
+                          q.slots
+                            ? (q.variantAnswers?.[id] ?? "")
+                            : (q.answers[part] ?? "")
+                        }
+                        onChange={(e) => change(id, e.target.value)}
+                      />
+                    </VStack>
+                    {result && (
+                      <VStack
+                        id={`feedback-${id}`}
+                        role="status"
+                        className="flex flex-col"
+                        gap={2}
+                      >
+                        <Badge
+                          variant={
+                            result.correct
+                              ? "success-light"
+                              : "destructive-light"
                           }
-                          aria-invalid={result ? !result.correct : undefined}
-                          aria-describedby={
-                            result ? `feedback-${part}` : undefined
-                          }
-                          autoComplete="off"
-                          spellCheck={false}
-                          maxLength={500}
-                          disabled={busy || q.checked}
-                          value={q.answers[part] ?? ""}
-                          onChange={(e) => change(part, e.target.value)}
-                        />
-                      </VStack>
-                      {result && (
-                        <VStack
-                          id={`feedback-${part}`}
-                          role="status"
-                          className="flex flex-col"
-                          gap={2}
                         >
-                          <Badge
-                            variant={
-                              result.correct
-                                ? "success-light"
-                                : "destructive-light"
-                            }
+                          {result.correct ? "Đúng" : "Sai"}
+                        </Badge>
+                        <Text as="p">
+                          Câu bạn nhập:{" "}
+                          <Text
+                            lang="en"
+                            className="whitespace-pre-wrap break-words"
+                            type="inherit"
                           >
-                            {result.correct ? "Đúng" : "Sai"}
-                          </Badge>
+                            {result.answer || "(để trống)"}
+                          </Text>
+                        </Text>
+                        {!result.correct && (
                           <Text as="p">
-                            Câu bạn nhập:{" "}
+                            Đáp án chấp nhận:{" "}
                             <Text
                               lang="en"
                               className="whitespace-pre-wrap break-words"
                               type="inherit"
                             >
-                              {result.answer || "(để trống)"}
+                              {result.accepted.join(" / ")}
                             </Text>
                           </Text>
-                          {!result.correct && (
-                            <Text as="p">
-                              Đáp án chấp nhận:{" "}
-                              <Text
-                                lang="en"
-                                className="whitespace-pre-wrap break-words"
-                                type="inherit"
-                              >
-                                {result.accepted.join(" / ")}
-                              </Text>
-                            </Text>
-                          )}
-                        </VStack>
-                      )}
-                    </VStack>
-                  );
-                })}
+                        )}
+                      </VStack>
+                    )}
+                  </VStack>
+                );
+              })}
             </Grid>
             <Text className="text-muted-foreground" as="p">
               {parts
@@ -580,7 +618,7 @@ export function FamilyPractice({
             ) : (
               summary.incorrect.map((item) => (
                 <VStack
-                  key={`${item.familyId}:${item.part}`}
+                  key={`${item.familyId}:${item.id}`}
                   className="flex flex-col"
                   gap={2}
                 >
@@ -630,7 +668,7 @@ export function FamilyPractice({
                 {f.data.meaning_vi}:{" "}
                 {weaknesses
                   .find((w) => w.familyId === f.id)
-                  ?.incorrect.filter((p) => p !== "verb" && f.data[p].length)
+                  ?.incorrect.filter((p) => f.data[p].length)
                   .map((p) => labels[p])
                   .join(", ")}
               </Text>

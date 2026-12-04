@@ -103,15 +103,17 @@ export async function checkRun(run: Run) {
       if (current) {
         const old = await db.wordFamilyWeaknesses.get(current.id),
           wrong = new Set(old?.incorrect ?? []);
-        for (const result of grade(q)) {
-          // An older session must not change weaknesses against newly edited answer keys.
+        const results = grade(q);
+        for (const part of new Set(results.map((r) => r.part))) {
+          // Keep old runs readable without letting stale keys change current weaknesses.
           if (
-            JSON.stringify(current.data[result.part].map(normalize).sort()) !==
-            JSON.stringify(q.family.data[result.part].map(normalize).sort())
+            JSON.stringify(current.data[part].map(normalize).sort()) !==
+            JSON.stringify(q.family.data[part].map(normalize).sort())
           )
             continue;
-          if (result.correct) wrong.delete(result.part);
-          else wrong.add(result.part);
+          if (results.filter((r) => r.part === part).every((r) => r.correct))
+            wrong.delete(part);
+          else wrong.add(part);
         }
         await db.wordFamilyWeaknesses.put({
           familyId: current.id,

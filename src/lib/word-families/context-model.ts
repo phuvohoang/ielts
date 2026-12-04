@@ -8,7 +8,12 @@ import {
   type Family,
   type Part,
 } from "./model";
-export const contextRevision = 1;
+import {
+  approvedFamily,
+  approvedVariants,
+  isApprovedAnswer,
+} from "./vocabulary";
+export const contextRevision = 2;
 export const levels = ["B1", "B2", "C1"] as const;
 export const contextSettingsSchema = z
   .object({
@@ -32,6 +37,7 @@ export const contextQuestionSchema = z
     options: z.array(z.string().trim().min(1).max(120)).min(2).max(4),
     correct_answer: z.string().trim().min(1).max(120),
     target_pos: z.enum(parts),
+    variant_id: z.string().optional(),
     explanation_vi: z.string().trim().min(25).max(1800),
     translation_vi: z.string().trim().min(10).max(1000),
   })
@@ -47,6 +53,7 @@ export const contextTaskSchema = z
     correct_answer: z.string().min(1).max(120),
     options: z.array(z.string().min(1).max(120)).min(2).max(4),
     difficulty: z.enum(levels),
+    variant_id: z.string().optional(),
   })
   .strict();
 export type ContextTask = z.infer<typeof contextTaskSchema>;
@@ -55,7 +62,45 @@ export const contextRequestSchema = z
     tasks: z.array(contextTaskSchema).min(1).max(5),
     avoid: z.array(z.string().max(700)).max(50),
   })
-  .strict();
+  .strict()
+  .superRefine((request, ctx) => {
+    request.tasks.forEach((task, i) => {
+      try {
+        assertApprovedTask(task);
+      } catch (e) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["tasks", i],
+          message: e instanceof Error ? e.message : "Ngoài phạm vi MVP.",
+        });
+      }
+    });
+  });
+export function assertApprovedTask(task: ContextTask) {
+  const approved = approvedFamily(task.family);
+  const variant = approvedVariants(task.family).find(
+    (v) => v.id === task.variant_id,
+  );
+  if (
+    !approved ||
+    !["B1", "B2"].includes(task.difficulty) ||
+    !variant ||
+    variant.part !== task.target_pos ||
+    !variant.accepted.some(
+      (a) => normalize(a) === normalize(task.correct_answer),
+    ) ||
+    (task.difficulty === "B1" && variant.cefr !== "B1") ||
+    parts.some((p) =>
+      task.family.data[p].some((w) => !isApprovedAnswer(task.family, p, w)),
+    ) ||
+    task.options.some(
+      (word) => !parts.some((p) => isApprovedAnswer(task.family, p, word)),
+    )
+  )
+    throw Error(
+      "Chỉ dùng biến thể B1–B2 đã duyệt và đúng nghĩa; không dùng từ nâng cao hoặc chưa xác minh.",
+    );
+}
 export function fingerprint(family: Family) {
   return JSON.stringify([
     normalize(family.data.meaning_vi),
@@ -80,23 +125,33 @@ export function contextChoices(family: Family) {
 export function eligibleContextFamilies(
   families: Family[],
   target: ContextSettings["target"],
+  difficulty: ContextSettings["difficulty"] = "B2",
 ) {
-  return families.filter((f) => {
-    const choices = contextChoices(f);
-    return (
-      choices.length >= 2 &&
-      (target === "all" || choices.some((c) => c.part === target))
-    );
-  });
+  return families
+    .flatMap((f) => {
+      const approved = approvedFamily(f, difficulty === "B1" ? "B1" : "B2");
+      return approved ? [approved] : [];
+    })
+    .filter((f) => {
+      const choices = contextChoices(f);
+      return (
+        choices.length >= 2 &&
+        (target === "all" || choices.some((c) => c.part === target))
+      );
+    });
 }
 export function planContext(
   families: Family[],
   settings: ContextSettings,
 ): ContextTask[] {
-  const eligible = shuffle(eligibleContextFamilies(families, settings.target));
+  if (!["B1", "B2", "Mixed"].includes(settings.difficulty))
+    throw Error("MVP chỉ hỗ trợ B1–B2. Lịch sử cũ vẫn được giữ.");
+  const eligible = shuffle(
+    eligibleContextFamilies(families, settings.target, settings.difficulty),
+  );
   if (!eligible.length)
     throw Error(
-      "Không có họ từ đủ ít nhất hai từ loại phân biệt cho lựa chọn này.",
+      "Không có họ từ với ít nhất hai từ loại B1–B2 đã duyệt cho lựa chọn này.",
     );
   const familyCounts = new Map<string, number>(),
     posCounts = new Map<Part, number>();
@@ -130,7 +185,7 @@ export function planContext(
         ),
         difficulty:
           settings.difficulty === "Mixed"
-            ? levels[index % levels.length]
+            ? (["B1", "B2"] as const)[index % 2]
             : settings.difficulty,
       };
     },
@@ -181,6 +236,25 @@ export function planContext(
       }
     }
   }
+  for (const task of plan) {
+    const variants = approvedVariants(task.family).filter(
+      (v) =>
+        v.part === task.target_pos &&
+        v.accepted.some((a) => normalize(a) === normalize(task.correct_answer)),
+    );
+    const matching = variants.filter(
+      (v) => task.difficulty !== "B1" || v.cefr === "B1",
+    );
+    if (!matching.length) {
+      if (settings.difficulty === "B1")
+        throw Error(
+          "Nguồn đã chọn chưa có đủ dạng B1 cho từ loại này. Chọn B2 hoặc thay nguồn từ.",
+        );
+      task.difficulty = "B2";
+    }
+    task.variant_id = shuffle(matching.length ? matching : variants)[0].id;
+    assertApprovedTask(task);
+  }
   return plan;
 }
 // Verify explicit quoted adjacency claims against the actual gap, rather than
@@ -217,12 +291,15 @@ export function validateContextQuestion(
   task: ContextTask,
   avoid: string[] = [],
   checkExplanation = true,
+  checkScope = true,
 ): ContextQuestion {
+  if (checkScope) assertApprovedTask(task);
   const q = contextQuestionSchema.parse(raw);
   const choices = contextChoices(task.family);
   const optionKeys = q.options.map(normalize);
   const blanks = q.sentence.match(/_{2,}/g) ?? [];
   if (
+    (checkScope && q.variant_id !== task.variant_id) ||
     q.word_family_id !== task.family.id ||
     q.target_pos !== task.target_pos ||
     normalize(q.correct_answer) !== normalize(task.correct_answer) ||
@@ -254,7 +331,7 @@ export function validateContextQuestion(
 export const cachedContextSchema = z
   .object({
     id: z.string(),
-    revision: z.literal(contextRevision),
+    revision: z.number().int().min(1).max(contextRevision),
     family: familySchema,
     difficulty: z.enum(levels),
     question: contextQuestionSchema,
@@ -271,8 +348,10 @@ export const cachedContextSchema = z
           target_pos: item.question.target_pos,
           correct_answer: item.question.correct_answer,
           options: item.question.options,
+          variant_id: item.question.variant_id,
         },
         [],
+        false,
         false,
       );
     } catch {
@@ -344,7 +423,9 @@ export function contextSummary(run: ContextRun) {
   };
 }
 export function contextIncorrectIds(runs: ContextRun[], families: Family[]) {
-  const current = new Map(families.map((f) => [f.id, fingerprint(f)]));
+  const current = new Map(
+    families.map((f) => [f.id, fingerprint(approvedFamily(f) ?? f)]),
+  );
   const latest = new Map<string, { id: string; wrong: boolean; at: number }>();
   for (const run of runs)
     for (const q of run.questions) {
