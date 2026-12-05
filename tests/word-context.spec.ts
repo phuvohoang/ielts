@@ -316,9 +316,7 @@ test("context selected-only generation, no early keys, keyboard grading, resume,
     })
     .click();
   await expect(
-    page.getByLabel("Noun · độ chính xác", {
-      exact: true,
-    }),
+    page.getByRole("textbox", { name: /^Noun/ }).first(),
   ).toBeVisible();
   await expect(
     page.getByLabel("Verb", {

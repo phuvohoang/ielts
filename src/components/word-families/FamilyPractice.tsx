@@ -311,10 +311,10 @@ export function FamilyPractice({
             </VStack>
           </HStack>
           <Text as="p">
-            {available.length} word families phù hợp. Chỉ chọn từ trong thư viện
-            của bạn và bộ đã duyệt B1–B2; không dùng AI. Mỗi nghĩa có ô riêng,
-            tối đa 3 biến thể mỗi từ loại. Ưu tiên Noun và Adjective; không tự
-            tạo dạng còn thiếu.
+            {available.length} word families phù hợp. Chỉ dùng dạng từ trong thư
+            viện của bạn; không dùng AI. Giữ các từ loại đã nhập. Khi có nhiều
+            nghĩa đã xác định, mỗi nghĩa có ô riêng kèm tiếng Việt; các dạng còn
+            lại giữ ô trả lời thông thường. Không tự tạo dạng còn thiếu.
           </Text>
           <HStack className="flex" gap={2}>
             <Button
@@ -338,10 +338,10 @@ export function FamilyPractice({
             <Text as="p">
               {pool === "selected"
                 ? selectedTotal
-                  ? "Các từ đã chọn chưa có biến thể B1–B2 được duyệt. Dữ liệu vẫn được giữ trong thư viện."
+                  ? "Các từ đã chọn chưa có dạng từ để luyện."
                   : "Chưa chọn word family nào. Vào Word Library và chọn từ để bắt đầu luyện."
                 : families.length && !allCount
-                  ? "Thư viện chưa có biến thể được duyệt B1–B2. Có thể nhập bộ 100 họ từ ở Word Library."
+                  ? "Thư viện chưa có dạng từ để luyện."
                   : families.length
                     ? "Chưa có từ phù hợp với bộ lọc này. Chọn tất cả từ hoặc nhập thêm dữ liệu."
                     : "Thư viện trống. Nhập từ trước khi luyện."}
@@ -389,11 +389,11 @@ export function FamilyPractice({
                     <UIHeading level={4}>{labels[part]}</UIHeading>
                     {slots.map((slot) => (
                       <Text as="p" key={slot.id}>
-                        {slot.meaning_vi}:{" "}
+                        {slot.meaning_vi ? `${slot.meaning_vi}: ` : ""}
                         <Text lang="en" type="inherit">
                           {slot.accepted.join(" / ")}
                         </Text>{" "}
-                        · {slot.cefr}
+                        {slot.cefr ? ` · ${slot.cefr}` : ""}
                       </Text>
                     ))}
                   </VStack>

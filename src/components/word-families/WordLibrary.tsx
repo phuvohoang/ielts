@@ -316,10 +316,10 @@ export function WordLibrary({
         description={`${families.length} word families · ${families.filter((f) => approvedVariants(f).length).length} mục có biến thể được duyệt B1–B2 · Dữ liệu lưu trên thiết bị này và có trong Sao lưu & cài đặt.`}
       >
         <Text as="p">
-          MVP IELTS 6.5: chỉ luyện biến thể B1–B2 đã duyệt, 1–3 nghĩa mỗi từ
-          loại. Từ nâng cao hoặc chưa xác minh vẫn được lưu, nhưng không đưa vào
-          phiên mới. Bộ khởi đầu gồm 100 họ từ thực dụng; không tự thêm vào thư
-          viện.
+          Bộ gợi ý và bài ngữ cảnh AI giới hạn B1–B2. Bài Recall giữ các dạng từ
+          bạn đã nhập, không ẩn Adjective hoặc Adverb đang có. Chỉ tách thêm ô
+          khi đã xác định các nghĩa khác nhau. Bộ 100 họ từ không tự thêm vào
+          thư viện.
         </Text>
         <Text as="p">
           <a href={vocabularySource.url} target="_blank" rel="noreferrer">

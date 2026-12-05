@@ -319,7 +319,7 @@ it("uses the verb as a clue without scoring it, while preserving completed legac
   expect(resumed.questions[0].answers.verb).toBe("wrong");
   expect(summarize(resumed).total).toBe(3);
 });
-it("keeps unreviewed verb-only entries in the library but excludes them from new practice pools", async () => {
+it("keeps imported verb forms available in local Recall", async () => {
   const only = await saveFamily({
     meaning_vi: "Chỉ có động từ",
     noun: [],
@@ -327,7 +327,7 @@ it("keeps unreviewed verb-only entries in the library but excludes them from new
     adverb: [],
     verb: ["exist"],
   });
-  expect(practiceFamilies([only], "all", [], new Set())).toEqual([]);
-  expect(() => createMvpRun([only], 10, "all")).toThrow();
+  expect(practiceFamilies([only], "all", [], new Set())).toEqual([only]);
+  expect(() => createMvpRun([only], 10, "all")).not.toThrow();
   expect(await db.wordFamilies.count()).toBe(1);
 });

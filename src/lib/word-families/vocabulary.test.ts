@@ -82,16 +82,16 @@ it("contains 100 practical roots with sourced B1/B2 approval per spelling, uniqu
     }
   }
 });
-it("keeps unknown and advanced forms stored but never adds them to new questions or accepted answers", async () => {
+it("preserves imported Recall forms without approving them for AI or inventing CEFR levels", async () => {
   const f = family("annoy");
   f.data.adjective.push("annoysome");
   f.data.adverb.push("annoyingly");
   const saved = await saveFamily(f.data);
   const run = createRun([saved], 10, "all");
-  expect(run.questions[0].slots!.flatMap((s) => s.accepted)).not.toContain(
+  expect(run.questions[0].slots!.flatMap((s) => s.accepted)).toContain(
     "annoysome",
   );
-  expect(run.questions[0].slots!.flatMap((s) => s.accepted)).not.toContain(
+  expect(run.questions[0].slots!.flatMap((s) => s.accepted)).toContain(
     "annoyingly",
   );
   expect((await db.wordFamilies.get(saved.id))?.data).toEqual(f.data);
@@ -124,7 +124,7 @@ it("keeps unknown and advanced forms stored but never adds them to new questions
       10,
       "all",
     ),
-  ).toThrow();
+  ).not.toThrow();
 });
 it("grades each semantic field independently in all four classes, including two verb and two adverb meanings", () => {
   const run = createRun([family("direct")], 10, "all");
@@ -314,7 +314,7 @@ it("keeps distinct related nouns and different verb derivatives in separate sema
   }
 });
 
-it("excludes obsolete advanced POS weaknesses from the available incorrect pool while retaining approved Verb weaknesses", () => {
+it("retains imported word-class weaknesses for local Recall", () => {
   const f = family("analyse");
   f.data.noun = ["analysis"];
   expect(
@@ -322,11 +322,46 @@ it("excludes obsolete advanced POS weaknesses from the available incorrect pool 
       [f],
       [{ familyId: f.id, incorrect: ["noun"], updatedAt: 1 }],
     ).size,
-  ).toBe(0);
+  ).toBe(1);
   expect(
     practiceIncorrectIds(
       [f],
       [{ familyId: f.id, incorrect: ["verb"], updatedAt: 1 }],
     ).has(f.id),
   ).toBe(true);
+});
+
+it("splits organization/organizer while retaining imported adjective/adverb inputs and repairing only unchecked drafts", async () => {
+  const f = await saveFamily({
+    meaning_vi: "Sự tổ chức",
+    noun: ["organization", "organizer"],
+    adjective: ["organized"],
+    adverb: ["organizationally"],
+    verb: ["organize"],
+  });
+  const run = createRun([f], 10, "all"),
+    q = run.questions[0];
+  expect(
+    q.slots!.filter((s) => s.part === "noun").map((s) => s.meaning_vi),
+  ).toEqual(["cách tổ chức", "người tổ chức"]);
+  expect(q.slots!.find((s) => s.part === "adjective")).toMatchObject({
+    id: "library-adjective",
+    accepted: ["organized"],
+    meaning_vi: "",
+  });
+  expect(q.slots!.find((s) => s.part === "adjective")?.cefr).toBeUndefined();
+  expect(q.slots!.find((s) => s.part === "adverb")?.accepted).toEqual([
+    "organizationally",
+  ]);
+  q.slots = q.slots!.filter((s) => s.part === "noun");
+  q.variantAnswers = { "organize-n-1": "my original answer" };
+  await saveRun(run);
+  const resumed = await loadRun(run.id);
+  expect(resumed.questions[0].slots!.some((s) => s.part === "adjective")).toBe(
+    true,
+  );
+  expect(resumed.questions[0].variantAnswers).toEqual(q.variantAnswers);
+  q.checked = true;
+  await saveRun(run);
+  expect((await loadRun(run.id)).questions[0].slots).toEqual(q.slots);
 });
