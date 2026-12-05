@@ -1,0 +1,5731 @@
+{
+  "revision": 1,
+  "scope": "practical-b2-v1",
+  "source": {
+    "name": "British Council Word Family Framework",
+    "url": "https://494f9c0dda672f79b2ee-6b9e395a7343d6a0b8b7ac609388ce35.ssl.cf1.rackcdn.com/wff/index.html",
+    "sha256": "4c0744e41c7ceca198a4cfa043b7d2657bae2cee243159f053a9156ac8bffba7"
+  },
+  "policy": "A1/A2 foundations plus B1/B2; exclude C1/C2, X, unknown levels and unnecessary derivatives. Original Vietnamese prompts, exact imported spellings only. At most two meaning inputs per class and six per family. Same-meaning spelling variants share an input. Source levels are per spelling and word class; a related root never approves a derivative.",
+  "families": [
+    {
+      "meaning_vi": "Sự đáng tin cậy / dựa vào",
+      "variants": [
+        {
+          "id": "scope-adjective-reliable",
+          "part": "adjective",
+          "meaning_vi": "đáng tin cậy",
+          "accepted": [
+            "reliable"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "reliable",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "rely",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-rely",
+          "part": "verb",
+          "meaning_vi": "dựa vào / tin cậy vào",
+          "accepted": [
+            "rely"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "rely",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "rely",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "v",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự từ chối",
+      "variants": [
+        {
+          "id": "scope-noun-refusal",
+          "part": "noun",
+          "meaning_vi": "sự từ chối",
+          "accepted": [
+            "refusal"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "refusal",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "refuse1",
+              "headword_description": "say no",
+              "source_sense": "",
+              "source_pos": "nCU"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-refuse",
+          "part": "verb",
+          "meaning_vi": "từ chối",
+          "accepted": [
+            "refuse"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "refuse",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "refuse1",
+              "headword_description": "say no",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự khác biệt / khác nhau",
+      "variants": [
+        {
+          "id": "scope-noun-difference",
+          "part": "noun",
+          "meaning_vi": "sự khác biệt",
+          "accepted": [
+            "difference"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "difference",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "differ / different / differentiate",
+              "headword_description": "",
+              "source_sense": "opp. similarity",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-different",
+          "part": "adjective",
+          "meaning_vi": "khác nhau",
+          "accepted": [
+            "different"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "different",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "differ / different / differentiate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-differently",
+          "part": "adverb",
+          "meaning_vi": "theo cách khác",
+          "accepted": [
+            "differently"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "differently",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "differ / different / differentiate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-differ",
+          "part": "verb",
+          "meaning_vi": "khác với",
+          "accepted": [
+            "differ"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "differ",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "differ / different / differentiate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vI"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự kiên nhẫn",
+      "variants": [
+        {
+          "id": "scope-noun-patience",
+          "part": "noun",
+          "meaning_vi": "sự kiên nhẫn",
+          "accepted": [
+            "patience"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "patience",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "patience / patient1",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-patient",
+          "part": "adjective",
+          "meaning_vi": "kiên nhẫn",
+          "accepted": [
+            "patient"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "patient",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "patience / patient1",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự nhận diện",
+      "variants": [
+        {
+          "id": "scope-noun-identification",
+          "part": "noun",
+          "meaning_vi": "sự nhận diện",
+          "accepted": [
+            "identification"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "identification",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "identity",
+              "headword_description": "",
+              "source_sense": "act of identifying",
+              "source_pos": "nC"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-identify",
+          "part": "verb",
+          "meaning_vi": "nhận diện / xác định danh tính",
+          "accepted": [
+            "identify"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "identify",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "identity",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự giảm sút",
+      "variants": [
+        {
+          "id": "scope-noun-decline",
+          "part": "noun",
+          "meaning_vi": "sự giảm sút",
+          "accepted": [
+            "decline"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "decline",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "decline1",
+              "headword_description": "reduce",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-decline",
+          "part": "verb",
+          "meaning_vi": "giảm sút",
+          "accepted": [
+            "decline"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "decline",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "decline1",
+              "headword_description": "reduce",
+              "source_sense": "",
+              "source_pos": "vI",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Hiệu suất / hiệu quả sử dụng nguồn lực",
+      "variants": [
+        {
+          "id": "scope-noun-efficiency",
+          "part": "noun",
+          "meaning_vi": "hiệu suất sử dụng nguồn lực",
+          "accepted": [
+            "efficiency"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "efficiency",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "efficient",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-efficient",
+          "part": "adjective",
+          "meaning_vi": "hiệu quả trong sử dụng nguồn lực",
+          "accepted": [
+            "efficient"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "efficient",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "efficient",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự tăng trưởng",
+      "variants": [
+        {
+          "id": "scope-noun-growth",
+          "part": "noun",
+          "meaning_vi": "sự tăng trưởng",
+          "accepted": [
+            "growth"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "growth",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "grow",
+              "headword_description": "",
+              "source_sense": "becoming bigger, taller, etc",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-growing",
+          "part": "adjective",
+          "meaning_vi": "đang tăng trưởng",
+          "accepted": [
+            "growing"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "growing",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "grow",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-grow",
+          "part": "verb",
+          "meaning_vi": "tăng trưởng / lớn lên",
+          "accepted": [
+            "grow"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "grow",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "grow",
+              "headword_description": "",
+              "source_sense": "become bigger, taller, etc",
+              "source_pos": "vI",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự giải thích",
+      "variants": [
+        {
+          "id": "scope-noun-explanation",
+          "part": "noun",
+          "meaning_vi": "lời giải thích",
+          "accepted": [
+            "explanation"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "explanation",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "explain / explanation",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-explain",
+          "part": "verb",
+          "meaning_vi": "giải thích",
+          "accepted": [
+            "explain"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "explain",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "explain / explanation",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự chịu trách nhiệm",
+      "variants": [
+        {
+          "id": "scope-noun-responsibility",
+          "part": "noun",
+          "meaning_vi": "trách nhiệm",
+          "accepted": [
+            "responsibility"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "responsibility",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "responsible1",
+              "headword_description": "have authority for",
+              "source_sense": "authority",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-responsible",
+          "part": "adjective",
+          "meaning_vi": "có trách nhiệm",
+          "accepted": [
+            "responsible"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "responsible",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "responsible1",
+              "headword_description": "have authority for",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự đánh giá / thẩm định",
+      "variants": [
+        {
+          "id": "scope-noun-assessment",
+          "part": "noun",
+          "meaning_vi": "sự đánh giá / thẩm định",
+          "accepted": [
+            "assessment"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "assessment",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "assess",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-assess",
+          "part": "verb",
+          "meaning_vi": "đánh giá / thẩm định",
+          "accepted": [
+            "assess"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "assess",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "assess",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự ổn định",
+      "variants": [
+        {
+          "id": "scope-noun-stability",
+          "part": "noun",
+          "meaning_vi": "tình trạng ổn định",
+          "accepted": [
+            "stability"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "stability",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "stable1",
+              "headword_description": "unchanging",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-stable",
+          "part": "adjective",
+          "meaning_vi": "ổn định",
+          "accepted": [
+            "stable"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "stable",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "stable1",
+              "headword_description": "unchanging",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-stabilise",
+          "part": "verb",
+          "meaning_vi": "làm ổn định",
+          "accepted": [
+            "stabilise",
+            "stabilize"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "stabilise",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "stable1",
+              "headword_description": "unchanging",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "spelling_alias_of": "stabilize"
+            },
+            {
+              "answer": "stabilize",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "stable1",
+              "headword_description": "unchanging",
+              "source_sense": "",
+              "source_pos": "vIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự tổ chức",
+      "variants": [
+        {
+          "id": "scope-noun-organisation",
+          "part": "noun",
+          "meaning_vi": "sự tổ chức",
+          "accepted": [
+            "organisation",
+            "organization"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "organisation",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "organize / organization1",
+              "headword_description": "arrange / arrangement",
+              "source_sense": "arrangement, system",
+              "source_pos": "nCU",
+              "spelling_alias_of": "organization",
+              "oxford3000_cefr": "A2"
+            },
+            {
+              "answer": "organization",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "organize / organization1",
+              "headword_description": "arrange / arrangement",
+              "source_sense": "arrangement, system",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-organiser",
+          "part": "noun",
+          "meaning_vi": "người tổ chức",
+          "accepted": [
+            "organiser",
+            "organizer"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "organiser",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "organize / organization1",
+              "headword_description": "arrange / arrangement",
+              "source_sense": "",
+              "source_pos": "nC",
+              "spelling_alias_of": "organizer",
+              "oxford3000_cefr": "B1"
+            },
+            {
+              "answer": "organizer",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "organize / organization1",
+              "headword_description": "arrange / arrangement",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-organise",
+          "part": "verb",
+          "meaning_vi": "tổ chức",
+          "accepted": [
+            "organise",
+            "organize"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "organise",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "organize / organization1",
+              "headword_description": "arrange / arrangement",
+              "source_sense": "arrange",
+              "source_pos": "vT",
+              "spelling_alias_of": "organize",
+              "oxford3000_cefr": "A2"
+            },
+            {
+              "answer": "organize",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "organize / organization1",
+              "headword_description": "arrange / arrangement",
+              "source_sense": "arrange",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-organised",
+          "part": "adjective",
+          "meaning_vi": "có tổ chức / ngăn nắp",
+          "accepted": [
+            "organised",
+            "organized"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "organised",
+              "source": "cambridge",
+              "cefr": "B2",
+              "url": "https://dictionary.cambridge.org/us/dictionary/english/organized?dictionary_id=5",
+              "oxford3000_cefr": "B1"
+            },
+            {
+              "answer": "organized",
+              "source": "cambridge",
+              "cefr": "B2",
+              "url": "https://dictionary.cambridge.org/us/dictionary/english/organized",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự hoàn thành",
+      "variants": [
+        {
+          "id": "scope-adjective-complete",
+          "part": "adjective",
+          "meaning_vi": "hoàn tất / đầy đủ",
+          "accepted": [
+            "complete"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "complete",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "complete1",
+              "headword_description": "finished",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-completely",
+          "part": "adverb",
+          "meaning_vi": "hoàn toàn",
+          "accepted": [
+            "completely"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "completely",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "complete2",
+              "headword_description": "very great, total",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-complete",
+          "part": "verb",
+          "meaning_vi": "hoàn thành",
+          "accepted": [
+            "complete"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "complete",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "complete1",
+              "headword_description": "finished",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự ngạc nhiên",
+      "variants": [
+        {
+          "id": "scope-noun-surprise",
+          "part": "noun",
+          "meaning_vi": "sự ngạc nhiên",
+          "accepted": [
+            "surprise"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "surprise",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "surprise",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-surprised",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy ngạc nhiên",
+          "accepted": [
+            "surprised"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "surprised",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "surprise",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-surprising",
+          "part": "adjective",
+          "meaning_vi": "gây ngạc nhiên",
+          "accepted": [
+            "surprising"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "surprising",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "surprise",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-surprisingly",
+          "part": "adverb",
+          "meaning_vi": "một cách đáng ngạc nhiên",
+          "accepted": [
+            "surprisingly"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "surprisingly",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "surprise",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adv"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-surprise",
+          "part": "verb",
+          "meaning_vi": "làm ngạc nhiên",
+          "accepted": [
+            "surprise"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "surprise",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "surprise",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự gia tăng",
+      "variants": [
+        {
+          "id": "scope-noun-increase",
+          "part": "noun",
+          "meaning_vi": "sự gia tăng",
+          "accepted": [
+            "increase"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "increase",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "increase",
+              "headword_description": "see also @ decrease",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-increasing",
+          "part": "adjective",
+          "meaning_vi": "đang gia tăng",
+          "accepted": [
+            "increasing"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "increasing",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "increase",
+              "headword_description": "see also @ decrease",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-increasingly",
+          "part": "adverb",
+          "meaning_vi": "ngày càng",
+          "accepted": [
+            "increasingly"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "increasingly",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "increase",
+              "headword_description": "see also @ decrease",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-increase",
+          "part": "verb",
+          "meaning_vi": "gia tăng",
+          "accepted": [
+            "increase"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "increase",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "increase",
+              "headword_description": "see also @ decrease",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự quản lý",
+      "variants": [
+        {
+          "id": "scope-noun-management",
+          "part": "noun",
+          "meaning_vi": "việc quản lý",
+          "accepted": [
+            "management"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "management",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "manage2",
+              "headword_description": "organize, control",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-manager",
+          "part": "noun",
+          "meaning_vi": "người quản lý",
+          "accepted": [
+            "manager"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "manager",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "manage2",
+              "headword_description": "organize, control",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-manage",
+          "part": "verb",
+          "meaning_vi": "quản lý",
+          "accepted": [
+            "manage"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "manage",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "manage2",
+              "headword_description": "organize, control",
+              "source_sense": "organize, control",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự cẩn thận / quan tâm",
+      "variants": [
+        {
+          "id": "scope-noun-care",
+          "part": "noun",
+          "meaning_vi": "sự quan tâm / chăm sóc",
+          "accepted": [
+            "care"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "care",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "care1",
+              "headword_description": "look after",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-carer",
+          "part": "noun",
+          "meaning_vi": "người chăm sóc",
+          "accepted": [
+            "carer"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "carer",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "care1",
+              "headword_description": "look after",
+              "source_sense": "",
+              "source_pos": "nC"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-careful",
+          "part": "adjective",
+          "meaning_vi": "cẩn thận",
+          "accepted": [
+            "careful"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "careful",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "care1",
+              "headword_description": "look after",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-carefully",
+          "part": "adverb",
+          "meaning_vi": "một cách cẩn thận",
+          "accepted": [
+            "carefully"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "carefully",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "care2",
+              "headword_description": "attention",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-care",
+          "part": "verb",
+          "meaning_vi": "quan tâm / chăm sóc",
+          "accepted": [
+            "care"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "care",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "care1",
+              "headword_description": "look after",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự tự tin",
+      "variants": [
+        {
+          "id": "scope-noun-confidence",
+          "part": "noun",
+          "meaning_vi": "sự tự tin",
+          "accepted": [
+            "confidence"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "confidence",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "confidence2",
+              "headword_description": "certainty, etc",
+              "source_sense": "certainty",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-confident",
+          "part": "adjective",
+          "meaning_vi": "tự tin",
+          "accepted": [
+            "confident",
+            "self-confident"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "confident",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "confidence2",
+              "headword_description": "certainty, etc",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            },
+            {
+              "answer": "self-confident",
+              "source": "cambridge",
+              "cefr": "B2",
+              "url": "https://dictionary.cambridge.org/dictionary/english/self-confident"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-confidently",
+          "part": "adverb",
+          "meaning_vi": "một cách tự tin",
+          "accepted": [
+            "confidently"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "confidently",
+              "source": "cambridge",
+              "cefr": "B2",
+              "url": "https://dictionary.cambridge.org/dictionary/english/confidently?topic=confidence-and-self-assurance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự ô nhiễm",
+      "variants": [
+        {
+          "id": "scope-noun-pollution",
+          "part": "noun",
+          "meaning_vi": "sự ô nhiễm",
+          "accepted": [
+            "pollution"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "pollution",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "pollute",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự thuận tiện",
+      "variants": [
+        {
+          "id": "scope-adjective-convenient",
+          "part": "adjective",
+          "meaning_vi": "thuận tiện",
+          "accepted": [
+            "convenient"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "convenient",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "convenience",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự đánh giá",
+      "variants": []
+    },
+    {
+      "meaning_vi": "Sự nguy hiểm",
+      "variants": [
+        {
+          "id": "scope-noun-danger",
+          "part": "noun",
+          "meaning_vi": "sự nguy hiểm",
+          "accepted": [
+            "danger"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "danger",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "danger",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-dangerous",
+          "part": "adjective",
+          "meaning_vi": "nguy hiểm",
+          "accepted": [
+            "dangerous"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "dangerous",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "danger",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự giao tiếp",
+      "variants": [
+        {
+          "id": "scope-noun-communication",
+          "part": "noun",
+          "meaning_vi": "sự giao tiếp / truyền đạt",
+          "accepted": [
+            "communication"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "communication",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "communicate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-communicate",
+          "part": "verb",
+          "meaning_vi": "giao tiếp / truyền đạt",
+          "accepted": [
+            "communicate"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "communicate",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "communicate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự di cư",
+      "variants": []
+    },
+    {
+      "meaning_vi": "Sự đóng góp",
+      "variants": [
+        {
+          "id": "scope-noun-contribution",
+          "part": "noun",
+          "meaning_vi": "sự đóng góp",
+          "accepted": [
+            "contribution"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "contribution",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "contribute",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-contribute",
+          "part": "verb",
+          "meaning_vi": "đóng góp",
+          "accepted": [
+            "contribute"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "contribute",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "contribute",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự đầu tư",
+      "variants": [
+        {
+          "id": "scope-noun-investment",
+          "part": "noun",
+          "meaning_vi": "khoản / hoạt động đầu tư",
+          "accepted": [
+            "investment"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "investment",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "invest",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-investor",
+          "part": "noun",
+          "meaning_vi": "nhà đầu tư",
+          "accepted": [
+            "investor"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "investor",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "invest",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-invest",
+          "part": "verb",
+          "meaning_vi": "đầu tư",
+          "accepted": [
+            "invest"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "invest",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "invest",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự cạnh tranh",
+      "variants": [
+        {
+          "id": "scope-noun-competition",
+          "part": "noun",
+          "meaning_vi": "sự cạnh tranh / cuộc thi",
+          "accepted": [
+            "competition"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "competition",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "compete / competition",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-competitor",
+          "part": "noun",
+          "meaning_vi": "đối thủ / người dự thi",
+          "accepted": [
+            "competitor"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "competitor",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "compete / competition",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-competitive",
+          "part": "adjective",
+          "meaning_vi": "có tính cạnh tranh",
+          "accepted": [
+            "competitive"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "competitive",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "compete / competition",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-compete",
+          "part": "verb",
+          "meaning_vi": "cạnh tranh",
+          "accepted": [
+            "compete"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "compete",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "compete / competition",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vI",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự lo lắng",
+      "variants": [
+        {
+          "id": "scope-noun-anxiety",
+          "part": "noun",
+          "meaning_vi": "sự lo lắng",
+          "accepted": [
+            "anxiety"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "anxiety",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "anxiety / anxious",
+              "headword_description": "",
+              "source_sense": "worry",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-anxious",
+          "part": "adjective",
+          "meaning_vi": "lo lắng",
+          "accepted": [
+            "anxious"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "anxious",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "anxiety / anxious",
+              "headword_description": "",
+              "source_sense": "worried",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự an toàn",
+      "variants": [
+        {
+          "id": "scope-noun-safety",
+          "part": "noun",
+          "meaning_vi": "sự an toàn",
+          "accepted": [
+            "safety"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "safety",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "safe1",
+              "headword_description": "opp. dangerous",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-safe",
+          "part": "adjective",
+          "meaning_vi": "an toàn",
+          "accepted": [
+            "safe"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "safe",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "safe1",
+              "headword_description": "opp. dangerous",
+              "source_sense": "not dangerous",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-safely",
+          "part": "adverb",
+          "meaning_vi": "một cách an toàn",
+          "accepted": [
+            "safely"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "safely",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "safe1",
+              "headword_description": "opp. dangerous",
+              "source_sense": "",
+              "source_pos": "adv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự cải thiện",
+      "variants": [
+        {
+          "id": "scope-noun-improvement",
+          "part": "noun",
+          "meaning_vi": "sự cải thiện",
+          "accepted": [
+            "improvement"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "improvement",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "improve",
+              "headword_description": "",
+              "source_sense": "sth improved",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-improved",
+          "part": "adjective",
+          "meaning_vi": "đã được cải thiện",
+          "accepted": [
+            "improved"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "improved",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "improve",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-improve",
+          "part": "verb",
+          "meaning_vi": "cải thiện",
+          "accepted": [
+            "improve"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "improve",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "improve",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự đồng ý",
+      "variants": [
+        {
+          "id": "scope-noun-agreement",
+          "part": "noun",
+          "meaning_vi": "sự đồng ý / thỏa thuận",
+          "accepted": [
+            "agreement"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "agreement",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "agree",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-agree",
+          "part": "verb",
+          "meaning_vi": "đồng ý",
+          "accepted": [
+            "agree"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "agree",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "agree",
+              "headword_description": "",
+              "source_sense": "share opinion",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự độc lập",
+      "variants": [
+        {
+          "id": "scope-adjective-independent",
+          "part": "adjective",
+          "meaning_vi": "độc lập",
+          "accepted": [
+            "independent"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "independent",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "depend / depend on / upon",
+              "headword_description": "",
+              "source_sense": "not dependent",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự bối rối",
+      "variants": [
+        {
+          "id": "scope-noun-confusion",
+          "part": "noun",
+          "meaning_vi": "sự bối rối / nhầm lẫn",
+          "accepted": [
+            "confusion"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "confusion",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "confuse",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-confused",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy bối rối",
+          "accepted": [
+            "confused"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "confused",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "confuse",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-confusing",
+          "part": "adjective",
+          "meaning_vi": "gây bối rối",
+          "accepted": [
+            "confusing"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "confusing",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "confuse",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-confuse",
+          "part": "verb",
+          "meaning_vi": "làm bối rối",
+          "accepted": [
+            "confuse"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "confuse",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "confuse",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự khám phá",
+      "variants": [
+        {
+          "id": "scope-noun-discovery",
+          "part": "noun",
+          "meaning_vi": "sự khám phá / phát hiện",
+          "accepted": [
+            "discovery"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "discovery",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "discover",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-discover",
+          "part": "verb",
+          "meaning_vi": "khám phá",
+          "accepted": [
+            "discover"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "discover",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "discover",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự thực hiện / hiệu suất thực hiện",
+      "variants": [
+        {
+          "id": "scope-noun-performance",
+          "part": "noun",
+          "meaning_vi": "sự thực hiện / hiệu suất",
+          "accepted": [
+            "performance"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "performance",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "perform1",
+              "headword_description": "carry out action",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-performer",
+          "part": "noun",
+          "meaning_vi": "người biểu diễn / thực hiện",
+          "accepted": [
+            "performer"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "performer",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "perform2",
+              "headword_description": "entertain",
+              "source_sense": "",
+              "source_pos": "nC"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-perform",
+          "part": "verb",
+          "meaning_vi": "thực hiện / biểu diễn",
+          "accepted": [
+            "perform"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "perform",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "perform1",
+              "headword_description": "carry out action",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự chính xác",
+      "variants": [
+        {
+          "id": "scope-noun-accuracy",
+          "part": "noun",
+          "meaning_vi": "độ chính xác",
+          "accepted": [
+            "accuracy"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "accuracy",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "accurate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-accurate",
+          "part": "adjective",
+          "meaning_vi": "chính xác",
+          "accepted": [
+            "accurate"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "accurate",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "accurate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-accurately",
+          "part": "adverb",
+          "meaning_vi": "một cách chính xác",
+          "accepted": [
+            "accurately"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "accurately",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "accurate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adv"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự an ninh / bảo đảm",
+      "variants": [
+        {
+          "id": "scope-noun-security",
+          "part": "noun",
+          "meaning_vi": "sự an toàn / bảo vệ",
+          "accepted": [
+            "security"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "security",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "secure1",
+              "headword_description": "not loose",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-secure",
+          "part": "adjective",
+          "meaning_vi": "chắc chắn / không bị lỏng",
+          "accepted": [
+            "secure"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "secure",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "secure1",
+              "headword_description": "not loose",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-secure",
+          "part": "verb",
+          "meaning_vi": "giữ / cố định chắc chắn",
+          "accepted": [
+            "secure"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "secure",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "secure1",
+              "headword_description": "not loose",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự chấp nhận",
+      "variants": [
+        {
+          "id": "scope-noun-acceptance",
+          "part": "noun",
+          "meaning_vi": "sự chấp nhận",
+          "accepted": [
+            "acceptance"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "acceptance",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "accept1",
+              "headword_description": "receive sth",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-acceptable",
+          "part": "adjective",
+          "meaning_vi": "có thể chấp nhận",
+          "accepted": [
+            "acceptable"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "acceptable",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "accept2",
+              "headword_description": "agree to sth",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-accept",
+          "part": "verb",
+          "meaning_vi": "chấp nhận",
+          "accepted": [
+            "accept"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "accept",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "accept1",
+              "headword_description": "receive sth",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Ý nghĩa / tầm đáng kể",
+      "variants": [
+        {
+          "id": "scope-adjective-significant",
+          "part": "adjective",
+          "meaning_vi": "đáng kể / có ý nghĩa",
+          "accepted": [
+            "significant"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "significant",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "significant",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-significantly",
+          "part": "adverb",
+          "meaning_vi": "một cách đáng kể",
+          "accepted": [
+            "significantly"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "significantly",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "significant",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự phức tạp / làm phức tạp",
+      "variants": [
+        {
+          "id": "scope-adjective-complex",
+          "part": "adjective",
+          "meaning_vi": "phức tạp",
+          "accepted": [
+            "complex"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "complex",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "complex1",
+              "headword_description": "complicated",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự sẵn có",
+      "variants": [
+        {
+          "id": "scope-noun-availability",
+          "part": "noun",
+          "meaning_vi": "tình trạng sẵn có",
+          "accepted": [
+            "availability"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "availability",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "available",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-available",
+          "part": "adjective",
+          "meaning_vi": "sẵn có",
+          "accepted": [
+            "available"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "available",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "available",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự xác nhận",
+      "variants": [
+        {
+          "id": "scope-verb-confirm",
+          "part": "verb",
+          "meaning_vi": "xác nhận",
+          "accepted": [
+            "confirm"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "confirm",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "confirm",
+              "headword_description": "",
+              "source_sense": "agree that sth is true",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự đơn giản / đơn giản hóa",
+      "variants": [
+        {
+          "id": "scope-adjective-simple",
+          "part": "adjective",
+          "meaning_vi": "đơn giản",
+          "accepted": [
+            "simple"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "simple",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "simple",
+              "headword_description": "",
+              "source_sense": "easy to do or understand",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-simply",
+          "part": "adverb",
+          "meaning_vi": "một cách đơn giản",
+          "accepted": [
+            "simply"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "simply",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "simple",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự bình đẳng / làm ngang bằng",
+      "variants": [
+        {
+          "id": "scope-noun-equality",
+          "part": "noun",
+          "meaning_vi": "sự bình đẳng",
+          "accepted": [
+            "equality"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "equality",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "equal",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-equal",
+          "part": "adjective",
+          "meaning_vi": "bằng nhau / bình đẳng",
+          "accepted": [
+            "equal"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "equal",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "equal",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-equally",
+          "part": "adverb",
+          "meaning_vi": "một cách ngang nhau",
+          "accepted": [
+            "equally"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "equally",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "equal",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-equal",
+          "part": "verb",
+          "meaning_vi": "bằng / sánh bằng",
+          "accepted": [
+            "equal"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "equal",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "equal",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự thích nghi",
+      "variants": [
+        {
+          "id": "scope-verb-adapt",
+          "part": "verb",
+          "meaning_vi": "thích nghi / điều chỉnh",
+          "accepted": [
+            "adapt"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "adapt",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "adapt",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự bảo tồn",
+      "variants": [
+        {
+          "id": "scope-noun-conservation",
+          "part": "noun",
+          "meaning_vi": "sự bảo tồn",
+          "accepted": [
+            "conservation"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "conservation",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "conservation",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự động viên / động lực",
+      "variants": [
+        {
+          "id": "scope-noun-motivation",
+          "part": "noun",
+          "meaning_vi": "động lực",
+          "accepted": [
+            "motivation"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "motivation",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "motive",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-motivate",
+          "part": "verb",
+          "meaning_vi": "tạo động lực",
+          "accepted": [
+            "motivate"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "motivate",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "motive",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự phản đối",
+      "variants": [
+        {
+          "id": "scope-noun-opponent",
+          "part": "noun",
+          "meaning_vi": "đối thủ / người phản đối",
+          "accepted": [
+            "opponent"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "opponent",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "oppose / opponent",
+              "headword_description": "",
+              "source_sense": "in argument, etc",
+              "source_pos": "nC",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-opposed",
+          "part": "adjective",
+          "meaning_vi": "phản đối",
+          "accepted": [
+            "opposed"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "opposed",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "oppose / opponent",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-oppose",
+          "part": "verb",
+          "meaning_vi": "phản đối",
+          "accepted": [
+            "oppose"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "oppose",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "oppose / opponent",
+              "headword_description": "",
+              "source_sense": "be against, fight against",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Thành công",
+      "variants": [
+        {
+          "id": "scope-noun-success",
+          "part": "noun",
+          "meaning_vi": "sự thành công",
+          "accepted": [
+            "success"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "success",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "succeed1 / success",
+              "headword_description": "opp. fail / failure",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-successful",
+          "part": "adjective",
+          "meaning_vi": "thành công",
+          "accepted": [
+            "successful"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "successful",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "succeed1 / success",
+              "headword_description": "opp. fail / failure",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-successfully",
+          "part": "adverb",
+          "meaning_vi": "một cách thành công",
+          "accepted": [
+            "successfully"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "successfully",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "succeed1 / success",
+              "headword_description": "opp. fail / failure",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-succeed",
+          "part": "verb",
+          "meaning_vi": "thành công",
+          "accepted": [
+            "succeed"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "succeed",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "succeed1 / success",
+              "headword_description": "opp. fail / failure",
+              "source_sense": "",
+              "source_pos": "vI",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự hỗ trợ",
+      "variants": [
+        {
+          "id": "scope-noun-supporter",
+          "part": "noun",
+          "meaning_vi": "người ủng hộ",
+          "accepted": [
+            "supporter"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "supporter",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "support",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-support",
+          "part": "verb",
+          "meaning_vi": "hỗ trợ",
+          "accepted": [
+            "support"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "support",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "support",
+              "headword_description": "",
+              "source_sense": "agree with opinions or policies",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự rõ ràng / làm rõ",
+      "variants": [
+        {
+          "id": "scope-adjective-clear",
+          "part": "adjective",
+          "meaning_vi": "rõ ràng",
+          "accepted": [
+            "clear"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "clear",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "clear1",
+              "headword_description": "not confused, understandable; see also @ clarify",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-clearly",
+          "part": "adverb",
+          "meaning_vi": "một cách rõ ràng",
+          "accepted": [
+            "clearly"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "clearly",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "clear2",
+              "headword_description": "obvious, without doubt",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-clear",
+          "part": "verb",
+          "meaning_vi": "dọn sạch / làm trống",
+          "accepted": [
+            "clear"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "clear",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "clear3",
+              "headword_description": "empty, without obstacles",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự phụ thuộc",
+      "variants": [
+        {
+          "id": "scope-adjective-dependent",
+          "part": "adjective",
+          "meaning_vi": "phụ thuộc",
+          "accepted": [
+            "dependent"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "dependent",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "depend2 / depend on / upon",
+              "headword_description": "support, rely;  see also @ independent",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-depend",
+          "part": "verb",
+          "meaning_vi": "phụ thuộc vào",
+          "accepted": [
+            "depend"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "depend",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "depend2 / depend on / upon",
+              "headword_description": "support, rely; see also independent",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự phát minh",
+      "variants": [
+        {
+          "id": "scope-verb-invent",
+          "part": "verb",
+          "meaning_vi": "phát minh",
+          "accepted": [
+            "invent"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "invent",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "invent",
+              "headword_description": "",
+              "source_sense": "create, design, etc",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự thoải mái",
+      "variants": [
+        {
+          "id": "scope-noun-comfort",
+          "part": "noun",
+          "meaning_vi": "sự thoải mái",
+          "accepted": [
+            "comfort"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "comfort",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "comfort1",
+              "headword_description": "pleasant feelings, surroundings, etc",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-comfortable",
+          "part": "adjective",
+          "meaning_vi": "thoải mái",
+          "accepted": [
+            "comfortable"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "comfortable",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "comfort1",
+              "headword_description": "pleasant feelings, surroundings, etc",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự dễ dàng",
+      "variants": [
+        {
+          "id": "scope-noun-ease",
+          "part": "noun",
+          "meaning_vi": "sự dễ dàng",
+          "accepted": [
+            "ease"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "ease",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "ease",
+              "headword_description": "see also @ easy",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-easy",
+          "part": "adjective",
+          "meaning_vi": "dễ dàng",
+          "accepted": [
+            "easy"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "easy",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "easy",
+              "headword_description": "see also @ ease",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-easily",
+          "part": "adverb",
+          "meaning_vi": "một cách dễ dàng",
+          "accepted": [
+            "easily"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "easily",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "easy",
+              "headword_description": "see also @ ease",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-ease",
+          "part": "verb",
+          "meaning_vi": "làm dịu / giảm bớt",
+          "accepted": [
+            "ease"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "ease",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "ease",
+              "headword_description": "see also @ easy",
+              "source_sense": "",
+              "source_pos": "vT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự hiệu quả / đạt kết quả mong muốn",
+      "variants": [
+        {
+          "id": "scope-noun-effect",
+          "part": "noun",
+          "meaning_vi": "tác động / kết quả",
+          "accepted": [
+            "effect"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "effect",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "effect",
+              "headword_description": "see also @ affect",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-effective",
+          "part": "adjective",
+          "meaning_vi": "hiệu quả / đạt kết quả",
+          "accepted": [
+            "effective"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "effective",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "effect",
+              "headword_description": "see also @ affect",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-effectively",
+          "part": "adverb",
+          "meaning_vi": "một cách hiệu quả",
+          "accepted": [
+            "effectively"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "effectively",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "effect",
+              "headword_description": "see also @ affect",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự dự đoán",
+      "variants": [
+        {
+          "id": "scope-noun-prediction",
+          "part": "noun",
+          "meaning_vi": "lời dự đoán",
+          "accepted": [
+            "prediction"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "prediction",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "predict",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-predict",
+          "part": "verb",
+          "meaning_vi": "dự đoán",
+          "accepted": [
+            "predict"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "predict",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "predict",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự tham gia",
+      "variants": [
+        {
+          "id": "scope-noun-participation",
+          "part": "noun",
+          "meaning_vi": "sự tham gia",
+          "accepted": [
+            "participation"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "participation",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "participate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-participant",
+          "part": "noun",
+          "meaning_vi": "người tham gia",
+          "accepted": [
+            "participant"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "participant",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "participate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-participate",
+          "part": "verb",
+          "meaning_vi": "tham gia",
+          "accepted": [
+            "participate"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "participate",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "participate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vI",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự ứng dụng / áp dụng",
+      "variants": [
+        {
+          "id": "scope-noun-application",
+          "part": "noun",
+          "meaning_vi": "đơn xin việc / đơn đăng ký",
+          "accepted": [
+            "application"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "application",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "apply1",
+              "headword_description": "request for sth, e.g. a job",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-applicant",
+          "part": "noun",
+          "meaning_vi": "người nộp đơn",
+          "accepted": [
+            "applicant"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "applicant",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "apply1",
+              "headword_description": "request for sth, e.g. a job",
+              "source_sense": "",
+              "source_pos": "nC"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-apply",
+          "part": "verb",
+          "meaning_vi": "nộp đơn / xin",
+          "accepted": [
+            "apply"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "apply",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "apply1",
+              "headword_description": "request for sth, e.g. a job",
+              "source_sense": "",
+              "source_pos": "vI",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự phục hồi",
+      "variants": [
+        {
+          "id": "scope-noun-recovery",
+          "part": "noun",
+          "meaning_vi": "sự phục hồi",
+          "accepted": [
+            "recovery"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "recovery",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "recover1",
+              "headword_description": "get better",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-recover",
+          "part": "verb",
+          "meaning_vi": "phục hồi / lấy lại",
+          "accepted": [
+            "recover"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "recover",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "recover1",
+              "headword_description": "get better",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự xấu hổ",
+      "variants": [
+        {
+          "id": "scope-verb-embarrass",
+          "part": "verb",
+          "meaning_vi": "làm xấu hổ",
+          "accepted": [
+            "embarrass"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "embarrass",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "embarrass",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-embarrassed",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy xấu hổ",
+          "accepted": [
+            "embarrassed"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "embarrassed",
+              "source": "cambridge",
+              "cefr": "B1",
+              "url": "https://dictionary.cambridge.org/us/dictionary/english/embarrassed",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-embarrassing",
+          "part": "adjective",
+          "meaning_vi": "gây xấu hổ",
+          "accepted": [
+            "embarrassing"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "embarrassing",
+              "source": "cambridge",
+              "cefr": "B1",
+              "url": "https://dictionary.cambridge.org/us/dictionary/english/embarrassing",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự bền vững / duy trì",
+      "variants": []
+    },
+    {
+      "meaning_vi": "Sự đổi mới",
+      "variants": [
+        {
+          "id": "scope-noun-innovation",
+          "part": "noun",
+          "meaning_vi": "sự đổi mới / sáng kiến",
+          "accepted": [
+            "innovation"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "innovation",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "innovation",
+              "headword_description": "see also @ novel2",
+              "source_sense": "",
+              "source_pos": "nCU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Khả năng có thể xảy ra / tính khả dĩ",
+      "variants": [
+        {
+          "id": "scope-noun-possibility",
+          "part": "noun",
+          "meaning_vi": "khả năng có thể xảy ra",
+          "accepted": [
+            "possibility"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "possibility",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "possible / possibility",
+              "headword_description": "",
+              "source_sense": "chance",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-possible",
+          "part": "adjective",
+          "meaning_vi": "có thể xảy ra / khả thi",
+          "accepted": [
+            "possible"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "possible",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "possible / possibility",
+              "headword_description": "",
+              "source_sense": "may happen, uncertain",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-possibly",
+          "part": "adverb",
+          "meaning_vi": "có thể / có lẽ",
+          "accepted": [
+            "possibly"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "possibly",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "possible / possibility",
+              "headword_description": "",
+              "source_sense": "uncertain, maybe",
+              "source_pos": "adv",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự giảm bớt",
+      "variants": [
+        {
+          "id": "scope-noun-reduction",
+          "part": "noun",
+          "meaning_vi": "sự giảm bớt",
+          "accepted": [
+            "reduction"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "reduction",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "reduce / reduction",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-reduce",
+          "part": "verb",
+          "meaning_vi": "giảm bớt",
+          "accepted": [
+            "reduce"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "reduce",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "reduce / reduction",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự khó khăn",
+      "variants": [
+        {
+          "id": "scope-noun-difficulty",
+          "part": "noun",
+          "meaning_vi": "sự khó khăn",
+          "accepted": [
+            "difficulty"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "difficulty",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "difficult",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-difficult",
+          "part": "adjective",
+          "meaning_vi": "khó khăn",
+          "accepted": [
+            "difficult"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "difficult",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "difficult",
+              "headword_description": "",
+              "source_sense": "not easy",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự bực bội",
+      "variants": [
+        {
+          "id": "scope-noun-frustration",
+          "part": "noun",
+          "meaning_vi": "sự bực bội / nản lòng",
+          "accepted": [
+            "frustration"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "frustration",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "frustrate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự mở rộng",
+      "variants": [
+        {
+          "id": "scope-noun-expansion",
+          "part": "noun",
+          "meaning_vi": "sự mở rộng",
+          "accepted": [
+            "expansion"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "expansion",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "expand",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-expand",
+          "part": "verb",
+          "meaning_vi": "mở rộng",
+          "accepted": [
+            "expand"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "expand",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "expand",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vI",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự đa dạng / đa dạng hóa",
+      "variants": [
+        {
+          "id": "scope-noun-diversity",
+          "part": "noun",
+          "meaning_vi": "sự đa dạng",
+          "accepted": [
+            "diversity"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "diversity",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "diverse",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-diverse",
+          "part": "adjective",
+          "meaning_vi": "đa dạng",
+          "accepted": [
+            "diverse"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "diverse",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "diverse",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Tầm quan trọng",
+      "variants": [
+        {
+          "id": "scope-noun-importance",
+          "part": "noun",
+          "meaning_vi": "tầm quan trọng",
+          "accepted": [
+            "importance"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "importance",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "important / importance",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-important",
+          "part": "adjective",
+          "meaning_vi": "quan trọng",
+          "accepted": [
+            "important"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "important",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "important / importance",
+              "headword_description": "",
+              "source_sense": "of great value",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự quan tâm / hứng thú",
+      "variants": [
+        {
+          "id": "scope-noun-interest",
+          "part": "noun",
+          "meaning_vi": "sự quan tâm / hứng thú",
+          "accepted": [
+            "interest"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "interest",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "interest1",
+              "headword_description": "attention, involvement, etc",
+              "source_sense": "attention",
+              "source_pos": "nU",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-interested",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy hứng thú",
+          "accepted": [
+            "interested"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "interested",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "interest1",
+              "headword_description": "attention, involvement, etc",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-interesting",
+          "part": "adjective",
+          "meaning_vi": "gây hứng thú",
+          "accepted": [
+            "interesting"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "interesting",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "interest1",
+              "headword_description": "attention, involvement, etc",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-interest",
+          "part": "verb",
+          "meaning_vi": "làm hứng thú",
+          "accepted": [
+            "interest"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "interest",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "interest1",
+              "headword_description": "attention, involvement, etc",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự chứng minh",
+      "variants": [
+        {
+          "id": "scope-noun-proof",
+          "part": "noun",
+          "meaning_vi": "bằng chứng",
+          "accepted": [
+            "proof"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "proof",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "proof1",
+              "headword_description": "demonstration of truth, etc; see also @ prove",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-prove",
+          "part": "verb",
+          "meaning_vi": "chứng minh",
+          "accepted": [
+            "prove"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "prove",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "proof",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự chuẩn bị",
+      "variants": [
+        {
+          "id": "scope-noun-preparation",
+          "part": "noun",
+          "meaning_vi": "sự chuẩn bị",
+          "accepted": [
+            "preparation"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "preparation",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "prepare",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-prepared",
+          "part": "adjective",
+          "meaning_vi": "sẵn sàng / đã chuẩn bị",
+          "accepted": [
+            "prepared"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "prepared",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "prepare",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-prepare",
+          "part": "verb",
+          "meaning_vi": "chuẩn bị",
+          "accepted": [
+            "prepare"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "prepare",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "prepare",
+              "headword_description": "",
+              "source_sense": "get ready",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự hài lòng",
+      "variants": [
+        {
+          "id": "scope-noun-satisfaction",
+          "part": "noun",
+          "meaning_vi": "sự hài lòng",
+          "accepted": [
+            "satisfaction"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "satisfaction",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "satisfy / satisfaction",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-satisfied",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy hài lòng",
+          "accepted": [
+            "satisfied"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "satisfied",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "satisfy / satisfaction",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-satisfactory",
+          "part": "adjective",
+          "meaning_vi": "đạt yêu cầu / thỏa đáng",
+          "accepted": [
+            "satisfactory"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "satisfactory",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "satisfy / satisfaction",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-satisfy",
+          "part": "verb",
+          "meaning_vi": "làm hài lòng / đáp ứng",
+          "accepted": [
+            "satisfy"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "satisfy",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "satisfy / satisfaction",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự giáo dục",
+      "variants": [
+        {
+          "id": "scope-noun-education",
+          "part": "noun",
+          "meaning_vi": "sự giáo dục",
+          "accepted": [
+            "education"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "education",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "educate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-educator",
+          "part": "noun",
+          "meaning_vi": "nhà giáo dục",
+          "accepted": [
+            "educator"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "educator",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "educate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-educational",
+          "part": "adjective",
+          "meaning_vi": "thuộc giáo dục",
+          "accepted": [
+            "educational"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "educational",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "educate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-educated",
+          "part": "adjective",
+          "meaning_vi": "có học vấn",
+          "accepted": [
+            "educated"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "educated",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "educate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-educate",
+          "part": "verb",
+          "meaning_vi": "giáo dục",
+          "accepted": [
+            "educate"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "educate",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "educate",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự tiếp cận",
+      "variants": [
+        {
+          "id": "scope-noun-access",
+          "part": "noun",
+          "meaning_vi": "quyền / cơ hội tiếp cận",
+          "accepted": [
+            "access"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "access",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "access",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-accessible",
+          "part": "adjective",
+          "meaning_vi": "có thể tiếp cận",
+          "accepted": [
+            "accessible"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "accessible",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "access",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-access",
+          "part": "verb",
+          "meaning_vi": "tiếp cận / truy cập",
+          "accepted": [
+            "access"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "access",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "access",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự phân tích",
+      "variants": [
+        {
+          "id": "scope-noun-analysis",
+          "part": "noun",
+          "meaning_vi": "sự phân tích",
+          "accepted": [
+            "analysis"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "analysis",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "analyse / analyze",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-analyst",
+          "part": "noun",
+          "meaning_vi": "chuyên viên phân tích",
+          "accepted": [
+            "analyst"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "analyst",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "analyse / analyze",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-analyse",
+          "part": "verb",
+          "meaning_vi": "phân tích",
+          "accepted": [
+            "analyse",
+            "analyze"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "analyse",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "analyse / analyze",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT Brit",
+              "oxford3000_cefr": "B1"
+            },
+            {
+              "answer": "analyze",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "analyse / analyze",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự so sánh",
+      "variants": [
+        {
+          "id": "scope-noun-comparison",
+          "part": "noun",
+          "meaning_vi": "sự so sánh",
+          "accepted": [
+            "comparison"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "comparison",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "compare",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-comparable",
+          "part": "adjective",
+          "meaning_vi": "có thể so sánh",
+          "accepted": [
+            "comparable"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "comparable",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "compare",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-compare",
+          "part": "verb",
+          "meaning_vi": "so sánh",
+          "accepted": [
+            "compare"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "compare",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "compare",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự quyết định / dứt khoát",
+      "variants": [
+        {
+          "id": "scope-noun-decision",
+          "part": "noun",
+          "meaning_vi": "quyết định",
+          "accepted": [
+            "decision"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "decision",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "decide / decision",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-decide",
+          "part": "verb",
+          "meaning_vi": "quyết định",
+          "accepted": [
+            "decide"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "decide",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "decide / decision",
+              "headword_description": "",
+              "source_sense": "make a decision",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự mô tả",
+      "variants": [
+        {
+          "id": "scope-noun-description",
+          "part": "noun",
+          "meaning_vi": "sự mô tả",
+          "accepted": [
+            "description"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "description",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "describe / description",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-describe",
+          "part": "verb",
+          "meaning_vi": "mô tả",
+          "accepted": [
+            "describe"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "describe",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "describe / description",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự linh hoạt",
+      "variants": [
+        {
+          "id": "scope-noun-flexibility",
+          "part": "noun",
+          "meaning_vi": "sự linh hoạt",
+          "accepted": [
+            "flexibility"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "flexibility",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "flexible",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-flexible",
+          "part": "adjective",
+          "meaning_vi": "linh hoạt",
+          "accepted": [
+            "flexible"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "flexible",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "flexible",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự hợp tác",
+      "variants": [
+        {
+          "id": "scope-noun-cooperation",
+          "part": "noun",
+          "meaning_vi": "sự hợp tác",
+          "accepted": [
+            "cooperation"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "cooperation",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "cooperative",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-cooperative",
+          "part": "adjective",
+          "meaning_vi": "có tinh thần hợp tác",
+          "accepted": [
+            "cooperative",
+            "co-operative"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "cooperative",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "cooperative",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj"
+            },
+            {
+              "answer": "co-operative",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "cooperative",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "spelling_alias_of": "cooperative"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-cooperate",
+          "part": "verb",
+          "meaning_vi": "hợp tác",
+          "accepted": [
+            "cooperate",
+            "co-operate"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "cooperate",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "cooperative",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vI"
+            },
+            {
+              "answer": "co-operate",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "cooperative",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vI",
+              "spelling_alias_of": "cooperate"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự cải cách",
+      "variants": []
+    },
+    {
+      "meaning_vi": "Sự khuyến khích",
+      "variants": [
+        {
+          "id": "scope-noun-encouragement",
+          "part": "noun",
+          "meaning_vi": "sự khuyến khích / động viên",
+          "accepted": [
+            "encouragement"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "encouragement",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "courage",
+              "headword_description": "",
+              "source_sense": "giving confidence",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-encouraging",
+          "part": "adjective",
+          "meaning_vi": "mang tính khích lệ",
+          "accepted": [
+            "encouraging"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "encouraging",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "courage",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-encourage",
+          "part": "verb",
+          "meaning_vi": "khuyến khích",
+          "accepted": [
+            "encourage"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "encourage",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "courage",
+              "headword_description": "",
+              "source_sense": "urge on",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự phổ biến",
+      "variants": [
+        {
+          "id": "scope-noun-popularity",
+          "part": "noun",
+          "meaning_vi": "mức độ phổ biến / được yêu thích",
+          "accepted": [
+            "popularity"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "popularity",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "popular1",
+              "headword_description": "well-liked",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-popular",
+          "part": "adjective",
+          "meaning_vi": "phổ biến / được yêu thích",
+          "accepted": [
+            "popular"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "popular",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "popular1",
+              "headword_description": "well-liked",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự sản xuất / tạo ra sản phẩm",
+      "variants": [
+        {
+          "id": "scope-noun-production",
+          "part": "noun",
+          "meaning_vi": "quá trình sản xuất",
+          "accepted": [
+            "production"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "production",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "produce1",
+              "headword_description": "make",
+              "source_sense": "process of making sth",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-product",
+          "part": "noun",
+          "meaning_vi": "sản phẩm",
+          "accepted": [
+            "product"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "product",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "produce1",
+              "headword_description": "make",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-productive",
+          "part": "adjective",
+          "meaning_vi": "có năng suất / hữu ích",
+          "accepted": [
+            "productive"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "productive",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "produce1",
+              "headword_description": "make",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-produce",
+          "part": "verb",
+          "meaning_vi": "sản xuất / tạo ra",
+          "accepted": [
+            "produce"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "produce",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "produce1",
+              "headword_description": "make",
+              "source_sense": "make, cause",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự công bằng",
+      "variants": [
+        {
+          "id": "scope-adjective-fair",
+          "part": "adjective",
+          "meaning_vi": "công bằng",
+          "accepted": [
+            "fair"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "fair",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "fair1",
+              "headword_description": "just, right",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-fairly",
+          "part": "adverb",
+          "meaning_vi": "một cách công bằng",
+          "accepted": [
+            "fairly"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "fairly",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "fair1",
+              "headword_description": "just, right",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự tiêu thụ",
+      "variants": [
+        {
+          "id": "scope-noun-consumption",
+          "part": "noun",
+          "meaning_vi": "sự tiêu thụ",
+          "accepted": [
+            "consumption"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "consumption",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "consume",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-consumer",
+          "part": "noun",
+          "meaning_vi": "người tiêu dùng",
+          "accepted": [
+            "consumer"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "consumer",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "consume",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-consume",
+          "part": "verb",
+          "meaning_vi": "tiêu thụ",
+          "accepted": [
+            "consume"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "consume",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "consume",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự phát triển",
+      "variants": [
+        {
+          "id": "scope-noun-development",
+          "part": "noun",
+          "meaning_vi": "sự phát triển",
+          "accepted": [
+            "development"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "development",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "develop1",
+              "headword_description": "grow, start to happen",
+              "source_sense": "change, growth",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-developer",
+          "part": "noun",
+          "meaning_vi": "đơn vị phát triển bất động sản",
+          "accepted": [
+            "developer"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "developer",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "develop2",
+              "headword_description": "build",
+              "source_sense": "builder",
+              "source_pos": "nC"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-developing",
+          "part": "adjective",
+          "meaning_vi": "đang phát triển",
+          "accepted": [
+            "developing"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "developing",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "develop1",
+              "headword_description": "grow, start to happen",
+              "source_sense": "developing economically",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-develop",
+          "part": "verb",
+          "meaning_vi": "phát triển",
+          "accepted": [
+            "develop"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "develop",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "develop1",
+              "headword_description": "grow, start to happen",
+              "source_sense": "grow, progress",
+              "source_pos": "vI",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Xác suất / khả năng có thể xảy ra",
+      "variants": [
+        {
+          "id": "scope-adjective-probable",
+          "part": "adjective",
+          "meaning_vi": "có khả năng xảy ra",
+          "accepted": [
+            "probable"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "probable",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "probable / probably",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-probably",
+          "part": "adverb",
+          "meaning_vi": "có lẽ / nhiều khả năng",
+          "accepted": [
+            "probably"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "probably",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "probable / probably",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự thất vọng",
+      "variants": [
+        {
+          "id": "scope-noun-disappointment",
+          "part": "noun",
+          "meaning_vi": "sự thất vọng",
+          "accepted": [
+            "disappointment"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "disappointment",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "disappoint",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-disappointed",
+          "part": "adjective",
+          "meaning_vi": "cảm thấy thất vọng",
+          "accepted": [
+            "disappointed"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "disappointed",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "disappoint",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-disappoint",
+          "part": "verb",
+          "meaning_vi": "làm thất vọng",
+          "accepted": [
+            "disappoint"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "disappoint",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "disappoint",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vIT"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự cần thiết",
+      "variants": [
+        {
+          "id": "scope-noun-necessity",
+          "part": "noun",
+          "meaning_vi": "sự cần thiết",
+          "accepted": [
+            "necessity"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "necessity",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "necessary",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-necessary",
+          "part": "adjective",
+          "meaning_vi": "cần thiết",
+          "accepted": [
+            "necessary"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "necessary",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "necessary",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-necessarily",
+          "part": "adverb",
+          "meaning_vi": "nhất thiết / tất yếu",
+          "accepted": [
+            "necessarily"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "necessarily",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "necessary",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự nghiên cứu",
+      "variants": [
+        {
+          "id": "scope-noun-research",
+          "part": "noun",
+          "meaning_vi": "sự nghiên cứu",
+          "accepted": [
+            "research"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "research",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "research",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-researcher",
+          "part": "noun",
+          "meaning_vi": "nhà nghiên cứu",
+          "accepted": [
+            "researcher"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "researcher",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "research",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nC",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-research",
+          "part": "verb",
+          "meaning_vi": "nghiên cứu",
+          "accepted": [
+            "research"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "research",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "research",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự đo lường",
+      "variants": [
+        {
+          "id": "scope-noun-measurement",
+          "part": "noun",
+          "meaning_vi": "sự đo lường / số đo",
+          "accepted": [
+            "measurement"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "measurement",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "measure2",
+              "headword_description": "find size, amount, etc.",
+              "source_sense": "act of measuring",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-measure",
+          "part": "noun",
+          "meaning_vi": "số đo / lượng",
+          "accepted": [
+            "measure"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "measure",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "measure2",
+              "headword_description": "find size, amount, etc.",
+              "source_sense": "size, amount",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-measure",
+          "part": "verb",
+          "meaning_vi": "đo lường",
+          "accepted": [
+            "measure"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "measure",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "measure2",
+              "headword_description": "find size, amount, etc.",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "B1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự sáng tạo / tạo ra",
+      "variants": [
+        {
+          "id": "scope-noun-creation",
+          "part": "noun",
+          "meaning_vi": "sự tạo ra / tác phẩm được tạo ra",
+          "accepted": [
+            "creation"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "creation",
+              "source": "wff",
+              "cefr": "A2",
+              "headword": "create / creature",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-creative",
+          "part": "adjective",
+          "meaning_vi": "sáng tạo",
+          "accepted": [
+            "creative"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "creative",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "create / creature",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-create",
+          "part": "verb",
+          "meaning_vi": "tạo ra",
+          "accepted": [
+            "create"
+          ],
+          "cefr": "A1",
+          "evidence": [
+            {
+              "answer": "create",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "create / creature",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vT",
+              "oxford3000_cefr": "A1"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự khả thi",
+      "variants": []
+    },
+    {
+      "meaning_vi": "Sự chắc chắn",
+      "variants": [
+        {
+          "id": "scope-adjective-certain",
+          "part": "adjective",
+          "meaning_vi": "chắc chắn",
+          "accepted": [
+            "certain"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "certain",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "certain1",
+              "headword_description": "sure, in no doubt",
+              "source_sense": "",
+              "source_pos": "adj",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adverb-certainly",
+          "part": "adverb",
+          "meaning_vi": "chắc chắn",
+          "accepted": [
+            "certainly"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "certainly",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "certain1",
+              "headword_description": "sure, in no doubt",
+              "source_sense": "",
+              "source_pos": "adv",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự bảo vệ",
+      "variants": [
+        {
+          "id": "scope-noun-protection",
+          "part": "noun",
+          "meaning_vi": "sự bảo vệ",
+          "accepted": [
+            "protection"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "protection",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "protect",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "nU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-adjective-protective",
+          "part": "adjective",
+          "meaning_vi": "có tác dụng bảo vệ",
+          "accepted": [
+            "protective"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "protective",
+              "source": "wff",
+              "cefr": "B2",
+              "headword": "protect",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "adj"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-protect",
+          "part": "verb",
+          "meaning_vi": "bảo vệ",
+          "accepted": [
+            "protect"
+          ],
+          "cefr": "A2",
+          "evidence": [
+            {
+              "answer": "protect",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "protect",
+              "headword_description": "",
+              "source_sense": "",
+              "source_pos": "vIT",
+              "oxford3000_cefr": "A2"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "meaning_vi": "Sự quan sát",
+      "variants": [
+        {
+          "id": "scope-noun-observation",
+          "part": "noun",
+          "meaning_vi": "sự quan sát",
+          "accepted": [
+            "observation"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "observation",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "observe1",
+              "headword_description": "see, notice",
+              "source_sense": "watching",
+              "source_pos": "nCU",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        },
+        {
+          "id": "scope-noun-observer",
+          "part": "noun",
+          "meaning_vi": "người quan sát",
+          "accepted": [
+            "observer"
+          ],
+          "cefr": "B1",
+          "evidence": [
+            {
+              "answer": "observer",
+              "source": "wff",
+              "cefr": "B1",
+              "headword": "observe1",
+              "headword_description": "see, notice",
+              "source_sense": "",
+              "source_pos": "nC"
+            }
+          ]
+        },
+        {
+          "id": "scope-verb-observe",
+          "part": "verb",
+          "meaning_vi": "quan sát",
+          "accepted": [
+            "observe"
+          ],
+          "cefr": "B2",
+          "evidence": [
+            {
+              "answer": "observe",
+              "source": "wff",
+              "cefr": "A1",
+              "headword": "observe1",
+              "headword_description": "see, notice",
+              "source_sense": "see, notice",
+              "source_pos": "vT",
+              "oxford3000_cefr": "B2"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "corroborating_source": {
+    "name": "Oxford 3000 by CEFR level",
+    "url": "https://www.oxfordlearnersdictionaries.com/external/pdf/wordlists/oxford-3000-5000/The_Oxford_3000_by_CEFR_level.pdf",
+    "sha256": "441aa79b39a720afbe78bf944f8df49bce9f61977c8ac2be9fbcbc81cd94046f"
+  },
+  "excluded_forms": [
+    {
+      "answer": "evaluate",
+      "part": "verb",
+      "reason": "Cambridge C1 conflicts with older WFF B1; excluded conservatively.",
+      "url": "https://dictionary.cambridge.org/dictionary/english/evaluate"
+    },
+    {
+      "answer": "evaluation",
+      "part": "noun",
+      "reason": "Cambridge C1 conflicts with older WFF B1; excluded conservatively.",
+      "url": "https://dictionary.cambridge.org/dictionary/english/evaluation"
+    },
+    {
+      "answer": "sustain",
+      "part": "verb",
+      "reason": "Cambridge C2 conflicts with older WFF B1; excluded conservatively.",
+      "url": "https://dictionary.cambridge.org/dictionary/english/sustain"
+    },
+    {
+      "answer": "emit",
+      "part": "verb",
+      "reason": "Deferred for this introductory practical pool; not an assigned CEFR level."
+    },
+    {
+      "answer": "emission",
+      "part": "noun",
+      "reason": "Deferred for this introductory practical pool; not an assigned CEFR level."
+    }
+  ]
+}

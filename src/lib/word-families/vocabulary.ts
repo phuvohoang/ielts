@@ -1,4 +1,5 @@
 import data from "./approved-vocabulary.json";
+import practicalScope from "./practical-recall-scope.json";
 import reviewedNouns from "./reviewed-noun-meanings.json";
 import reviewedForms from "./reviewed-form-meanings.json";
 import type { Family, FamilyInput, Part } from "./model";
@@ -28,6 +29,10 @@ export const approvedVocabulary = data.families as (Omit<
 > & { variants: ApprovedVariant[] })[];
 const key = (s: string) => s.trim().replace(/\s+/g, " ").toLowerCase();
 const wordParts = ["noun", "adjective", "adverb", "verb"] as const;
+const excludedMvpForm = (part: Part, word: string) =>
+  practicalScope.excluded_forms.some(
+    (entry) => entry.part === part && key(entry.answer) === key(word),
+  );
 
 // Approval is code-owned, per form AND meaning. Imported CEFR labels cannot
 // approve themselves, and unknown spellings remain stored but never enter MVP.
@@ -36,8 +41,10 @@ export function approvedVariants(family: Family): ApprovedVariant[] {
     .map((entry) => ({
       entry,
       matches: entry.variants.filter((v) =>
-        v.accepted.some((a) =>
-          family.data[v.part].some((w) => key(a) === key(w)),
+        v.accepted.some(
+          (a) =>
+            !excludedMvpForm(v.part, a) &&
+            family.data[v.part].some((w) => key(a) === key(w)),
         ),
       ),
     }))
@@ -49,8 +56,10 @@ export function approvedVariants(family: Family): ApprovedVariant[] {
   return candidates[0].matches
     .flatMap((v) => {
       if (!(mvpLevels as readonly string[]).includes(v.cefr)) return [];
-      const accepted = v.accepted.filter((a) =>
-        family.data[v.part].some((w) => key(a) === key(w)),
+      const accepted = v.accepted.filter(
+        (a) =>
+          !excludedMvpForm(v.part, a) &&
+          family.data[v.part].some((w) => key(a) === key(w)),
       );
       return accepted.length ? [{ ...v, accepted }] : [];
     })
@@ -83,27 +92,31 @@ export function approvedFamily(
   };
 }
 export function approvedImport(): FamilyInput[] {
-  return approvedVocabulary.map(
-    (entry) =>
-      ({
-        meaning_vi: entry.variants
-          .slice(0, 3)
-          .map((v) => v.meaning_vi)
-          .join(" / "),
-        ...Object.fromEntries(
-          wordParts.map((p) => [
-            p,
-            [
-              ...new Set(
-                entry.variants
-                  .filter((v) => v.part === p)
-                  .flatMap((v) => v.accepted),
-              ),
-            ],
-          ]),
-        ),
-      }) as FamilyInput,
-  );
+  return approvedVocabulary
+    .map(
+      (entry) =>
+        ({
+          meaning_vi: entry.variants
+            .slice(0, 3)
+            .map((v) => v.meaning_vi)
+            .join(" / "),
+          ...Object.fromEntries(
+            wordParts.map((p) => [
+              p,
+              [
+                ...new Set(
+                  entry.variants
+                    .filter((v) => v.part === p)
+                    .flatMap((v) =>
+                      v.accepted.filter((word) => !excludedMvpForm(p, word)),
+                    ),
+                ),
+              ],
+            ]),
+          ),
+        }) as FamilyInput,
+    )
+    .filter((f) => wordParts.some((p) => f[p].length));
 }
 export function isApprovedAnswer(family: Family, part: Part, answer: string) {
   return approvedVariants(family).some(
@@ -268,4 +281,60 @@ export function recallVariants(family: Family): RecallVariant[] {
         ]
       : [];
   });
+}
+
+// Meanings/imported metadata are not CEFR approval. Only this code-owned
+// per-form, per-class, per-sense allowlist may enter new Recall sessions.
+export const recallScope = "practical-b2-v1" as const;
+export const practicalRecallCatalog = practicalScope;
+export function practiceVariants(family: Family): RecallVariant[] {
+  let scoped = practicalScope.families.find(
+    (f) => key(f.meaning_vi) === key(family.data.meaning_vi),
+  );
+  const known = approvedVariants(family);
+  if (!scoped) {
+    // Match a curated family by imported spellings, not by root-level CEFR.
+    // Every accepted derivative below still needs its own source evidence.
+    const score = (variants: { part: string; accepted: string[] }[]) =>
+      new Set(
+        variants.flatMap((v) =>
+          family.data[v.part as Part]
+            .filter((word) => v.accepted.some((a) => key(a) === key(word)))
+            .map((word) => `${v.part}:${key(word)}`),
+        ),
+      ).size;
+    const candidates = practicalScope.families
+      .map((f) => ({ f, score: score(f.variants) }))
+      .filter((c) => c.score > 0)
+      .sort((a, b) => b.score - a.score);
+    if (
+      candidates[0] &&
+      candidates[0].score > score(known) &&
+      candidates[0].score !== candidates[1]?.score
+    )
+      scoped = candidates[0].f;
+  }
+  const candidates: RecallVariant[] = scoped
+    ? scoped.variants.map((v) => ({
+        ...v,
+        part: v.part as Part,
+        cefr: v.cefr as Cefr,
+        group: family.id,
+      }))
+    : known;
+  const counts = new Map<Part, number>();
+  return candidates
+    .flatMap((v) => {
+      if (!v.cefr || !["A1", "A2", "B1", "B2"].includes(v.cefr)) return [];
+      const accepted = family.data[v.part].filter(
+        (word) =>
+          !excludedMvpForm(v.part, word) &&
+          v.accepted.some((a) => key(a) === key(word)),
+      );
+      if (!accepted.length || (counts.get(v.part) ?? 0) >= 2) return [];
+      counts.set(v.part, (counts.get(v.part) ?? 0) + 1);
+      return [{ ...v, accepted }];
+    })
+    .sort((a, b) => wordParts.indexOf(a.part) - wordParts.indexOf(b.part))
+    .slice(0, 6);
 }

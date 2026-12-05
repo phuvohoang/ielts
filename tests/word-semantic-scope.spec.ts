@@ -11,9 +11,12 @@ test("B2 curated preview, independent meanings in all classes, fixed order, loca
   });
   await page.goto("/word-families");
   await page
-    .getByRole("button", { name: "Xem trước bộ 100 họ từ B1–B2", exact: true })
+    .getByRole("button", {
+      name: "Xem trước bộ từ thông dụng tối đa B2",
+      exact: true,
+    })
     .click();
-  await expect(page.getByText("100 mục mới", { exact: false })).toBeVisible();
+  await expect(page.getByText("98 mục mới", { exact: false })).toBeVisible();
   await expect(
     page.getByRole("table", { name: "Word Library", exact: true }),
   ).toHaveCount(0);
@@ -110,7 +113,7 @@ test("B2 curated preview, independent meanings in all classes, fixed order, loca
     fullPage: true,
   });
 });
-test("imported forms remain usable locally; AI context still offers B1/B2 only", async ({
+test("unapproved forms stay stored but cannot start Recall; AI context still offers B1/B2 only", async ({
   page,
 }) => {
   await page.goto("/word-families");
@@ -138,7 +141,7 @@ test("imported forms remain usable locally; AI context still offers B1/B2 only",
   await page.getByRole("tab", { name: "Practice", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Bắt đầu luyện", exact: true }),
-  ).toBeEnabled();
+  ).toBeDisabled();
   await selectValue(
     page.getByRole("combobox", { name: "Loại bài tập", exact: true }),
     "context",
@@ -194,8 +197,12 @@ test("organization nouns have separate Vietnamese prompts while existing adjecti
   await expect(
     page.getByLabel("Noun · người tổ chức", { exact: true }),
   ).toBeVisible();
-  await page.getByLabel("Adjective · có tổ chức / ngăn nắp", { exact: true }).fill("organized");
-  await page.getByLabel("Adverb · về mặt tổ chức", { exact: true }).fill("organizationally");
+  await page
+    .getByLabel("Adjective · có tổ chức / ngăn nắp", { exact: true })
+    .fill("organized");
+  await expect(
+    page.getByLabel("Adverb · về mặt tổ chức", { exact: true }),
+  ).toHaveCount(0);
   await page
     .getByLabel("Noun · sự tổ chức", { exact: true })
     .fill("organization");
@@ -205,17 +212,17 @@ test("organization nouns have separate Vietnamese prompts while existing adjecti
   await page.getByLabel("Verb · tổ chức", { exact: true }).fill("organize");
   await page.reload();
   await page.getByRole("tab", { name: "Practice", exact: true }).click();
-  await expect(page.getByLabel("Adjective · có tổ chức / ngăn nắp", { exact: true })).toHaveValue(
-    "organized",
-  );
-  await expect(page.getByLabel("Adverb · về mặt tổ chức", { exact: true })).toHaveValue(
-    "organizationally",
-  );
+  await expect(
+    page.getByLabel("Adjective · có tổ chức / ngăn nắp", { exact: true }),
+  ).toHaveValue("organized");
+  await expect(
+    page.getByLabel("Adverb · về mặt tổ chức", { exact: true }),
+  ).toHaveCount(0);
   await page
     .getByRole("button", { name: "Check Answers", exact: true })
     .click();
   await page.getByRole("button", { name: "Xem kết quả", exact: true }).click();
-  await expect(page.getByText(/5\/5 điểm/).first()).toBeVisible();
+  await expect(page.getByText(/4\/4 điểm/).first()).toBeVisible();
   expect(calls).toBe(0);
   expect(
     await page.evaluate(

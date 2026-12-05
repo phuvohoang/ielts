@@ -1,4 +1,4 @@
-import { missingFormMeanings } from "../../lib/word-families/vocabulary";
+import { recallScope } from "../../lib/word-families/vocabulary";
 import { Grid } from "@astryxdesign/core/Grid";
 import { Heading as UIHeading } from "../astryx/typography";
 import { HStack } from "@astryxdesign/core/HStack";
@@ -55,7 +55,7 @@ export function FamilyPractice({
       runs.find((r) => !r.completed)?.pool ?? "all",
     );
   const [run, setRun] = useState<Run | undefined>(() =>
-    runs.find((r) => !r.completed),
+    runs.find((r) => !r.completed && r.scope === recallScope),
   );
   const current = useRef(run),
     pending = useRef(Promise.resolve()),
@@ -262,6 +262,12 @@ export function FamilyPractice({
           {notice}
         </Text>
       )}
+      {!run && runs.some((r) => !r.completed && r.scope !== recallScope) && (
+        <Text as="p" role="status">
+          Bài cũ đã được giữ trong Lịch sử. Bắt đầu bài mới để luyện bộ từ thông
+          dụng tối đa B2.
+        </Text>
+      )}
       {!run && (
         <PracticePanel
           title="Thiết lập luyện tập"
@@ -312,10 +318,11 @@ export function FamilyPractice({
             </VStack>
           </HStack>
           <Text as="p">
-            {available.length} word families phù hợp. Chỉ dùng dạng từ trong thư
-            viện của bạn; không dùng AI. Giữ các từ loại đã nhập. Khi có nhiều
-            nghĩa đã xác định, mỗi nghĩa có ô riêng kèm tiếng Việt; các dạng còn
-            lại giữ ô trả lời thông thường. Không tự tạo dạng còn thiếu.
+            {available.length} word families phù hợp. Bộ luyện thông dụng tối đa
+            B2, có cả từ nền tảng A1–A2. Chỉ dùng dạng từ đã được duyệt và có
+            trong thư viện; không dùng AI. Tối đa hai nghĩa mỗi từ loại, sáu ô
+            mỗi họ từ. Các dạng nâng cao hoặc chưa có căn cứ CEFR vẫn được lưu
+            trong thư viện, không xuất hiện và không tính điểm trong bài mới.
           </Text>
           <HStack className="flex" gap={2}>
             <Button
@@ -339,10 +346,10 @@ export function FamilyPractice({
             <Text as="p">
               {pool === "selected"
                 ? selectedTotal
-                  ? "Các từ đã chọn chưa có dạng từ để luyện."
+                  ? "Các từ đã chọn chưa có dạng từ được duyệt trong bộ tối đa B2."
                   : "Chưa chọn word family nào. Vào Word Library và chọn từ để bắt đầu luyện."
                 : families.length && !allCount
-                  ? "Thư viện chưa có dạng từ để luyện."
+                  ? "Thư viện chưa có dạng từ được duyệt trong bộ tối đa B2."
                   : families.length
                     ? "Chưa có từ phù hợp với bộ lọc này. Chọn tất cả từ hoặc nhập thêm dữ liệu."
                     : "Thư viện trống. Nhập từ trước khi luyện."}
@@ -350,7 +357,31 @@ export function FamilyPractice({
           )}
         </PracticePanel>
       )}
-      {run && !run.completed && q && (
+      {run && run.scope !== recallScope && (
+        <PracticePanel
+          title="Phiên thuộc bộ từ cũ"
+          description="Phiên này có thể chứa dạng từ nâng cao. Đáp án và điểm cũ được giữ trong lịch sử; chúng không tạo điểm yếu cho bộ luyện mới."
+        >
+          <Button
+            type="button"
+            size="sm"
+            disabled={busy || !available.length}
+            onClick={() => void start()}
+          >
+            Luyện bộ tối đa B2
+          </Button>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            disabled={busy}
+            onClick={() => display(undefined)}
+          >
+            Về thiết lập
+          </Button>
+        </PracticePanel>
+      )}
+      {run && !run.completed && q && run.scope === recallScope && (
         <PracticePanel
           title={`Câu ${run.index + 1}/${run.questions.length}`}
           description="Điền từng từ loại. Enter để kiểm tra; sau phản hồi, dùng Next Question."
@@ -378,13 +409,6 @@ export function FamilyPractice({
               </>
             )}
           </UIHeading>
-          {q.slots && missingFormMeanings(q.family).length > 0 && (
-            <Text as="p" role="status">
-              Có dạng từ chưa có nghĩa tiếng Việt riêng nên chưa tạo ô phụ và
-              không tính điểm. Bạn có thể bổ sung trong Word Library → Sửa →
-              Nghĩa riêng của từng từ loại, rồi tạo bài mới.
-            </Text>
-          )}
           {q.checked && q.slots && (
             <VStack gap={3} aria-label="Nhóm nghĩa sau kiểm tra">
               <Text as="p">
@@ -508,15 +532,21 @@ export function FamilyPractice({
               {parts
                 .filter(
                   (p) =>
-                    !q.family.data[p].length && !(q.verbGiven && p === "verb"),
+                    !(q.slots
+                      ? q.slots.some((s) => s.part === p)
+                      : q.family.data[p].length) &&
+                    !(q.verbGiven && p === "verb"),
                 )
                 .map((p) => labels[p])
                 .join(", ")}
               {parts.some(
                 (p) =>
-                  !q.family.data[p].length && !(q.verbGiven && p === "verb"),
+                  !(q.slots
+                    ? q.slots.some((s) => s.part === p)
+                    : q.family.data[p].length) &&
+                  !(q.verbGiven && p === "verb"),
               )
-                ? ": — · Không có trong dữ liệu, không tính điểm."
+                ? ": — · Không có trong bộ luyện của câu này, không tính điểm."
                 : ""}
             </Text>
             <HStack className="flex flex-wrap" gap={2}>

@@ -44,9 +44,9 @@ import {
 } from "../../lib/word-families/storage";
 import {
   approvedImport,
-  approvedVariants,
   vocabularySource,
   partMeanings,
+  practiceVariants,
 } from "../../lib/word-families/vocabulary";
 const empty = {
   meaning_vi: "",
@@ -403,13 +403,13 @@ export function WordLibrary({
       )}
       <PracticePanel
         title="Word Library"
-        description={`${families.length} word families · ${families.filter((f) => approvedVariants(f).length).length} mục có biến thể được duyệt B1–B2 · Dữ liệu lưu trên thiết bị này và có trong Sao lưu & cài đặt.`}
+        description={`${families.length} word families · ${families.filter((f) => practiceVariants(f).length).length} mục phù hợp bộ luyện tối đa B2 · Dữ liệu lưu trên thiết bị này và có trong Sao lưu & cài đặt.`}
       >
         <Text as="p">
-          Bộ gợi ý và bài ngữ cảnh AI giới hạn B1–B2. Bài Recall giữ các dạng từ
-          bạn đã nhập, không ẩn Adjective hoặc Adverb đang có. Chỉ tách thêm ô
-          khi đã xác định các nghĩa khác nhau. Bộ 100 họ từ không tự thêm vào
-          thư viện.
+          Bài Recall chỉ luyện dạng từ thông dụng đã được duyệt tối đa B2, gồm
+          cả từ nền tảng A1–A2. Từ nâng cao hoặc chưa rõ mức vẫn giữ trong thư
+          viện nhưng không đưa vào bài mới. Nghĩa tiếng Việt không phải là căn
+          cứ xác nhận CEFR. Bộ gợi ý không tự thêm từ vào thư viện.
         </Text>
         <Text as="p">
           <a href={vocabularySource.url} target="_blank" rel="noreferrer">
@@ -424,11 +424,11 @@ export function WordLibrary({
           onClick={() => {
             setRows(parseImport(JSON.stringify(approvedImport()), "json"));
             setNotice(
-              "Xem trước bộ 100 họ từ. Chỉ lưu khi xác nhận; mục trùng được ghi đè theo quy tắc hiện tại.",
+              "Xem trước bộ từ thông dụng. Chỉ lưu khi xác nhận; mục trùng được ghi đè theo quy tắc hiện tại.",
             );
           }}
         >
-          Xem trước bộ 100 họ từ B1–B2
+          Xem trước bộ từ thông dụng tối đa B2
         </Button>
         <HStack className="flex flex-wrap" gap={2}>
           <Button

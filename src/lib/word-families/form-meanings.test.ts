@@ -73,14 +73,14 @@ it("separates confident/self-confident and -ed/-ing senses, grades locally and g
   const q = createRun([make()], 10, "all").questions[0];
   expect(
     q.slots!.filter((s) => s.part === "adjective").map((s) => s.meaning_vi),
-  ).toEqual(["tự tin", "tự tin vào bản thân"]);
+  ).toEqual(["tự tin"]);
   q.variantAnswers = Object.fromEntries(
     q.slots!.map((s) => [s.id, `  ${s.accepted[0].toUpperCase()}  `]),
   );
   expect(grade(q).every((r) => r.correct)).toBe(true);
   const adj = q.slots!.filter((s) => s.part === "adjective");
-  q.variantAnswers[adj[1].id] = "self-confidant";
-  expect(grade(q).find((r) => r.id === adj[1].id)?.correct).toBe(false);
+  q.variantAnswers[adj[0].id] = "self-confidant";
+  expect(grade(q).find((r) => r.id === adj[0].id)?.correct).toBe(false);
   const surprise = recallVariants(
     make(
       reviewedFormCatalog.families.find(
@@ -140,6 +140,8 @@ it("repairs unchecked drafts in every part and labels old checked fields without
   const f = make(),
     run = createRun([f], 10, "all"),
     q = run.questions[0];
+  run.scope = undefined;
+  q.slots = recallVariants(f);
   const second = q.slots!.find((s) => s.accepted.includes("self-confident"))!;
   second.id = "library-adjective";
   second.meaning_vi = "";

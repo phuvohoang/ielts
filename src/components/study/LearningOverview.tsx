@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { VStack } from "@astryxdesign/core/VStack";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Play, BookOpen } from "lucide-react";
+import { recallScope } from "../../lib/word-families/vocabulary";
 import { db } from "../../lib/db";
 import { loadCollocations } from "../../lib/collocations/storage";
 import { PracticePanel } from "../practice/PracticePanel";
@@ -37,7 +38,7 @@ export function LearningOverview() {
                 label: r.exercise.title,
               })),
             ...wordRuns
-              .filter((r) => !r.completed)
+              .filter((r) => !r.completed && r.scope === recallScope)
               .map((r) => ({
                 updatedAt: r.updatedAt,
                 href: "/word-families?tab=practice",

@@ -327,7 +327,7 @@ it("keeps imported verb forms available in local Recall", async () => {
     adverb: [],
     verb: ["exist"],
   });
-  expect(practiceFamilies([only], "all", [], new Set())).toEqual([only]);
-  expect(() => createMvpRun([only], 10, "all")).not.toThrow();
+  expect(practiceFamilies([only], "all", [], new Set())).toEqual([]);
+  expect(() => createMvpRun([only], 10, "all")).toThrow();
   expect(await db.wordFamilies.count()).toBe(1);
 });

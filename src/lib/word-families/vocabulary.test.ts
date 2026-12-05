@@ -33,7 +33,15 @@ import { legacyRun } from "./legacy-test-fixture";
 const family = (root: string): Family => ({
   id: crypto.randomUUID(),
   updatedAt: 1,
-  data: approvedImport()[approvedVocabulary.findIndex((f) => f.root === root)],
+  data: approvedImport().find(
+    (f) =>
+      f.meaning_vi ===
+      approvedVocabulary
+        .find((entry) => entry.root === root)!
+        .variants.slice(0, 3)
+        .map((v) => v.meaning_vi)
+        .join(" / "),
+  )!,
 });
 beforeEach(async () => {
   await Promise.all([
@@ -91,7 +99,7 @@ it("preserves imported Recall forms without approving them for AI or inventing C
   expect(run.questions[0].slots!.flatMap((s) => s.accepted)).not.toContain(
     "annoysome",
   );
-  expect(run.questions[0].slots!.flatMap((s) => s.accepted)).toContain(
+  expect(run.questions[0].slots!.flatMap((s) => s.accepted)).not.toContain(
     "annoyingly",
   );
   expect((await db.wordFamilies.get(saved.id))?.data).toEqual(f.data);
@@ -124,7 +132,7 @@ it("preserves imported Recall forms without approving them for AI or inventing C
       10,
       "all",
     ),
-  ).not.toThrow();
+  ).toThrow();
 });
 it("grades each semantic field independently in all four classes, including two verb and two adverb meanings", () => {
   const run = createRun([family("direct")], 10, "all");
@@ -320,13 +328,27 @@ it("retains imported word-class weaknesses for local Recall", () => {
   expect(
     practiceIncorrectIds(
       [f],
-      [{ familyId: f.id, incorrect: ["noun"], updatedAt: 1 }],
+      [
+        {
+          scope: "practical-b2-v1",
+          familyId: f.id,
+          incorrect: ["noun"],
+          updatedAt: 1,
+        },
+      ],
     ).size,
   ).toBe(1);
   expect(
     practiceIncorrectIds(
       [f],
-      [{ familyId: f.id, incorrect: ["verb"], updatedAt: 1 }],
+      [
+        {
+          scope: "practical-b2-v1",
+          familyId: f.id,
+          incorrect: ["verb"],
+          updatedAt: 1,
+        },
+      ],
     ).has(f.id),
   ).toBe(true);
 });
@@ -345,14 +367,12 @@ it("splits organization/organizer while retaining imported adjective/adverb inpu
     q.slots!.filter((s) => s.part === "noun").map((s) => s.meaning_vi),
   ).toEqual(["sự tổ chức", "người tổ chức"]);
   expect(q.slots!.find((s) => s.part === "adjective")).toMatchObject({
-    id: "adjective-meaning:organized",
+    id: "scope-adjective-organised",
     accepted: ["organized"],
     meaning_vi: "có tổ chức / ngăn nắp",
   });
-  expect(q.slots!.find((s) => s.part === "adjective")?.cefr).toBeUndefined();
-  expect(q.slots!.find((s) => s.part === "adverb")?.accepted).toEqual([
-    "organizationally",
-  ]);
+  expect(q.slots!.find((s) => s.part === "adjective")?.cefr).toBe("B2");
+  expect(q.slots!.find((s) => s.part === "adverb")).toBeUndefined();
   q.slots = q.slots!.filter((s) => s.part === "noun");
   q.variantAnswers = { "organize-n-1": "my original answer" };
   await saveRun(run);

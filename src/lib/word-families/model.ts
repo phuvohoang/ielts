@@ -1,5 +1,10 @@
 import { z } from "zod";
-import { recallVariants, partMeanings } from "./vocabulary";
+import {
+  recallVariants,
+  partMeanings,
+  practiceVariants,
+  recallScope,
+} from "./vocabulary";
 export const parts = ["noun", "adjective", "adverb", "verb"] as const;
 export type Part = (typeof parts)[number];
 export const labels: Record<Part, string> = {
@@ -110,6 +115,7 @@ export const questionSchema = z
 export type Question = z.infer<typeof questionSchema>;
 export const runSchema = z
   .object({
+    scope: z.literal("practical-b2-v1").optional(),
     id: z.string().uuid(),
     createdAt: z.number(),
     updatedAt: z.number(),
@@ -135,6 +141,7 @@ export const runSchema = z
   );
 export type Run = z.infer<typeof runSchema>;
 export const weaknessSchema = z.object({
+  scope: z.literal("practical-b2-v1").optional(),
   familyId: z.string().uuid(),
   incorrect: z
     .array(z.enum(parts))
@@ -237,6 +244,7 @@ export function createRun(
   // Clock reads record persisted history timestamps, never render keys or animation.
   const now = Date.now();
   return runSchema.parse({
+    scope: recallScope,
     id: crypto.randomUUID(),
     createdAt: now,
     updatedAt: now,
@@ -247,7 +255,7 @@ export function createRun(
     questions: selected.map((family) => ({
       family,
       verbGiven: false,
-      slots: recallVariants(family).map(
+      slots: practiceVariants(family).map(
         ({ id, part, meaning_vi, accepted, cefr, group }) => ({
           id,
           part,
@@ -321,18 +329,22 @@ export function practiceIncorrectIds(
   const current = new Map(
     families.map((family) => [
       family.id,
-      new Set(recallVariants(family).map((v) => v.part)),
+      new Set(practiceVariants(family).map((v) => v.part)),
     ]),
   );
   return new Set(
     weaknesses
-      .filter((w) => w.incorrect.some((p) => current.get(w.familyId)?.has(p)))
+      .filter(
+        (w) =>
+          w.scope === recallScope &&
+          w.incorrect.some((p) => current.get(w.familyId)?.has(p)),
+      )
       .map((w) => w.familyId),
   );
 }
 
 export function hasPracticeForms(family: Family) {
-  return recallVariants(family).length > 0;
+  return practiceVariants(family).length > 0;
 }
 export function resumeRun(run: Run): Run {
   if (run.completed && run.questions.every((q) => !q.slots)) return run;
@@ -359,16 +371,18 @@ export function resumeRun(run: Run): Run {
             return slot;
           }),
         };
-      const slots = recallVariants(q.family).map(
-        ({ id, part, meaning_vi, accepted, cefr, group }) => ({
-          id,
-          part,
-          meaning_vi,
-          accepted,
-          cefr,
-          group,
-        }),
-      );
+      const slots = (
+        run.scope === recallScope
+          ? practiceVariants(q.family)
+          : recallVariants(q.family)
+      ).map(({ id, part, meaning_vi, accepted, cefr, group }) => ({
+        id,
+        part,
+        meaning_vi,
+        accepted,
+        cefr,
+        group,
+      }));
       const variantAnswers = { ...q.variantAnswers };
       // Match original text by exact stored alternative when a formerly grouped
       // field becomes several named meanings. Never accept a typo by fuzzy match.
