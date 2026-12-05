@@ -107,3 +107,28 @@ export function isApprovedAnswer(family: Family, part: Part, answer: string) {
     (v) => v.part === part && v.accepted.some((w) => key(w) === key(answer)),
   );
 }
+
+// Recall preserves the user's imported forms. CEFR approval controls the curated
+// starter/AI pool, not whether an existing library input disappears.
+export type RecallVariant = Omit<ApprovedVariant, "cefr" | "evidence"> & {
+  cefr?: Cefr;
+};
+export function recallVariants(family: Family): RecallVariant[] {
+  const known = approvedVariants(family);
+  return wordParts.flatMap((part) => {
+    const variants: RecallVariant[] = known.filter((v) => v.part === part);
+    const remaining = family.data[part].filter(
+      (word) =>
+        !variants.some((v) => v.accepted.some((a) => key(a) === key(word))),
+    );
+    if (remaining.length)
+      variants.push({
+        id: `library-${part}`,
+        part,
+        meaning_vi: "",
+        accepted: remaining,
+        group: family.id,
+      });
+    return variants;
+  });
+}

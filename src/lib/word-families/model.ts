@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { approvedVariants } from "./vocabulary";
+import { recallVariants } from "./vocabulary";
 export const parts = ["noun", "adjective", "adverb", "verb"] as const;
 export type Part = (typeof parts)[number];
 export const labels: Record<Part, string> = {
@@ -61,9 +61,9 @@ export const semanticSlotSchema = z
   .object({
     id: z.string().min(1),
     part: z.enum(parts),
-    meaning_vi: z.string().min(1),
+    meaning_vi: z.string(),
     accepted: z.array(z.string().min(1)).min(1),
-    cefr: z.enum(["B1", "B2"]),
+    cefr: z.enum(["A1", "A2", "B1", "B2", "C1", "C2"]).optional(),
     group: z.string().min(1),
   })
   .strict();
@@ -130,7 +130,7 @@ export function grade(question: Question) {
   if (question.slots)
     return question.slots.map((slot) => ({
       id: slot.id,
-      meaning: slot.meaning_vi,
+      meaning: slot.meaning_vi || question.family.data.meaning_vi,
       group: slot.group,
       part: slot.part,
       answer: question.variantAnswers?.[slot.id] ?? "",
@@ -230,7 +230,7 @@ export function createRun(
     questions: selected.map((family) => ({
       family,
       verbGiven: false,
-      slots: approvedVariants(family).map(
+      slots: recallVariants(family).map(
         ({ id, part, meaning_vi, accepted, cefr, group }) => ({
           id,
           part,
@@ -304,7 +304,7 @@ export function practiceIncorrectIds(
   const current = new Map(
     families.map((family) => [
       family.id,
-      new Set(approvedVariants(family).map((v) => v.part)),
+      new Set(recallVariants(family).map((v) => v.part)),
     ]),
   );
   return new Set(
@@ -315,7 +315,7 @@ export function practiceIncorrectIds(
 }
 
 export function hasPracticeForms(family: Family) {
-  return approvedVariants(family).length > 0;
+  return recallVariants(family).length > 0;
 }
 export function resumeRun(run: Run): Run {
   return run.completed
@@ -323,7 +323,23 @@ export function resumeRun(run: Run): Run {
     : {
         ...run,
         questions: run.questions.map((q) =>
-          q.slots ? q : { ...q, verbGiven: true },
+          q.slots
+            ? q.checked
+              ? q
+              : {
+                  ...q,
+                  slots: recallVariants(q.family).map(
+                    ({ id, part, meaning_vi, accepted, cefr, group }) => ({
+                      id,
+                      part,
+                      meaning_vi,
+                      accepted,
+                      cefr,
+                      group,
+                    }),
+                  ),
+                }
+            : { ...q, verbGiven: true },
         ),
       };
 }

@@ -110,27 +110,25 @@ test("B2 curated preview, independent meanings in all classes, fixed order, loca
     fullPage: true,
   });
 });
-test("unapproved imported words remain editable but do not enable practice; context offers B1/B2 only", async ({
+test("imported forms remain usable locally; AI context still offers B1/B2 only", async ({
   page,
 }) => {
   await page.goto("/word-families");
-  await page
-    .locator('input[type="file"]')
-    .setInputFiles({
-      name: "advanced.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(
-        JSON.stringify([
-          {
-            meaning_vi: "Chưa duyệt",
-            noun: ["epistemology"],
-            adjective: [],
-            verb: [],
-            adverb: [],
-          },
-        ]),
-      ),
-    });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "advanced.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify([
+        {
+          meaning_vi: "Chưa duyệt",
+          noun: ["epistemology"],
+          adjective: [],
+          verb: [],
+          adverb: [],
+        },
+      ]),
+    ),
+  });
   await page
     .getByRole("button", { name: "Xác nhận nhập", exact: true })
     .click();
@@ -140,7 +138,7 @@ test("unapproved imported words remain editable but do not enable practice; cont
   await page.getByRole("tab", { name: "Practice", exact: true }).click();
   await expect(
     page.getByRole("button", { name: "Bắt đầu luyện", exact: true }),
-  ).toBeDisabled();
+  ).toBeEnabled();
   await selectValue(
     page.getByRole("combobox", { name: "Loại bài tập", exact: true }),
     "context",
@@ -157,4 +155,73 @@ test("unapproved imported words remain editable but do not enable practice; cont
     page.getByRole("option", { name: "C2", exact: true }),
   ).toHaveCount(0);
   await page.keyboard.press("Escape");
+});
+
+test("organization nouns have separate Vietnamese prompts while existing adjective/adverb inputs remain usable", async ({
+  page,
+}) => {
+  let calls = 0;
+  await page.route("**/api/**", (r) => {
+    calls++;
+    void r.abort();
+  });
+  await page.goto("/word-families");
+  await page
+    .locator('input[type="file"]')
+    .setInputFiles({
+      name: "organization.json",
+      mimeType: "application/json",
+      buffer: Buffer.from(
+        JSON.stringify([
+          {
+            meaning_vi: "Sự tổ chức",
+            noun: ["organization", "organizer"],
+            adjective: ["organized"],
+            adverb: ["organizationally"],
+            verb: ["organize"],
+          },
+        ]),
+      ),
+    });
+  await page
+    .getByRole("button", { name: "Xác nhận nhập", exact: true })
+    .click();
+  await page.getByRole("tab", { name: "Practice", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Bắt đầu luyện", exact: true })
+    .click();
+  await expect(
+    page.getByLabel("Noun · cách tổ chức", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByLabel("Noun · người tổ chức", { exact: true }),
+  ).toBeVisible();
+  await page.getByLabel("Adjective", { exact: true }).fill("organized");
+  await page.getByLabel("Adverb", { exact: true }).fill("organizationally");
+  await page
+    .getByLabel("Noun · cách tổ chức", { exact: true })
+    .fill("organization");
+  await page
+    .getByLabel("Noun · người tổ chức", { exact: true })
+    .fill("organizer");
+  await page.getByLabel("Verb", { exact: true }).fill("organize");
+  await page.reload();
+  await page.getByRole("tab", { name: "Practice", exact: true }).click();
+  await expect(page.getByLabel("Adjective", { exact: true })).toHaveValue(
+    "organized",
+  );
+  await expect(page.getByLabel("Adverb", { exact: true })).toHaveValue(
+    "organizationally",
+  );
+  await page
+    .getByRole("button", { name: "Check Answers", exact: true })
+    .click();
+  await page.getByRole("button", { name: "Xem kết quả", exact: true }).click();
+  await expect(page.getByText(/5\/5 điểm/).first()).toBeVisible();
+  expect(calls).toBe(0);
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= innerWidth,
+    ),
+  ).toBe(true);
 });
