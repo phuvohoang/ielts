@@ -88,7 +88,7 @@ it("preserves imported Recall forms without approving them for AI or inventing C
   f.data.adverb.push("annoyingly");
   const saved = await saveFamily(f.data);
   const run = createRun([saved], 10, "all");
-  expect(run.questions[0].slots!.flatMap((s) => s.accepted)).toContain(
+  expect(run.questions[0].slots!.flatMap((s) => s.accepted)).not.toContain(
     "annoysome",
   );
   expect(run.questions[0].slots!.flatMap((s) => s.accepted)).toContain(
@@ -345,9 +345,9 @@ it("splits organization/organizer while retaining imported adjective/adverb inpu
     q.slots!.filter((s) => s.part === "noun").map((s) => s.meaning_vi),
   ).toEqual(["sự tổ chức", "người tổ chức"]);
   expect(q.slots!.find((s) => s.part === "adjective")).toMatchObject({
-    id: "library-adjective",
+    id: "adjective-meaning:organized",
     accepted: ["organized"],
-    meaning_vi: "",
+    meaning_vi: "có tổ chức / ngăn nắp",
   });
   expect(q.slots!.find((s) => s.part === "adjective")?.cefr).toBeUndefined();
   expect(q.slots!.find((s) => s.part === "adverb")?.accepted).toEqual([

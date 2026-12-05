@@ -194,21 +194,21 @@ test("organization nouns have separate Vietnamese prompts while existing adjecti
   await expect(
     page.getByLabel("Noun · người tổ chức", { exact: true }),
   ).toBeVisible();
-  await page.getByLabel("Adjective", { exact: true }).fill("organized");
-  await page.getByLabel("Adverb", { exact: true }).fill("organizationally");
+  await page.getByLabel("Adjective · có tổ chức / ngăn nắp", { exact: true }).fill("organized");
+  await page.getByLabel("Adverb · về mặt tổ chức", { exact: true }).fill("organizationally");
   await page
     .getByLabel("Noun · sự tổ chức", { exact: true })
     .fill("organization");
   await page
     .getByLabel("Noun · người tổ chức", { exact: true })
     .fill("organizer");
-  await page.getByLabel("Verb", { exact: true }).fill("organize");
+  await page.getByLabel("Verb · tổ chức", { exact: true }).fill("organize");
   await page.reload();
   await page.getByRole("tab", { name: "Practice", exact: true }).click();
-  await expect(page.getByLabel("Adjective", { exact: true })).toHaveValue(
+  await expect(page.getByLabel("Adjective · có tổ chức / ngăn nắp", { exact: true })).toHaveValue(
     "organized",
   );
-  await expect(page.getByLabel("Adverb", { exact: true })).toHaveValue(
+  await expect(page.getByLabel("Adverb · về mặt tổ chức", { exact: true })).toHaveValue(
     "organizationally",
   );
   await page

@@ -24,6 +24,7 @@ import {
   labels,
   familyInputSchema,
   type Family,
+  type FamilyInput,
   type Selection,
   selectedFamilies,
   normalize,
@@ -45,7 +46,7 @@ import {
   approvedImport,
   approvedVariants,
   vocabularySource,
-  nounMeanings,
+  partMeanings,
 } from "../../lib/word-families/vocabulary";
 const empty = {
   meaning_vi: "",
@@ -88,6 +89,7 @@ export function WordLibrary({
       id?: string;
       fields: typeof empty;
       nounMeanings?: Record<string, string>;
+      formMeanings?: Family["formMeanings"];
     }>(),
     [deleting, setDeleting] = useState<Family>(),
     [rows, setRows] = useState<ImportRows>(),
@@ -249,7 +251,12 @@ export function WordLibrary({
                     ]),
                   ),
                 });
-                await saveFamily(data, editor.id, editor.nounMeanings);
+                await saveFamily(
+                  data,
+                  editor.id,
+                  editor.nounMeanings,
+                  editor.formMeanings,
+                );
                 setEditor(undefined);
                 setNotice("Đã lưu word family.");
               });
@@ -297,64 +304,85 @@ export function WordLibrary({
                 </VStack>
               ))}
             </Grid>
-            {editor.fields.noun.split("|").filter((v) => v.trim()).length >
-              1 && (
-              <VStack gap={3}>
-                <Text as="p">Nghĩa riêng của từng Noun</Text>
-                <Text as="p">
-                  Điền nghĩa tiếng Việt để tách ô luyện. Hai cách viết cùng
-                  nghĩa có thể dùng cùng một nghĩa; từ chưa có nghĩa riêng sẽ
-                  không thành ô phụ bắt buộc.
-                </Text>
-                {editor.fields.noun
-                  .split("|")
-                  .map((word) => word.trim())
-                  .filter(Boolean)
-                  .map((word) => {
-                    const normalized = normalize(word);
-                    const suggested =
-                      nounMeanings({
-                        id: editor.id ?? "editor",
-                        updatedAt: 0,
-                        data: {
-                          meaning_vi: editor.fields.meaning_vi,
-                          noun: editor.fields.noun
-                            .split("|")
-                            .map((w) => w.trim())
-                            .filter(Boolean),
-                          adjective: [],
-                          adverb: [],
-                          verb: [],
-                        },
-                        nounMeanings: editor.nounMeanings,
-                      })[normalized] ?? "";
-                    return (
-                      <VStack key={normalized} gap={2}>
-                        <Text as="p">{word}</Text>
-                        <Input
-                          aria-label={`Nghĩa Noun: ${word}`}
-                          maxLength={500}
-                          disabled={busy}
-                          value={
-                            typeof editor.nounMeanings?.[normalized] ===
-                            "string"
-                              ? editor.nounMeanings[normalized]
-                              : suggested
-                          }
-                          onChange={(e) =>
-                            setEditor({
-                              ...editor,
-                              nounMeanings: {
-                                ...editor.nounMeanings,
-                                [normalized]: e.target.value,
-                              },
-                            })
-                          }
-                        />
-                      </VStack>
-                    );
-                  })}
-              </VStack>
+            {parts.map(
+              (part) =>
+                editor.fields[part].split("|").filter((v) => v.trim()).length >
+                  0 && (
+                  <VStack key={part} gap={3}>
+                    <Text as="p">Nghĩa riêng của từng {labels[part]}</Text>
+                    <Text as="p">
+                      Mỗi nghĩa khác nhau có một ô luyện. Các cách viết cùng
+                      nghĩa dùng chung nghĩa tiếng Việt; không tự tạo dạng từ
+                      còn thiếu.
+                    </Text>
+                    {editor.fields[part]
+                      .split("|")
+                      .map((word) => word.trim())
+                      .filter(Boolean)
+                      .map((word) => {
+                        const normalized = normalize(word);
+                        const family = {
+                          id: editor.id ?? "editor",
+                          updatedAt: 0,
+                          data: {
+                            meaning_vi: editor.fields.meaning_vi,
+                            ...Object.fromEntries(
+                              parts.map((p) => [
+                                p,
+                                editor.fields[p]
+                                  .split("|")
+                                  .map((w) => w.trim())
+                                  .filter(Boolean),
+                              ]),
+                            ),
+                          } as FamilyInput,
+                          nounMeanings: editor.nounMeanings,
+                          formMeanings: editor.formMeanings,
+                        };
+                        const suggested =
+                          partMeanings(family, part)[normalized] ?? "";
+                        const custom =
+                          part === "noun"
+                            ? editor.nounMeanings?.[normalized]
+                            : editor.formMeanings?.[part]?.[normalized];
+                        return (
+                          <VStack key={normalized} gap={2}>
+                            <Text as="p">{word}</Text>
+                            <Input
+                              aria-label={`Nghĩa ${labels[part]}: ${word}`}
+                              maxLength={500}
+                              disabled={busy}
+                              value={
+                                typeof custom === "string" ? custom : suggested
+                              }
+                              onChange={(e) =>
+                                setEditor(
+                                  part === "noun"
+                                    ? {
+                                        ...editor,
+                                        nounMeanings: {
+                                          ...editor.nounMeanings,
+                                          [normalized]: e.target.value,
+                                        },
+                                      }
+                                    : {
+                                        ...editor,
+                                        formMeanings: {
+                                          ...editor.formMeanings,
+                                          [part]: {
+                                            ...editor.formMeanings?.[part],
+                                            [normalized]: e.target.value,
+                                          },
+                                        },
+                                      },
+                                )
+                              }
+                            />
+                          </VStack>
+                        );
+                      })}
+                  </VStack>
+                ),
             )}
             <HStack className="flex" gap={2}>
               <Button type="submit" size="sm" disabled={busy}>
@@ -690,6 +718,7 @@ export function WordLibrary({
                               openEditor({
                                 id: f.id,
                                 nounMeanings: f.nounMeanings,
+                                formMeanings: f.formMeanings,
                                 fields: {
                                   meaning_vi: f.data.meaning_vi,
                                   ...Object.fromEntries(

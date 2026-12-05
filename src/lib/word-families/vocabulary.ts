@@ -1,5 +1,6 @@
 import data from "./approved-vocabulary.json";
 import reviewedNouns from "./reviewed-noun-meanings.json";
+import reviewedForms from "./reviewed-form-meanings.json";
 import type { Family, FamilyInput, Part } from "./model";
 
 export const cefrLevels = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
@@ -158,13 +159,67 @@ export function missingNounMeanings(family: Family): string[] {
     ? family.data.noun.filter((word) => !meanings[key(word)])
     : [];
 }
+export const reviewedFormCatalog = reviewedForms;
+const reviewedFormsByPrompt = new Map(
+  reviewedForms.families.map((f) => [key(f.meaning_vi), f]),
+);
+export function partMeanings(
+  family: Family,
+  part: Part,
+): Record<string, string> {
+  if (part === "noun") return nounMeanings(family);
+  const result: Record<string, string> = Object.create(null);
+  for (const v of approvedVariants(family).filter((v) => v.part === part))
+    for (const word of v.accepted) result[key(word)] = v.meaning_vi;
+  // Context-scoped: a homograph in another family must not acquire this sense.
+  const scoped = reviewedFormsByPrompt.get(key(family.data.meaning_vi))?.[
+    part
+  ] as Record<string, string> | undefined;
+  for (const word of family.data[part]) {
+    const normalized = key(word);
+    if (typeof scoped?.[normalized] === "string")
+      result[normalized] = scoped[normalized];
+    const custom = family.formMeanings?.[part]?.[normalized];
+    if (typeof custom === "string" && custom.trim())
+      result[normalized] = custom.trim();
+  }
+  return result;
+}
+export function missingFormMeanings(family: Family): string[] {
+  return wordParts.flatMap((part) => {
+    const meanings = partMeanings(family, part);
+    return Object.keys(meanings).length
+      ? family.data[part]
+          .filter((word) => !meanings[key(word)])
+          .map((word) => `${part}: ${word}`)
+      : [];
+  });
+}
 export function recallVariants(family: Family): RecallVariant[] {
   const known = approvedVariants(family);
-  const meanings = nounMeanings(family);
   return wordParts.flatMap((part) => {
-    if (part === "noun" && Object.keys(meanings).length) {
+    const meanings = partMeanings(family, part);
+    const scoped =
+      part === "noun"
+        ? undefined
+        : reviewedFormsByPrompt.get(key(family.data.meaning_vi))?.[part];
+    // Curated senses can deliberately share the same English spelling (e.g.
+    // directly = immediately / without an intermediary). Keep those independent.
+    if (
+      part !== "noun" &&
+      Object.keys(family.formMeanings?.[part] ?? {}).length === 0 &&
+      !family.data[part].some(
+        (w) =>
+          typeof (scoped as Record<string, string> | undefined)?.[key(w)] ===
+          "string",
+      )
+    ) {
+      const approved = known.filter((v) => v.part === part);
+      if (approved.length) return approved;
+    }
+    if (Object.keys(meanings).length) {
       const groups = new Map<string, RecallVariant>();
-      for (const word of family.data.noun) {
+      for (const word of family.data[part]) {
         const meaning = meanings[key(word)];
         if (!meaning) continue; // Never ask an extra unnamed meaning.
         const groupKey = key(meaning);
@@ -175,9 +230,9 @@ export function recallVariants(family: Family): RecallVariant[] {
         }
         const source = known.find(
           (v) =>
-            v.part === "noun" &&
+            v.part === part &&
             v.accepted.some((a) =>
-              family.data.noun.some(
+              family.data[part].some(
                 (w) =>
                   key(w) === key(a) && key(meanings[key(w)] ?? "") === groupKey,
               ),
@@ -187,7 +242,7 @@ export function recallVariants(family: Family): RecallVariant[] {
           id:
             source && ![...groups.values()].some((v) => v.id === source.id)
               ? source.id
-              : `noun-meaning:${key(word)}`,
+              : `${part}-meaning:${key(word)}`,
           part,
           meaning_vi: meaning,
           accepted: [word],
@@ -199,19 +254,18 @@ export function recallVariants(family: Family): RecallVariant[] {
       }
       return [...groups.values()];
     }
-    const variants: RecallVariant[] = known.filter((v) => v.part === part);
-    const remaining = family.data[part].filter(
-      (word) =>
-        !variants.some((v) => v.accepted.some((a) => key(a) === key(word))),
-    );
-    if (remaining.length)
-      variants.push({
-        id: `library-${part}`,
-        part,
-        meaning_vi: part === "noun" ? family.data.meaning_vi : "",
-        accepted: remaining,
-        group: family.id,
-      });
-    return variants;
+    // Preserve ordinary imports with no reviewed meanings as one alternative-answer
+    // field. Do not invent separate semantic prompts for unknown derivatives.
+    return family.data[part].length
+      ? [
+          {
+            id: `library-${part}`,
+            part,
+            meaning_vi: family.data.meaning_vi,
+            accepted: family.data[part],
+            group: family.id,
+          },
+        ]
+      : [];
   });
 }

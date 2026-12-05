@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { recallVariants } from "./vocabulary";
+import { recallVariants, partMeanings } from "./vocabulary";
 export const parts = ["noun", "adjective", "adverb", "verb"] as const;
 export type Part = (typeof parts)[number];
 export const labels: Record<Part, string> = {
@@ -45,6 +45,23 @@ export const familySchema = z
     id: z.string().uuid(),
     data: familyInputSchema,
     updatedAt: z.number(),
+    formMeanings: z
+      .object({
+        adjective: z
+          .record(z.string().min(1).max(120), z.string().trim().min(1).max(500))
+          .refine((v) => Object.keys(v).length <= 30)
+          .optional(),
+        adverb: z
+          .record(z.string().min(1).max(120), z.string().trim().min(1).max(500))
+          .refine((v) => Object.keys(v).length <= 30)
+          .optional(),
+        verb: z
+          .record(z.string().min(1).max(120), z.string().trim().min(1).max(500))
+          .refine((v) => Object.keys(v).length <= 30)
+          .optional(),
+      })
+      .strict()
+      .optional(),
     nounMeanings: z
       .record(z.string().min(1).max(120), z.string().trim().min(1).max(500))
       .refine((v) => Object.keys(v).length <= 30)
@@ -318,12 +335,30 @@ export function hasPracticeForms(family: Family) {
   return recallVariants(family).length > 0;
 }
 export function resumeRun(run: Run): Run {
-  if (run.completed) return run;
+  if (run.completed && run.questions.every((q) => !q.slots)) return run;
   return {
     ...run,
     questions: run.questions.map((q) => {
       if (!q.slots) return { ...q, verbGiven: true };
-      if (q.checked) return q;
+      if (q.checked || run.completed)
+        return {
+          ...q,
+          // Label-only repair: keep original slots, accepted answers, typed answers,
+          // and grading snapshots unchanged for checked/completed questions.
+          slots: q.slots.map((slot) => {
+            if (slot.meaning_vi.trim()) return slot;
+            const meanings = partMeanings(q.family, slot.part);
+            const translated = slot.accepted.map(
+              (word) => meanings[normalize(word)],
+            );
+            if (translated.length && translated.every(Boolean))
+              return {
+                ...slot,
+                meaning_vi: [...new Set(translated)].join(" / "),
+              };
+            return slot;
+          }),
+        };
       const slots = recallVariants(q.family).map(
         ({ id, part, meaning_vi, accepted, cefr, group }) => ({
           id,
@@ -335,15 +370,26 @@ export function resumeRun(run: Run): Run {
         }),
       );
       const variantAnswers = { ...q.variantAnswers };
-      const oldNoun = variantAnswers["library-noun"];
-      if (oldNoun) {
-        const matched = slots.filter(
+      // Match original text by exact stored alternative when a formerly grouped
+      // field becomes several named meanings. Never accept a typo by fuzzy match.
+      for (const old of q.slots) {
+        const answer = q.variantAnswers?.[old.id];
+        if (!answer) continue;
+        let matched = slots.filter(
           (s) =>
-            s.part === "noun" &&
-            s.accepted.some((a) => normalize(a) === normalize(oldNoun)),
+            s.part === old.part &&
+            s.accepted.some((a) => normalize(a) === normalize(answer)),
         );
+        if (!matched.length)
+          matched = slots.filter(
+            (s) =>
+              s.part === old.part &&
+              s.accepted.some((a) =>
+                old.accepted.some((w) => normalize(w) === normalize(a)),
+              ),
+          );
         if (matched.length === 1 && !variantAnswers[matched[0].id])
-          variantAnswers[matched[0].id] = oldNoun;
+          variantAnswers[matched[0].id] = answer;
       }
       return { ...q, slots, variantAnswers };
     }),

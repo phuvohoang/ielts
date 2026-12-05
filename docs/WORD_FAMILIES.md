@@ -59,3 +59,9 @@ At library load, an idempotent metadata backfill fills missing `Family.nounMeani
 Each separate Noun input has a non-empty Vietnamese prompt. UK/US aliases and genuinely synonymous nouns sharing a meaning use one input with explicit alternatives. An additional noun outside the reviewed coverage cannot become an unnamed compulsory field. The existing editor allows per-noun Vietnamese meanings for future custom imports. Ordinary Adjective/Adverb inputs remain present.
 
 Unchecked old semantic drafts rebuild named slots from their snapshot; matching text from the former unnamed noun slot is moved to the corresponding named slot while the original saved text is retained. Checked/completed questions and their scores remain unchanged. Recall-only metadata is stripped from AI payloads so the existing Worker contract and CEFR allowlist remain intact.
+
+## Vietnamese prompts for every imported word class
+
+The 2026-12-05 [form audit](WORD_FAMILY_FORM_AUDIT.md) completes the same 100-family imported library with 211 adjective, 82 adverb and 90 verb meanings. Together with the noun audit, all 556 imported spellings have short Vietnamese prompts. `formMeanings` is optional family-level metadata for adjective/adverb/verb; existing `nounMeanings` remains compatible. Five-column JSON/CSV import and export stay unchanged, while full backups include the optional metadata. The existing editor accepts per-spelling meanings for every class.
+
+Scoped reviewed meanings do not expand CEFR approval or AI generation. Same-meaning aliases share one input; different meanings remain independently graded. Old checked/completed sessions receive missing-label repairs only, preserving historical scoring. Unchecked drafts map exact old accepted text into the corresponding newly labelled slot and retain original raw answer keys.

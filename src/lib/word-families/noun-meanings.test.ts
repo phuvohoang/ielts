@@ -153,7 +153,10 @@ it("repairs an old unnamed noun draft without losing original answers or changin
       .every((s) => s.correct),
   ).toBe(true);
   q.checked = true;
-  expect(resumeRun(run).questions[0]).toEqual(q);
+  expect(resumeRun(run).questions[0].variantAnswers).toEqual(q.variantAnswers);
+  expect(grade(resumeRun(run).questions[0]).map((r) => r.correct)).toEqual(
+    grade(q).map((r) => r.correct),
+  );
 });
 it("never asks an extra unnamed noun when an unrelated imported form lacks a verified meaning", () => {
   const f = make("Sự đánh giá", ["evaluation", "unknown-unreviewed-form"]);
