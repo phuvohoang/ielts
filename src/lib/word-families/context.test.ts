@@ -1,9 +1,10 @@
 import "fake-indexeddb/auto";
+import { legacyRun } from "./legacy-test-fixture";
 import { beforeEach, describe, it, expect, vi, afterEach } from "vitest";
 import Dexie from "dexie";
 import { db, exportBackup, importBackup } from "../db";
 import { saveFamily, setFamilySelection, saveRun } from "./storage";
-import { createRun, type Family } from "./model";
+import { type Family } from "./model";
 import {
   contextChoices,
   eligibleContextFamilies,
@@ -256,7 +257,7 @@ describe("context generation, cache, local scoring and persistence", () => {
   it("roundtrips v9 context tables, preserves them with old backups and preserves Recall", async () => {
     mockGeneration();
     const run = await generateContextRun(settings, () => {});
-    const recall = createRun([family], 10, "all");
+    const recall = legacyRun([family], 10, "all");
     await saveRun(recall);
     const backup = await exportBackup();
     expect(backup.version).toBe(9);

@@ -1,4 +1,5 @@
 import "fake-indexeddb/auto";
+import { legacyRun } from "./legacy-test-fixture";
 import { beforeEach, expect, it } from "vitest";
 import { db, exportBackup, importBackup } from "../db";
 import {
@@ -8,7 +9,7 @@ import {
   missingNounMeanings,
   approvedFamily,
 } from "./vocabulary";
-import { createRun, resumeRun, grade, type Family } from "./model";
+import { resumeRun, grade, type Family } from "./model";
 import {
   saveFamily,
   backfillNounMeanings,
@@ -88,7 +89,7 @@ it("backfills missing meanings once and keeps words, stable IDs, selections, tim
     make("Sự đánh giá", ["evaluation", "evaluator"]).data,
   );
   await db.wordFamilySelections.put({ familyId: f.id });
-  const run = createRun([f], 10, "selected");
+  const run = legacyRun([f], 10, "selected");
   await saveRun(run);
   expect(await backfillNounMeanings()).toBe(1);
   expect(await backfillNounMeanings()).toBe(0);
@@ -126,8 +127,10 @@ it("keeps a user-edited noun meaning and leaves new noun metadata out of AI payl
 });
 it("repairs an old unnamed noun draft without losing original answers or changing checked scores", () => {
   const f = make("Sự đánh giá", ["evaluation", "evaluator"]),
-    run = createRun([f], 10, "all"),
+    run = legacyRun([f], 10, "all"),
     q = run.questions[0];
+  run.scope = undefined;
+  q.slots = recallVariants(f);
   q.slots![1] = {
     id: "library-noun",
     part: "noun",
@@ -136,7 +139,7 @@ it("repairs an old unnamed noun draft without losing original answers or changin
     group: f.id,
   };
   q.variantAnswers = {
-    "evaluate-n-1": "EVALUATION",
+    [q.slots!.find((s) => s.accepted.includes("evaluation"))!.id]: "EVALUATION",
     "library-noun": "  Evaluator  ",
   };
   const fixed = resumeRun(run).questions[0];

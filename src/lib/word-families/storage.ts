@@ -152,8 +152,15 @@ export async function checkRun(run: Run) {
     async () => {
       const current = await db.wordFamilies.get(q.family.id);
       if (current) {
-        const old = await db.wordFamilyWeaknesses.get(current.id),
-          wrong = new Set(old?.incorrect ?? []);
+        const old = await db.wordFamilyWeaknesses.get(current.id);
+        // An older open tab/history attempt cannot overwrite the new pool's weaknesses.
+        if (old?.scope && old.scope !== valid.scope) {
+          await db.wordFamilyRuns.put(checked);
+          return;
+        }
+        const wrong = new Set(
+          old && old.scope === valid.scope ? old.incorrect : [],
+        );
         const results = grade(q);
         for (const part of new Set(results.map((r) => r.part))) {
           if (
@@ -179,6 +186,7 @@ export async function checkRun(run: Run) {
           else wrong.add(part);
         }
         await db.wordFamilyWeaknesses.put({
+          scope: valid.scope,
           familyId: current.id,
           incorrect: [...wrong],
           updatedAt: Date.now(),

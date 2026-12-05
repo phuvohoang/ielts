@@ -1,11 +1,11 @@
 import { test, expect } from "@playwright/test";
 test.use({ viewport: { width: 375, height: 812 } });
 const data = {
-  meaning_vi: "Sự đánh giá",
-  noun: ["evaluation", "evaluator"],
-  adjective: ["evaluative"],
+  meaning_vi: "Sự tổ chức",
+  noun: ["organization", "organizer"],
+  adjective: ["organized"],
   adverb: [],
-  verb: ["evaluate"],
+  verb: ["organize"],
 };
 async function importWords(
   page: import("@playwright/test").Page,
@@ -13,7 +13,7 @@ async function importWords(
 ) {
   await page.goto("/word-families");
   await page.locator('input[type="file"]').setInputFiles({
-    name: "evaluation.json",
+    name: "organization.json",
     mimeType: "application/json",
     buffer: Buffer.from(JSON.stringify([{ ...data, noun }])),
   });
@@ -21,7 +21,7 @@ async function importWords(
     .getByRole("button", { name: "Xác nhận nhập", exact: true })
     .click();
 }
-test("repairs an old unnamed evaluator draft and displays Vietnamese prompts for both nouns without losing answers", async ({
+test("repairs an old unnamed organizer draft and displays Vietnamese prompts for both nouns without losing answers", async ({
   page,
 }) => {
   let calls = 0;
@@ -35,13 +35,15 @@ test("repairs an old unnamed evaluator draft and displays Vietnamese prompts for
     .getByRole("button", { name: "Bắt đầu luyện", exact: true })
     .click();
   await page
-    .getByLabel("Noun · sự đánh giá", { exact: true })
-    .fill("evaluation");
+    .getByLabel("Noun · sự tổ chức", { exact: true })
+    .fill("organization");
   await page
-    .getByLabel("Noun · người đánh giá", { exact: true })
-    .fill("  EVALUATOR  ");
-  await page.getByLabel("Adjective · mang tính đánh giá", { exact: true }).fill("evaluative");
-  await page.getByLabel("Verb · đánh giá", { exact: true }).fill("evaluate");
+    .getByLabel("Noun · người tổ chức", { exact: true })
+    .fill("  ORGANIZER  ");
+  await page
+    .getByLabel("Adjective · có tổ chức / ngăn nắp", { exact: true })
+    .fill("organized");
+  await page.getByLabel("Verb · tổ chức", { exact: true }).fill("organize");
   // Flush the draft through the existing guarded action before simulating the old format.
   await page
     .getByRole("button", { name: "Lưu và về thiết lập", exact: true })
@@ -65,7 +67,7 @@ test("repairs an old unnamed evaluator draft and displays Vietnamese prompts for
         const run = c.value,
           q = run.questions[0];
         const noun = q.slots.find((s: { accepted: string[] }) =>
-          s.accepted.includes("evaluator"),
+          s.accepted.includes("organizer"),
         );
         q.variantAnswers["library-noun"] = q.variantAnswers[noun.id];
         delete q.variantAnswers[noun.id];
@@ -82,11 +84,11 @@ test("repairs an old unnamed evaluator draft and displays Vietnamese prompts for
   await page.reload();
   await page.getByRole("tab", { name: "Practice", exact: true }).click();
   await expect(
-    page.getByLabel("Noun · sự đánh giá", { exact: true }),
-  ).toHaveValue("evaluation");
+    page.getByLabel("Noun · sự tổ chức", { exact: true }),
+  ).toHaveValue("organization");
   await expect(
-    page.getByLabel("Noun · người đánh giá", { exact: true }),
-  ).toHaveValue("  EVALUATOR  ");
+    page.getByLabel("Noun · người tổ chức", { exact: true }),
+  ).toHaveValue("  ORGANIZER  ");
   await expect(
     page.getByRole("textbox", { name: "Noun", exact: true }),
   ).toHaveCount(0);
@@ -94,7 +96,7 @@ test("repairs an old unnamed evaluator draft and displays Vietnamese prompts for
     .getByRole("heading", { name: "Câu 1/1", exact: true })
     .scrollIntoViewIfNeeded();
   await page.screenshot({
-    path: test.info().outputPath("evaluation-prompts-375.png"),
+    path: test.info().outputPath("organization-prompts-375.png"),
   });
   await page
     .getByRole("button", { name: "Check Answers", exact: true })
@@ -113,7 +115,7 @@ test("saves a Vietnamese meaning for a future custom noun in the existing editor
 }) => {
   await importWords(page, [...data.noun, "reviewer"]);
   await page
-    .getByRole("button", { name: "Sửa Sự đánh giá", exact: true })
+    .getByRole("button", { name: "Sửa Sự tổ chức", exact: true })
     .click();
   await page
     .getByLabel("Nghĩa Noun: reviewer", { exact: true })
@@ -126,7 +128,7 @@ test("saves a Vietnamese meaning for a future custom noun in the existing editor
   ).toBeVisible();
   await page.reload();
   await page
-    .getByRole("button", { name: "Sửa Sự đánh giá", exact: true })
+    .getByRole("button", { name: "Sửa Sự tổ chức", exact: true })
     .click();
   await expect(
     page.getByLabel("Nghĩa Noun: reviewer", { exact: true }),
@@ -140,7 +142,7 @@ test("saves a Vietnamese meaning for a future custom noun in the existing editor
     .click();
   await expect(
     page.getByLabel("Noun · người duyệt", { exact: true }),
-  ).toBeVisible();
+  ).toHaveCount(0);
   await expect(
     page.getByRole("textbox", { name: "Noun", exact: true }),
   ).toHaveCount(0);

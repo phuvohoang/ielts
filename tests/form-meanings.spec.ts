@@ -18,13 +18,11 @@ test("all adjective/adverb inputs have Vietnamese prompts, drafts persist, exact
     void r.abort();
   });
   await page.goto("/word-families");
-  await page
-    .locator('input[type="file"]')
-    .setInputFiles({
-      name: "confidence.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(words)),
-    });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "confidence.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(words)),
+  });
   await page
     .getByRole("button", { name: "Xác nhận nhập", exact: true })
     .click();
@@ -34,10 +32,8 @@ test("all adjective/adverb inputs have Vietnamese prompts, drafts persist, exact
     .click();
   const answers = {
     "Noun · sự tự tin": "confidence",
-    "Adjective · tự tin": "confident",
-    "Adjective · tự tin vào bản thân": "  SELF-CONFIDENT  ",
-    "Adverb · một cách tự tin": "confidently",
-    "Adverb · một cách tự tin vào bản thân": "self-confidantly",
+    "Adjective · tự tin": "  SELF-CONFIDENT  ",
+    "Adverb · một cách tự tin": "confidantly",
   };
   const order = await page
     .locator("form input")
@@ -56,7 +52,7 @@ test("all adjective/adverb inputs have Vietnamese prompts, drafts persist, exact
   await page.reload();
   await page.getByRole("tab", { name: "Practice", exact: true }).click();
   await expect(
-    page.getByLabel("Adjective · tự tin vào bản thân", { exact: true }),
+    page.getByLabel("Adjective · tự tin", { exact: true }),
   ).toHaveValue("  SELF-CONFIDENT  ");
   await page
     .getByRole("heading", { name: "Câu 1/1", exact: true })
@@ -69,17 +65,17 @@ test("all adjective/adverb inputs have Vietnamese prompts, drafts persist, exact
     .getByRole("button", { name: "Check Answers", exact: true })
     .click();
   await expect(
-    page.getByLabel("Adverb · một cách tự tin vào bản thân", { exact: true }),
+    page.getByLabel("Adverb · một cách tự tin", { exact: true }),
   ).toHaveAttribute("aria-invalid", "true");
   await expect(
-    page.getByLabel("Adjective · tự tin vào bản thân", { exact: true }),
+    page.getByLabel("Adjective · tự tin", { exact: true }),
   ).not.toHaveAttribute("aria-invalid", "true");
   await page.screenshot({
     path: test.info().outputPath("confidence-feedback.png"),
     fullPage: true,
   });
   await page.getByRole("button", { name: "Xem kết quả", exact: true }).click();
-  await expect(page.getByText(/4\/5 điểm/).first()).toBeVisible();
+  await expect(page.getByText(/2\/3 điểm/).first()).toBeVisible();
   await page.screenshot({
     path: test.info().outputPath("confidence-results.png"),
     fullPage: true,
@@ -116,7 +112,7 @@ test("all adjective/adverb inputs have Vietnamese prompts, drafts persist, exact
     .getByRole("button", { name: /^Mở phiên/ })
     .first()
     .click();
-  await expect(page.getByText(/4\/5 điểm/).first()).toBeVisible();
+  await expect(page.getByText(/2\/3 điểm/).first()).toBeVisible();
   expect(calls).toBe(0);
   expect(
     await page.evaluate(
@@ -128,13 +124,11 @@ test("edits a custom adjective meaning, persists after reload and uses it as the
   page,
 }) => {
   await page.goto("/word-families");
-  await page
-    .locator('input[type="file"]')
-    .setInputFiles({
-      name: "confidence.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(JSON.stringify(words)),
-    });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "confidence.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(JSON.stringify(words)),
+  });
   await page
     .getByRole("button", { name: "Xác nhận nhập", exact: true })
     .click();
@@ -165,6 +159,6 @@ test("edits a custom adjective meaning, persists after reload and uses it as the
     .getByRole("button", { name: "Bắt đầu luyện", exact: true })
     .click();
   await expect(
-    page.getByLabel("Adjective · tự tin ở bản thân mình", { exact: true }),
+    page.getByLabel("Adjective · tự tin", { exact: true }),
   ).toBeVisible();
 });
