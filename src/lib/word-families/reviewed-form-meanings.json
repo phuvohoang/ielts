@@ -1,0 +1,1250 @@
+{
+  "revision": 1,
+  "reviewed_on": "2026-12-05",
+  "scope": "Editorial Vietnamese prompts for existing imported Recall forms only. No new word forms, CEFR claims or expansion of the approved AI vocabulary pool. Meanings are contextual, not exhaustive dictionary senses. Past-participle forms retain the user imported word class.",
+  "references": [
+    "https://dictionary.cambridge.org/dictionary/english/self-confident",
+    "https://dictionary.cambridge.org/dictionary/english/decidedly",
+    "https://dictionary.cambridge.org/us/dictionary/english/measured",
+    "https://dictionary.cambridge.org/dictionary/english/communicative",
+    "https://dictionary.cambridge.org/us/dictionary/english/communicable"
+  ],
+  "families": [
+    {
+      "meaning_vi": "Sự đáng tin cậy / dựa vào",
+      "adjective": {
+        "reliable": "đáng tin cậy",
+        "reliant": "phụ thuộc vào"
+      },
+      "adverb": {
+        "reliably": "một cách đáng tin cậy"
+      },
+      "verb": {
+        "rely": "dựa vào / tin cậy vào"
+      }
+    },
+    {
+      "meaning_vi": "Sự từ chối",
+      "adjective": {
+        "refused": "bị từ chối"
+      },
+      "adverb": {},
+      "verb": {
+        "refuse": "từ chối"
+      }
+    },
+    {
+      "meaning_vi": "Sự khác biệt / khác nhau",
+      "adjective": {
+        "different": "khác nhau",
+        "differing": "khác nhau",
+        "differential": "khác biệt theo từng nhóm / mức",
+        "differentiated": "được phân biệt"
+      },
+      "adverb": {
+        "differently": "theo cách khác",
+        "differentially": "theo mức độ khác nhau"
+      },
+      "verb": {
+        "differ": "khác với",
+        "differentiate": "phân biệt / tạo sự khác biệt"
+      }
+    },
+    {
+      "meaning_vi": "Sự kiên nhẫn",
+      "adjective": {
+        "patient": "kiên nhẫn"
+      },
+      "adverb": {
+        "patiently": "một cách kiên nhẫn"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự nhận diện",
+      "adjective": {
+        "identifiable": "có thể nhận diện",
+        "identified": "đã được nhận diện"
+      },
+      "adverb": {
+        "identifiably": "theo cách có thể nhận diện"
+      },
+      "verb": {
+        "identify": "nhận diện / xác định danh tính"
+      }
+    },
+    {
+      "meaning_vi": "Sự giảm sút",
+      "adjective": {
+        "declining": "đang giảm sút"
+      },
+      "adverb": {},
+      "verb": {
+        "decline": "giảm sút"
+      }
+    },
+    {
+      "meaning_vi": "Hiệu suất / hiệu quả sử dụng nguồn lực",
+      "adjective": {
+        "efficient": "hiệu quả trong sử dụng nguồn lực"
+      },
+      "adverb": {
+        "efficiently": "một cách tiết kiệm nguồn lực"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự tăng trưởng",
+      "adjective": {
+        "growing": "đang tăng trưởng",
+        "grown": "đã trưởng thành"
+      },
+      "adverb": {},
+      "verb": {
+        "grow": "tăng trưởng / lớn lên"
+      }
+    },
+    {
+      "meaning_vi": "Sự giải thích",
+      "adjective": {
+        "explanatory": "mang tính giải thích",
+        "explainable": "có thể giải thích",
+        "explained": "đã được giải thích"
+      },
+      "adverb": {},
+      "verb": {
+        "explain": "giải thích"
+      }
+    },
+    {
+      "meaning_vi": "Sự chịu trách nhiệm",
+      "adjective": {
+        "responsible": "có trách nhiệm"
+      },
+      "adverb": {
+        "responsibly": "một cách có trách nhiệm"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự đánh giá / thẩm định",
+      "adjective": {
+        "assessable": "có thể đánh giá",
+        "assessed": "đã được đánh giá"
+      },
+      "adverb": {},
+      "verb": {
+        "assess": "đánh giá / thẩm định"
+      }
+    },
+    {
+      "meaning_vi": "Sự ổn định",
+      "adjective": {
+        "stable": "ổn định",
+        "stabilised": "đã được ổn định",
+        "stabilized": "đã được ổn định"
+      },
+      "adverb": {
+        "stably": "một cách ổn định"
+      },
+      "verb": {
+        "stabilise": "làm ổn định",
+        "stabilize": "làm ổn định"
+      }
+    },
+    {
+      "meaning_vi": "Sự tổ chức",
+      "adjective": {
+        "organisational": "thuộc về tổ chức",
+        "organizational": "thuộc về tổ chức",
+        "organised": "có tổ chức / ngăn nắp",
+        "organized": "có tổ chức / ngăn nắp"
+      },
+      "adverb": {
+        "organisationally": "về mặt tổ chức",
+        "organizationally": "về mặt tổ chức"
+      },
+      "verb": {
+        "organise": "tổ chức",
+        "organize": "tổ chức"
+      }
+    },
+    {
+      "meaning_vi": "Sự hoàn thành",
+      "adjective": {
+        "complete": "đầy đủ / trọn vẹn",
+        "completed": "đã hoàn thành"
+      },
+      "adverb": {
+        "completely": "hoàn toàn"
+      },
+      "verb": {
+        "complete": "hoàn thành"
+      }
+    },
+    {
+      "meaning_vi": "Sự ngạc nhiên",
+      "adjective": {
+        "surprised": "cảm thấy ngạc nhiên",
+        "surprising": "gây ngạc nhiên"
+      },
+      "adverb": {
+        "surprisingly": "một cách đáng ngạc nhiên"
+      },
+      "verb": {
+        "surprise": "làm ngạc nhiên"
+      }
+    },
+    {
+      "meaning_vi": "Sự gia tăng",
+      "adjective": {
+        "increasing": "đang gia tăng",
+        "increased": "đã tăng lên"
+      },
+      "adverb": {
+        "increasingly": "ngày càng"
+      },
+      "verb": {
+        "increase": "gia tăng"
+      }
+    },
+    {
+      "meaning_vi": "Sự quản lý",
+      "adjective": {
+        "managerial": "thuộc về quản lý",
+        "manageable": "có thể quản lý / xử lý",
+        "managed": "được quản lý"
+      },
+      "adverb": {
+        "manageably": "ở mức có thể xử lý"
+      },
+      "verb": {
+        "manage": "quản lý / xoay xở"
+      }
+    },
+    {
+      "meaning_vi": "Sự cẩn thận / quan tâm",
+      "adjective": {
+        "careful": "cẩn thận",
+        "caring": "biết quan tâm đến người khác"
+      },
+      "adverb": {
+        "carefully": "một cách cẩn thận"
+      },
+      "verb": {
+        "care": "quan tâm / chăm sóc"
+      }
+    },
+    {
+      "meaning_vi": "Sự tự tin",
+      "adjective": {
+        "confident": "tự tin",
+        "self-confident": "tự tin vào bản thân"
+      },
+      "adverb": {
+        "confidently": "một cách tự tin",
+        "self-confidently": "một cách tự tin vào bản thân"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự ô nhiễm",
+      "adjective": {
+        "polluted": "bị ô nhiễm",
+        "polluting": "gây ô nhiễm"
+      },
+      "adverb": {},
+      "verb": {
+        "pollute": "gây ô nhiễm"
+      }
+    },
+    {
+      "meaning_vi": "Sự thuận tiện",
+      "adjective": {
+        "convenient": "thuận tiện"
+      },
+      "adverb": {
+        "conveniently": "một cách thuận tiện"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự đánh giá",
+      "adjective": {
+        "evaluative": "mang tính đánh giá",
+        "evaluated": "đã được đánh giá",
+        "evaluable": "có thể đánh giá"
+      },
+      "adverb": {},
+      "verb": {
+        "evaluate": "đánh giá"
+      }
+    },
+    {
+      "meaning_vi": "Sự nguy hiểm",
+      "adjective": {
+        "dangerous": "nguy hiểm"
+      },
+      "adverb": {
+        "dangerously": "một cách nguy hiểm"
+      },
+      "verb": {
+        "endanger": "gây nguy hiểm cho"
+      }
+    },
+    {
+      "meaning_vi": "Sự giao tiếp",
+      "adjective": {
+        "communicative": "cởi mở / thích giao tiếp",
+        "communicable": "có thể truyền nhiễm"
+      },
+      "adverb": {
+        "communicatively": "về mặt giao tiếp"
+      },
+      "verb": {
+        "communicate": "giao tiếp / truyền đạt"
+      }
+    },
+    {
+      "meaning_vi": "Sự di cư",
+      "adjective": {
+        "migratory": "có tính di cư",
+        "migrant": "di cư (chỉ người / lao động)",
+        "migrating": "đang di cư"
+      },
+      "adverb": {},
+      "verb": {
+        "migrate": "di cư"
+      }
+    },
+    {
+      "meaning_vi": "Sự đóng góp",
+      "adjective": {
+        "contributory": "góp phần gây ra / tạo nên",
+        "contributing": "đang đóng góp"
+      },
+      "adverb": {},
+      "verb": {
+        "contribute": "đóng góp"
+      }
+    },
+    {
+      "meaning_vi": "Sự đầu tư",
+      "adjective": {
+        "invested": "đã được đầu tư",
+        "investable": "có thể đầu tư"
+      },
+      "adverb": {},
+      "verb": {
+        "invest": "đầu tư"
+      }
+    },
+    {
+      "meaning_vi": "Sự cạnh tranh",
+      "adjective": {
+        "competitive": "có tính cạnh tranh",
+        "competing": "đang cạnh tranh"
+      },
+      "adverb": {
+        "competitively": "một cách cạnh tranh"
+      },
+      "verb": {
+        "compete": "cạnh tranh"
+      }
+    },
+    {
+      "meaning_vi": "Sự lo lắng",
+      "adjective": {
+        "anxious": "lo lắng"
+      },
+      "adverb": {
+        "anxiously": "một cách lo lắng"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự an toàn",
+      "adjective": {
+        "safe": "an toàn"
+      },
+      "adverb": {
+        "safely": "một cách an toàn"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự cải thiện",
+      "adjective": {
+        "improved": "đã được cải thiện",
+        "improving": "đang cải thiện",
+        "improvable": "có thể cải thiện"
+      },
+      "adverb": {},
+      "verb": {
+        "improve": "cải thiện"
+      }
+    },
+    {
+      "meaning_vi": "Sự đồng ý",
+      "adjective": {
+        "agreeable": "dễ chịu / dễ đồng tình",
+        "agreed": "đã được đồng ý"
+      },
+      "adverb": {
+        "agreeably": "một cách dễ chịu"
+      },
+      "verb": {
+        "agree": "đồng ý"
+      }
+    },
+    {
+      "meaning_vi": "Sự độc lập",
+      "adjective": {
+        "independent": "độc lập"
+      },
+      "adverb": {
+        "independently": "một cách độc lập"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự bối rối",
+      "adjective": {
+        "confused": "cảm thấy bối rối",
+        "confusing": "gây bối rối"
+      },
+      "adverb": {
+        "confusingly": "theo cách gây bối rối",
+        "confusedly": "trong trạng thái bối rối"
+      },
+      "verb": {
+        "confuse": "làm bối rối"
+      }
+    },
+    {
+      "meaning_vi": "Sự khám phá",
+      "adjective": {
+        "discoverable": "có thể khám phá",
+        "discovered": "đã được khám phá"
+      },
+      "adverb": {},
+      "verb": {
+        "discover": "khám phá"
+      }
+    },
+    {
+      "meaning_vi": "Sự thực hiện / hiệu suất thực hiện",
+      "adjective": {
+        "performing": "đang biểu diễn / thực hiện"
+      },
+      "adverb": {},
+      "verb": {
+        "perform": "thực hiện / biểu diễn"
+      }
+    },
+    {
+      "meaning_vi": "Sự chính xác",
+      "adjective": {
+        "accurate": "chính xác"
+      },
+      "adverb": {
+        "accurately": "một cách chính xác"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự an ninh / bảo đảm",
+      "adjective": {
+        "secure": "an toàn / được bảo vệ"
+      },
+      "adverb": {
+        "securely": "một cách an toàn / chắc chắn"
+      },
+      "verb": {
+        "secure": "bảo vệ / bảo đảm"
+      }
+    },
+    {
+      "meaning_vi": "Sự chấp nhận",
+      "adjective": {
+        "acceptable": "có thể chấp nhận",
+        "accepted": "được chấp nhận",
+        "accepting": "biết chấp nhận / cởi mở"
+      },
+      "adverb": {
+        "acceptably": "ở mức có thể chấp nhận"
+      },
+      "verb": {
+        "accept": "chấp nhận"
+      }
+    },
+    {
+      "meaning_vi": "Ý nghĩa / tầm đáng kể",
+      "adjective": {
+        "significant": "đáng kể / có ý nghĩa"
+      },
+      "adverb": {
+        "significantly": "một cách đáng kể"
+      },
+      "verb": {
+        "signify": "biểu thị / có nghĩa là"
+      }
+    },
+    {
+      "meaning_vi": "Sự phức tạp / làm phức tạp",
+      "adjective": {
+        "complex": "phức tạp"
+      },
+      "adverb": {},
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự sẵn có",
+      "adjective": {
+        "available": "sẵn có"
+      },
+      "adverb": {},
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự xác nhận",
+      "adjective": {
+        "confirmed": "đã được xác nhận",
+        "confirmable": "có thể xác nhận",
+        "confirmatory": "mang tính xác nhận"
+      },
+      "adverb": {},
+      "verb": {
+        "confirm": "xác nhận"
+      }
+    },
+    {
+      "meaning_vi": "Sự đơn giản / đơn giản hóa",
+      "adjective": {
+        "simple": "đơn giản",
+        "simplified": "đã được đơn giản hóa"
+      },
+      "adverb": {
+        "simply": "một cách đơn giản"
+      },
+      "verb": {
+        "simplify": "đơn giản hóa"
+      }
+    },
+    {
+      "meaning_vi": "Sự bình đẳng / làm ngang bằng",
+      "adjective": {
+        "equal": "bằng nhau / bình đẳng",
+        "equalised": "đã được làm ngang bằng",
+        "equalized": "đã được làm ngang bằng"
+      },
+      "adverb": {
+        "equally": "một cách ngang nhau"
+      },
+      "verb": {
+        "equalise": "làm ngang bằng",
+        "equalize": "làm ngang bằng",
+        "equal": "bằng / sánh bằng"
+      }
+    },
+    {
+      "meaning_vi": "Sự thích nghi",
+      "adjective": {
+        "adaptable": "có khả năng thích nghi",
+        "adaptive": "giúp thích nghi",
+        "adapted": "đã được điều chỉnh cho phù hợp"
+      },
+      "adverb": {
+        "adaptively": "theo cách thích nghi"
+      },
+      "verb": {
+        "adapt": "thích nghi / điều chỉnh"
+      }
+    },
+    {
+      "meaning_vi": "Sự bảo tồn",
+      "adjective": {
+        "conserved": "được bảo tồn"
+      },
+      "adverb": {},
+      "verb": {
+        "conserve": "bảo tồn / tiết kiệm"
+      }
+    },
+    {
+      "meaning_vi": "Sự động viên / động lực",
+      "adjective": {
+        "motivated": "có động lực",
+        "motivating": "tạo động lực",
+        "motivational": "nhằm tạo động lực"
+      },
+      "adverb": {},
+      "verb": {
+        "motivate": "tạo động lực"
+      }
+    },
+    {
+      "meaning_vi": "Sự phản đối",
+      "adjective": {
+        "opposed": "phản đối",
+        "opposing": "đối lập / đối đầu",
+        "oppositional": "mang tính chống đối"
+      },
+      "adverb": {},
+      "verb": {
+        "oppose": "phản đối"
+      }
+    },
+    {
+      "meaning_vi": "Thành công",
+      "adjective": {
+        "successful": "thành công"
+      },
+      "adverb": {
+        "successfully": "một cách thành công"
+      },
+      "verb": {
+        "succeed": "thành công"
+      }
+    },
+    {
+      "meaning_vi": "Sự hỗ trợ",
+      "adjective": {
+        "supportive": "biết hỗ trợ / khích lệ",
+        "supported": "được hỗ trợ",
+        "supporting": "có vai trò hỗ trợ"
+      },
+      "adverb": {
+        "supportively": "một cách hỗ trợ / khích lệ"
+      },
+      "verb": {
+        "support": "hỗ trợ"
+      }
+    },
+    {
+      "meaning_vi": "Sự rõ ràng / làm rõ",
+      "adjective": {
+        "clear": "rõ ràng",
+        "clarified": "đã được làm rõ"
+      },
+      "adverb": {
+        "clearly": "một cách rõ ràng"
+      },
+      "verb": {
+        "clarify": "làm rõ",
+        "clear": "làm rõ / dọn sạch"
+      }
+    },
+    {
+      "meaning_vi": "Sự phụ thuộc",
+      "adjective": {
+        "dependent": "phụ thuộc",
+        "dependable": "đáng tin cậy"
+      },
+      "adverb": {
+        "dependably": "một cách đáng tin cậy"
+      },
+      "verb": {
+        "depend": "phụ thuộc vào"
+      }
+    },
+    {
+      "meaning_vi": "Sự phát minh",
+      "adjective": {
+        "inventive": "có óc phát minh",
+        "invented": "đã được phát minh"
+      },
+      "adverb": {
+        "inventively": "một cách sáng tạo / tháo vát"
+      },
+      "verb": {
+        "invent": "phát minh"
+      }
+    },
+    {
+      "meaning_vi": "Sự thoải mái",
+      "adjective": {
+        "comfortable": "thoải mái",
+        "comforting": "mang lại sự an ủi"
+      },
+      "adverb": {
+        "comfortably": "một cách thoải mái",
+        "comfortingly": "theo cách mang lại sự an ủi"
+      },
+      "verb": {
+        "comfort": "an ủi"
+      }
+    },
+    {
+      "meaning_vi": "Sự dễ dàng",
+      "adjective": {
+        "easy": "dễ dàng"
+      },
+      "adverb": {
+        "easily": "một cách dễ dàng"
+      },
+      "verb": {
+        "ease": "làm dịu / giảm bớt"
+      }
+    },
+    {
+      "meaning_vi": "Sự hiệu quả / đạt kết quả mong muốn",
+      "adjective": {
+        "effective": "hiệu quả / đạt kết quả"
+      },
+      "adverb": {
+        "effectively": "một cách hiệu quả"
+      },
+      "verb": {
+        "effect": "thực hiện / làm cho xảy ra"
+      }
+    },
+    {
+      "meaning_vi": "Sự dự đoán",
+      "adjective": {
+        "predictable": "có thể dự đoán",
+        "predictive": "mang tính dự báo",
+        "predicted": "đã được dự đoán"
+      },
+      "adverb": {
+        "predictably": "đúng như có thể dự đoán"
+      },
+      "verb": {
+        "predict": "dự đoán"
+      }
+    },
+    {
+      "meaning_vi": "Sự tham gia",
+      "adjective": {
+        "participatory": "có sự tham gia",
+        "participative": "có sự tham gia",
+        "participating": "đang tham gia"
+      },
+      "adverb": {},
+      "verb": {
+        "participate": "tham gia"
+      }
+    },
+    {
+      "meaning_vi": "Sự ứng dụng / áp dụng",
+      "adjective": {
+        "applicable": "có thể áp dụng",
+        "applied": "được ứng dụng"
+      },
+      "adverb": {},
+      "verb": {
+        "apply": "áp dụng / nộp đơn"
+      }
+    },
+    {
+      "meaning_vi": "Sự phục hồi",
+      "adjective": {
+        "recoverable": "có thể phục hồi",
+        "recovered": "đã hồi phục",
+        "recovering": "đang hồi phục"
+      },
+      "adverb": {},
+      "verb": {
+        "recover": "phục hồi / lấy lại"
+      }
+    },
+    {
+      "meaning_vi": "Sự xấu hổ",
+      "adjective": {
+        "embarrassed": "cảm thấy xấu hổ",
+        "embarrassing": "gây xấu hổ"
+      },
+      "adverb": {
+        "embarrassingly": "theo cách gây xấu hổ"
+      },
+      "verb": {
+        "embarrass": "làm xấu hổ"
+      }
+    },
+    {
+      "meaning_vi": "Sự bền vững / duy trì",
+      "adjective": {
+        "sustainable": "bền vững",
+        "sustained": "được duy trì liên tục",
+        "sustaining": "có tác dụng duy trì"
+      },
+      "adverb": {
+        "sustainably": "một cách bền vững"
+      },
+      "verb": {
+        "sustain": "duy trì"
+      }
+    },
+    {
+      "meaning_vi": "Sự đổi mới",
+      "adjective": {
+        "innovative": "có tính đổi mới",
+        "innovating": "đang đổi mới"
+      },
+      "adverb": {
+        "innovatively": "một cách đổi mới / sáng tạo"
+      },
+      "verb": {
+        "innovate": "đổi mới"
+      }
+    },
+    {
+      "meaning_vi": "Khả năng có thể xảy ra / tính khả dĩ",
+      "adjective": {
+        "possible": "có thể xảy ra / khả thi"
+      },
+      "adverb": {
+        "possibly": "có thể / có lẽ"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự giảm bớt",
+      "adjective": {
+        "reduced": "đã được giảm",
+        "reducible": "có thể giảm",
+        "reducing": "đang giảm / có tác dụng giảm"
+      },
+      "adverb": {},
+      "verb": {
+        "reduce": "giảm bớt"
+      }
+    },
+    {
+      "meaning_vi": "Sự khó khăn",
+      "adjective": {
+        "difficult": "khó khăn"
+      },
+      "adverb": {},
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự bực bội",
+      "adjective": {
+        "frustrated": "cảm thấy bực bội",
+        "frustrating": "gây bực bội"
+      },
+      "adverb": {
+        "frustratingly": "theo cách gây bực bội"
+      },
+      "verb": {
+        "frustrate": "làm bực bội / cản trở"
+      }
+    },
+    {
+      "meaning_vi": "Sự mở rộng",
+      "adjective": {
+        "expandable": "có thể mở rộng",
+        "expansive": "rộng lớn / bao quát",
+        "expanded": "đã được mở rộng",
+        "expanding": "đang mở rộng"
+      },
+      "adverb": {
+        "expansively": "một cách rộng rãi / bao quát"
+      },
+      "verb": {
+        "expand": "mở rộng"
+      }
+    },
+    {
+      "meaning_vi": "Sự đa dạng / đa dạng hóa",
+      "adjective": {
+        "diverse": "đa dạng",
+        "diversified": "đã được đa dạng hóa"
+      },
+      "adverb": {
+        "diversely": "theo nhiều cách khác nhau"
+      },
+      "verb": {
+        "diversify": "đa dạng hóa"
+      }
+    },
+    {
+      "meaning_vi": "Tầm quan trọng",
+      "adjective": {
+        "important": "quan trọng"
+      },
+      "adverb": {
+        "importantly": "về mặt quan trọng / đáng chú ý"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự quan tâm / hứng thú",
+      "adjective": {
+        "interested": "cảm thấy hứng thú",
+        "interesting": "gây hứng thú"
+      },
+      "adverb": {
+        "interestingly": "một cách thú vị"
+      },
+      "verb": {
+        "interest": "làm hứng thú"
+      }
+    },
+    {
+      "meaning_vi": "Sự chứng minh",
+      "adjective": {
+        "provable": "có thể chứng minh",
+        "proven": "đã được chứng minh",
+        "proved": "đã được chứng minh"
+      },
+      "adverb": {
+        "provably": "theo cách có thể chứng minh"
+      },
+      "verb": {
+        "prove": "chứng minh"
+      }
+    },
+    {
+      "meaning_vi": "Sự chuẩn bị",
+      "adjective": {
+        "prepared": "sẵn sàng / đã chuẩn bị",
+        "preparatory": "mang tính chuẩn bị"
+      },
+      "adverb": {},
+      "verb": {
+        "prepare": "chuẩn bị"
+      }
+    },
+    {
+      "meaning_vi": "Sự hài lòng",
+      "adjective": {
+        "satisfied": "cảm thấy hài lòng",
+        "satisfying": "mang lại sự hài lòng",
+        "satisfactory": "đạt yêu cầu / thỏa đáng",
+        "satisfiable": "có thể đáp ứng / thỏa mãn"
+      },
+      "adverb": {
+        "satisfyingly": "theo cách mang lại sự hài lòng",
+        "satisfactorily": "một cách thỏa đáng"
+      },
+      "verb": {
+        "satisfy": "làm hài lòng / đáp ứng"
+      }
+    },
+    {
+      "meaning_vi": "Sự giáo dục",
+      "adjective": {
+        "educational": "thuộc giáo dục",
+        "educated": "có học vấn",
+        "educative": "có tác dụng giáo dục"
+      },
+      "adverb": {
+        "educationally": "về mặt giáo dục"
+      },
+      "verb": {
+        "educate": "giáo dục"
+      }
+    },
+    {
+      "meaning_vi": "Sự tiếp cận",
+      "adjective": {
+        "accessible": "có thể tiếp cận",
+        "accessed": "đã được truy cập"
+      },
+      "adverb": {
+        "accessibly": "theo cách dễ tiếp cận / dễ hiểu"
+      },
+      "verb": {
+        "access": "tiếp cận / truy cập"
+      }
+    },
+    {
+      "meaning_vi": "Sự phân tích",
+      "adjective": {
+        "analytical": "mang tính phân tích",
+        "analytic": "mang tính phân tích",
+        "analysable": "có thể phân tích",
+        "analyzable": "có thể phân tích"
+      },
+      "adverb": {
+        "analytically": "theo cách phân tích"
+      },
+      "verb": {
+        "analyse": "phân tích",
+        "analyze": "phân tích"
+      }
+    },
+    {
+      "meaning_vi": "Sự so sánh",
+      "adjective": {
+        "comparative": "mang tính so sánh",
+        "comparable": "có thể so sánh",
+        "compared": "đã được so sánh"
+      },
+      "adverb": {
+        "comparatively": "một cách tương đối",
+        "comparably": "ở mức tương đương"
+      },
+      "verb": {
+        "compare": "so sánh"
+      }
+    },
+    {
+      "meaning_vi": "Sự quyết định / dứt khoát",
+      "adjective": {
+        "decisive": "quyết đoán / mang tính quyết định",
+        "decided": "rõ rệt / dứt khoát",
+        "decidable": "có thể quyết định"
+      },
+      "adverb": {
+        "decisively": "một cách quyết đoán",
+        "decidedly": "rõ ràng / chắc chắn"
+      },
+      "verb": {
+        "decide": "quyết định"
+      }
+    },
+    {
+      "meaning_vi": "Sự mô tả",
+      "adjective": {
+        "descriptive": "mang tính mô tả",
+        "describable": "có thể mô tả",
+        "described": "đã được mô tả"
+      },
+      "adverb": {
+        "descriptively": "theo cách mô tả"
+      },
+      "verb": {
+        "describe": "mô tả"
+      }
+    },
+    {
+      "meaning_vi": "Sự linh hoạt",
+      "adjective": {
+        "flexible": "linh hoạt"
+      },
+      "adverb": {
+        "flexibly": "một cách linh hoạt"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự hợp tác",
+      "adjective": {
+        "cooperative": "có tinh thần hợp tác",
+        "co-operative": "có tinh thần hợp tác"
+      },
+      "adverb": {
+        "cooperatively": "một cách hợp tác",
+        "co-operatively": "một cách hợp tác"
+      },
+      "verb": {
+        "cooperate": "hợp tác",
+        "co-operate": "hợp tác"
+      }
+    },
+    {
+      "meaning_vi": "Sự cải cách",
+      "adjective": {
+        "reformed": "đã được cải cách",
+        "reformist": "ủng hộ cải cách"
+      },
+      "adverb": {},
+      "verb": {
+        "reform": "cải cách"
+      }
+    },
+    {
+      "meaning_vi": "Sự khuyến khích",
+      "adjective": {
+        "encouraging": "mang tính khích lệ",
+        "encouraged": "được khích lệ"
+      },
+      "adverb": {
+        "encouragingly": "theo cách khích lệ"
+      },
+      "verb": {
+        "encourage": "khuyến khích"
+      }
+    },
+    {
+      "meaning_vi": "Sự phổ biến",
+      "adjective": {
+        "popular": "phổ biến / được yêu thích",
+        "popularised": "đã được phổ biến rộng rãi",
+        "popularized": "đã được phổ biến rộng rãi"
+      },
+      "adverb": {
+        "popularly": "một cách phổ biến"
+      },
+      "verb": {
+        "popularise": "phổ biến rộng rãi",
+        "popularize": "phổ biến rộng rãi"
+      }
+    },
+    {
+      "meaning_vi": "Sự sản xuất / tạo ra sản phẩm",
+      "adjective": {
+        "productive": "có năng suất / hữu ích",
+        "produced": "đã được sản xuất",
+        "producible": "có thể sản xuất"
+      },
+      "adverb": {
+        "productively": "một cách có năng suất"
+      },
+      "verb": {
+        "produce": "sản xuất / tạo ra"
+      }
+    },
+    {
+      "meaning_vi": "Sự công bằng",
+      "adjective": {
+        "fair": "công bằng"
+      },
+      "adverb": {
+        "fairly": "một cách công bằng"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự tiêu thụ",
+      "adjective": {
+        "consumable": "có thể tiêu thụ / dùng hết",
+        "consuming": "chiếm hết thời gian / tâm trí"
+      },
+      "adverb": {},
+      "verb": {
+        "consume": "tiêu thụ"
+      }
+    },
+    {
+      "meaning_vi": "Sự phát triển",
+      "adjective": {
+        "developed": "đã phát triển",
+        "developing": "đang phát triển",
+        "developmental": "thuộc về sự phát triển",
+        "developable": "có thể phát triển"
+      },
+      "adverb": {
+        "developmentally": "về mặt phát triển"
+      },
+      "verb": {
+        "develop": "phát triển"
+      }
+    },
+    {
+      "meaning_vi": "Xác suất / khả năng có thể xảy ra",
+      "adjective": {
+        "probable": "có khả năng xảy ra"
+      },
+      "adverb": {
+        "probably": "có lẽ / nhiều khả năng"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự thất vọng",
+      "adjective": {
+        "disappointed": "cảm thấy thất vọng",
+        "disappointing": "gây thất vọng"
+      },
+      "adverb": {
+        "disappointingly": "theo cách gây thất vọng"
+      },
+      "verb": {
+        "disappoint": "làm thất vọng"
+      }
+    },
+    {
+      "meaning_vi": "Sự cần thiết",
+      "adjective": {
+        "necessary": "cần thiết"
+      },
+      "adverb": {
+        "necessarily": "nhất thiết / tất yếu"
+      },
+      "verb": {
+        "necessitate": "khiến trở nên cần thiết"
+      }
+    },
+    {
+      "meaning_vi": "Sự nghiên cứu",
+      "adjective": {
+        "researched": "đã được nghiên cứu",
+        "researchable": "có thể nghiên cứu"
+      },
+      "adverb": {},
+      "verb": {
+        "research": "nghiên cứu"
+      }
+    },
+    {
+      "meaning_vi": "Sự đo lường",
+      "adjective": {
+        "measurable": "có thể đo lường",
+        "measured": "điềm tĩnh / có cân nhắc"
+      },
+      "adverb": {
+        "measurably": "ở mức có thể đo lường"
+      },
+      "verb": {
+        "measure": "đo lường"
+      }
+    },
+    {
+      "meaning_vi": "Sự sáng tạo / tạo ra",
+      "adjective": {
+        "creative": "sáng tạo",
+        "created": "đã được tạo ra"
+      },
+      "adverb": {
+        "creatively": "một cách sáng tạo"
+      },
+      "verb": {
+        "create": "tạo ra"
+      }
+    },
+    {
+      "meaning_vi": "Sự khả thi",
+      "adjective": {
+        "feasible": "khả thi"
+      },
+      "adverb": {
+        "feasibly": "theo cách khả thi"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự chắc chắn",
+      "adjective": {
+        "certain": "chắc chắn"
+      },
+      "adverb": {
+        "certainly": "chắc chắn"
+      },
+      "verb": {}
+    },
+    {
+      "meaning_vi": "Sự bảo vệ",
+      "adjective": {
+        "protective": "có tác dụng bảo vệ",
+        "protected": "được bảo vệ",
+        "protectable": "có thể bảo vệ"
+      },
+      "adverb": {
+        "protectively": "theo cách bảo vệ / che chở"
+      },
+      "verb": {
+        "protect": "bảo vệ"
+      }
+    },
+    {
+      "meaning_vi": "Sự quan sát",
+      "adjective": {
+        "observable": "có thể quan sát",
+        "observant": "hay để ý / tinh ý",
+        "observational": "dựa trên quan sát",
+        "observed": "đã được quan sát"
+      },
+      "adverb": {
+        "observably": "theo cách có thể quan sát",
+        "observantly": "với sự chú ý tinh tường"
+      },
+      "verb": {
+        "observe": "quan sát"
+      }
+    }
+  ]
+}

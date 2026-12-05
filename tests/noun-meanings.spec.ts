@@ -40,7 +40,7 @@ test("repairs an old unnamed evaluator draft and displays Vietnamese prompts for
   await page
     .getByLabel("Noun · người đánh giá", { exact: true })
     .fill("  EVALUATOR  ");
-  await page.getByLabel("Adjective", { exact: true }).fill("evaluative");
+  await page.getByLabel("Adjective · mang tính đánh giá", { exact: true }).fill("evaluative");
   await page.getByLabel("Verb · đánh giá", { exact: true }).fill("evaluate");
   // Flush the draft through the existing guarded action before simulating the old format.
   await page

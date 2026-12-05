@@ -1,5 +1,5 @@
 import { previewImport } from "./import";
-import { nounMeanings } from "./vocabulary";
+import { nounMeanings, partMeanings, reviewedFormCatalog } from "./vocabulary";
 import { db } from "../db";
 import {
   selectionSchema,
@@ -31,10 +31,31 @@ function retainNounMeanings(
   );
   return Object.keys(values).length ? { nounMeanings: values } : {};
 }
+function retainFormMeanings(
+  data: FamilyInput,
+  meanings?: Family["formMeanings"],
+) {
+  const values = Object.fromEntries(
+    (["adjective", "adverb", "verb"] as const).map((part) => [
+      part,
+      Object.fromEntries(
+        Object.entries(meanings?.[part] ?? {})
+          .filter(
+            ([word, meaning]) =>
+              meaning.trim() &&
+              data[part].some((w) => normalize(w) === normalize(word)),
+          )
+          .map(([word, meaning]) => [normalize(word), meaning.trim()]),
+      ),
+    ]),
+  );
+  return meanings ? { formMeanings: values } : {};
+}
 export async function saveFamily(
   data: FamilyInput,
   id?: string,
   nounMeanings?: Record<string, string>,
+  formMeanings?: Family["formMeanings"],
 ) {
   const valid = familyInputSchema.parse(data);
   return db.transaction("rw", db.wordFamilies, async () => {
@@ -56,6 +77,10 @@ export async function saveFamily(
       ...retainNounMeanings(
         valid,
         nounMeanings ?? rows.find((r) => r.id === id)?.nounMeanings,
+      ),
+      ...retainFormMeanings(
+        valid,
+        formMeanings ?? rows.find((r) => r.id === id)?.formMeanings,
       ),
       updatedAt: Date.now(),
     });
@@ -84,6 +109,7 @@ export async function importFamilies(values: FamilyInput[]) {
         id: previous?.id ?? crypto.randomUUID(),
         data: row.data!,
         ...retainNounMeanings(row.data!, previous?.nounMeanings),
+        ...retainFormMeanings(row.data!, previous?.formMeanings),
         updatedAt: Date.now(),
       });
     }
@@ -136,6 +162,12 @@ export async function checkRun(run: Run) {
               JSON.stringify(q.family.nounMeanings ?? {})
           )
             continue;
+          if (
+            part !== "noun" &&
+            JSON.stringify(current.formMeanings?.[part] ?? {}) !==
+              JSON.stringify(q.family.formMeanings?.[part] ?? {})
+          )
+            continue;
           // Keep old runs readable without letting stale keys change current weaknesses.
           if (
             JSON.stringify(current.data[part].map(normalize).sort()) !==
@@ -181,8 +213,43 @@ export async function backfillNounMeanings() {
     return updated;
   });
 }
+export async function backfillFormMeanings() {
+  return db.transaction("rw", db.wordFamilies, async () => {
+    let updated = 0;
+    for (const family of await db.wordFamilies.toArray()) {
+      const formMeanings = { ...family.formMeanings };
+      let changed = false;
+      const scoped = reviewedFormCatalog.families.find(
+        (f) => normalize(f.meaning_vi) === normalize(family.data.meaning_vi),
+      );
+      for (const part of ["adjective", "adverb", "verb"] as const) {
+        const missing = Object.entries(partMeanings(family, part)).filter(
+          ([word]) =>
+            !family.formMeanings?.[part]?.[word] &&
+            typeof (scoped?.[part] as Record<string, string> | undefined)?.[
+              word
+            ] === "string",
+        );
+        if (missing.length) {
+          formMeanings[part] = {
+            ...Object.fromEntries(missing),
+            ...formMeanings[part],
+          };
+          changed = true;
+        }
+      }
+      if (!changed) continue;
+      await db.wordFamilies.put(
+        familySchema.parse({ ...family, formMeanings }),
+      );
+      updated++;
+    }
+    return updated;
+  });
+}
 export async function loadWordFamilies() {
   await backfillNounMeanings();
+  await backfillFormMeanings();
   return db.transaction(
     "r",
     db.wordFamilySelections,
