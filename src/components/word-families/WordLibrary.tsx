@@ -26,6 +26,7 @@ import {
   type Family,
   type Selection,
   selectedFamilies,
+  normalize,
 } from "../../lib/word-families/model";
 import {
   parseImport,
@@ -44,6 +45,7 @@ import {
   approvedImport,
   approvedVariants,
   vocabularySource,
+  nounMeanings,
 } from "../../lib/word-families/vocabulary";
 const empty = {
   meaning_vi: "",
@@ -85,6 +87,7 @@ export function WordLibrary({
     [editor, setEditor] = useState<{
       id?: string;
       fields: typeof empty;
+      nounMeanings?: Record<string, string>;
     }>(),
     [deleting, setDeleting] = useState<Family>(),
     [rows, setRows] = useState<ImportRows>(),
@@ -246,7 +249,7 @@ export function WordLibrary({
                     ]),
                   ),
                 });
-                await saveFamily(data, editor.id);
+                await saveFamily(data, editor.id, editor.nounMeanings);
                 setEditor(undefined);
                 setNotice("Đã lưu word family.");
               });
@@ -294,6 +297,65 @@ export function WordLibrary({
                 </VStack>
               ))}
             </Grid>
+            {editor.fields.noun.split("|").filter((v) => v.trim()).length >
+              1 && (
+              <VStack gap={3}>
+                <Text as="p">Nghĩa riêng của từng Noun</Text>
+                <Text as="p">
+                  Điền nghĩa tiếng Việt để tách ô luyện. Hai cách viết cùng
+                  nghĩa có thể dùng cùng một nghĩa; từ chưa có nghĩa riêng sẽ
+                  không thành ô phụ bắt buộc.
+                </Text>
+                {editor.fields.noun
+                  .split("|")
+                  .map((word) => word.trim())
+                  .filter(Boolean)
+                  .map((word) => {
+                    const normalized = normalize(word);
+                    const suggested =
+                      nounMeanings({
+                        id: editor.id ?? "editor",
+                        updatedAt: 0,
+                        data: {
+                          meaning_vi: editor.fields.meaning_vi,
+                          noun: editor.fields.noun
+                            .split("|")
+                            .map((w) => w.trim())
+                            .filter(Boolean),
+                          adjective: [],
+                          adverb: [],
+                          verb: [],
+                        },
+                        nounMeanings: editor.nounMeanings,
+                      })[normalized] ?? "";
+                    return (
+                      <VStack key={normalized} gap={2}>
+                        <Text as="p">{word}</Text>
+                        <Input
+                          aria-label={`Nghĩa Noun: ${word}`}
+                          maxLength={500}
+                          disabled={busy}
+                          value={
+                            typeof editor.nounMeanings?.[normalized] ===
+                            "string"
+                              ? editor.nounMeanings[normalized]
+                              : suggested
+                          }
+                          onChange={(e) =>
+                            setEditor({
+                              ...editor,
+                              nounMeanings: {
+                                ...editor.nounMeanings,
+                                [normalized]: e.target.value,
+                              },
+                            })
+                          }
+                        />
+                      </VStack>
+                    );
+                  })}
+              </VStack>
+            )}
             <HStack className="flex" gap={2}>
               <Button type="submit" size="sm" disabled={busy}>
                 Lưu word family
@@ -627,6 +689,7 @@ export function WordLibrary({
                             onClick={() =>
                               openEditor({
                                 id: f.id,
+                                nounMeanings: f.nounMeanings,
                                 fields: {
                                   meaning_vi: f.data.meaning_vi,
                                   ...Object.fromEntries(

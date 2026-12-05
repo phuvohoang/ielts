@@ -166,23 +166,21 @@ test("organization nouns have separate Vietnamese prompts while existing adjecti
     void r.abort();
   });
   await page.goto("/word-families");
-  await page
-    .locator('input[type="file"]')
-    .setInputFiles({
-      name: "organization.json",
-      mimeType: "application/json",
-      buffer: Buffer.from(
-        JSON.stringify([
-          {
-            meaning_vi: "Sự tổ chức",
-            noun: ["organization", "organizer"],
-            adjective: ["organized"],
-            adverb: ["organizationally"],
-            verb: ["organize"],
-          },
-        ]),
-      ),
-    });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "organization.json",
+    mimeType: "application/json",
+    buffer: Buffer.from(
+      JSON.stringify([
+        {
+          meaning_vi: "Sự tổ chức",
+          noun: ["organization", "organizer"],
+          adjective: ["organized"],
+          adverb: ["organizationally"],
+          verb: ["organize"],
+        },
+      ]),
+    ),
+  });
   await page
     .getByRole("button", { name: "Xác nhận nhập", exact: true })
     .click();
@@ -191,7 +189,7 @@ test("organization nouns have separate Vietnamese prompts while existing adjecti
     .getByRole("button", { name: "Bắt đầu luyện", exact: true })
     .click();
   await expect(
-    page.getByLabel("Noun · cách tổ chức", { exact: true }),
+    page.getByLabel("Noun · sự tổ chức", { exact: true }),
   ).toBeVisible();
   await expect(
     page.getByLabel("Noun · người tổ chức", { exact: true }),
@@ -199,7 +197,7 @@ test("organization nouns have separate Vietnamese prompts while existing adjecti
   await page.getByLabel("Adjective", { exact: true }).fill("organized");
   await page.getByLabel("Adverb", { exact: true }).fill("organizationally");
   await page
-    .getByLabel("Noun · cách tổ chức", { exact: true })
+    .getByLabel("Noun · sự tổ chức", { exact: true })
     .fill("organization");
   await page
     .getByLabel("Noun · người tổ chức", { exact: true })

@@ -165,7 +165,9 @@ it("upgrades v7 vocabulary/history without selecting any words or changing answe
   old.close();
   await db.open();
   const loaded = await loadWordFamilies();
-  expect(loaded.families).toEqual([family]);
+  expect(loaded.families).toEqual([
+    { ...family, nounMeanings: { accuracy: "độ chính xác" } },
+  ]);
   expect(loaded.runs[0].questions[0].variantAnswers?.["accurate-n-1"]).toBe(
     "original draft",
   );

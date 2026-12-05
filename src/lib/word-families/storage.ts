@@ -1,4 +1,5 @@
 import { previewImport } from "./import";
+import { nounMeanings } from "./vocabulary";
 import { db } from "../db";
 import {
   selectionSchema,
@@ -15,7 +16,26 @@ import {
   type Run,
 } from "./model";
 // Clock reads timestamp library changes, attempts and persisted drafts.
-export async function saveFamily(data: FamilyInput, id?: string) {
+function retainNounMeanings(
+  data: FamilyInput,
+  meanings?: Record<string, string>,
+) {
+  const values = Object.fromEntries(
+    Object.entries(meanings ?? {})
+      .filter(
+        ([word, meaning]) =>
+          meaning.trim() &&
+          data.noun.some((n) => normalize(n) === normalize(word)),
+      )
+      .map(([word, meaning]) => [normalize(word), meaning.trim()]),
+  );
+  return Object.keys(values).length ? { nounMeanings: values } : {};
+}
+export async function saveFamily(
+  data: FamilyInput,
+  id?: string,
+  nounMeanings?: Record<string, string>,
+) {
   const valid = familyInputSchema.parse(data);
   return db.transaction("rw", db.wordFamilies, async () => {
     if (id && !(await db.wordFamilies.get(id)))
@@ -33,6 +53,10 @@ export async function saveFamily(data: FamilyInput, id?: string) {
     const row = familySchema.parse({
       id: id ?? crypto.randomUUID(),
       data: valid,
+      ...retainNounMeanings(
+        valid,
+        nounMeanings ?? rows.find((r) => r.id === id)?.nounMeanings,
+      ),
       updatedAt: Date.now(),
     });
     await db.wordFamilies.put(row);
@@ -59,6 +83,7 @@ export async function importFamilies(values: FamilyInput[]) {
       writes.set(row.target, {
         id: previous?.id ?? crypto.randomUUID(),
         data: row.data!,
+        ...retainNounMeanings(row.data!, previous?.nounMeanings),
         updatedAt: Date.now(),
       });
     }
@@ -105,6 +130,12 @@ export async function checkRun(run: Run) {
           wrong = new Set(old?.incorrect ?? []);
         const results = grade(q);
         for (const part of new Set(results.map((r) => r.part))) {
+          if (
+            part === "noun" &&
+            JSON.stringify(current.nounMeanings ?? {}) !==
+              JSON.stringify(q.family.nounMeanings ?? {})
+          )
+            continue;
           // Keep old runs readable without letting stale keys change current weaknesses.
           if (
             JSON.stringify(current.data[part].map(normalize).sort()) !==
@@ -126,7 +157,32 @@ export async function checkRun(run: Run) {
   );
   return checked;
 }
+export async function backfillNounMeanings() {
+  return db.transaction("rw", db.wordFamilies, async () => {
+    let updated = 0;
+    for (const family of await db.wordFamilies.toArray()) {
+      const meanings = nounMeanings(family);
+      const missing = Object.entries(meanings).filter(
+        ([word]) => !family.nounMeanings?.[word],
+      );
+      if (!missing.length) continue;
+      // Keep IDs, dictionary forms, selections, timestamps and history intact.
+      await db.wordFamilies.put(
+        familySchema.parse({
+          ...family,
+          nounMeanings: {
+            ...Object.fromEntries(missing),
+            ...family.nounMeanings,
+          },
+        }),
+      );
+      updated++;
+    }
+    return updated;
+  });
+}
 export async function loadWordFamilies() {
+  await backfillNounMeanings();
   return db.transaction(
     "r",
     db.wordFamilySelections,

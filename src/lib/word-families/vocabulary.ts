@@ -1,4 +1,5 @@
 import data from "./approved-vocabulary.json";
+import reviewedNouns from "./reviewed-noun-meanings.json";
 import type { Family, FamilyInput, Part } from "./model";
 
 export const cefrLevels = ["A1", "A2", "B1", "B2", "C1", "C2"] as const;
@@ -63,7 +64,8 @@ export function approvedFamily(
   );
   if (!variants.length) return undefined;
   return {
-    ...family,
+    id: family.id,
+    updatedAt: family.updatedAt,
     data: {
       meaning_vi: family.data.meaning_vi,
       ...Object.fromEntries(
@@ -113,9 +115,90 @@ export function isApprovedAnswer(family: Family, part: Part, answer: string) {
 export type RecallVariant = Omit<ApprovedVariant, "cefr" | "evidence"> & {
   cefr?: Cefr;
 };
+// Editorial Vietnamese meanings for the 100-family imported library audited
+// on 2026-12-05. These do not approve CEFR levels or expand the AI pool.
+export const reviewedNounCatalog = reviewedNouns;
+const reviewedByPrompt = new Map<string, Record<string, string>>(
+  reviewedNouns.families.map((f) => [
+    key(f.meaning_vi),
+    Object.fromEntries(
+      Object.entries(f.nouns).filter(([, v]) => typeof v === "string"),
+    ),
+  ]),
+);
+const reviewedDefaults: Record<string, string> = Object.assign(
+  {},
+  ...reviewedByPrompt.values(),
+);
+export function nounMeanings(family: Family): Record<string, string> {
+  const result: Record<string, string> = Object.create(null);
+  for (const v of approvedVariants(family).filter((v) => v.part === "noun"))
+    for (const word of v.accepted) result[key(word)] = v.meaning_vi;
+  const scoped = reviewedByPrompt.get(key(family.data.meaning_vi));
+  for (const word of family.data.noun) {
+    const normalized = key(word);
+    if (typeof scoped?.[normalized] === "string")
+      result[normalized] = scoped[normalized];
+    else if (
+      !result[normalized] &&
+      typeof reviewedDefaults[normalized] === "string"
+    )
+      result[normalized] = reviewedDefaults[normalized];
+    const custom = family.nounMeanings?.[normalized];
+    if (typeof custom === "string" && custom.trim())
+      result[normalized] = custom.trim();
+  }
+  return result;
+}
+export function missingNounMeanings(family: Family): string[] {
+  const meanings = nounMeanings(family);
+  // A single ordinary Noun input uses the family's Vietnamese prompt. Extra
+  // distinct Noun inputs require their own explicit/reviewed meanings.
+  return Object.keys(meanings).length
+    ? family.data.noun.filter((word) => !meanings[key(word)])
+    : [];
+}
 export function recallVariants(family: Family): RecallVariant[] {
   const known = approvedVariants(family);
+  const meanings = nounMeanings(family);
   return wordParts.flatMap((part) => {
+    if (part === "noun" && Object.keys(meanings).length) {
+      const groups = new Map<string, RecallVariant>();
+      for (const word of family.data.noun) {
+        const meaning = meanings[key(word)];
+        if (!meaning) continue; // Never ask an extra unnamed meaning.
+        const groupKey = key(meaning);
+        const existing = groups.get(groupKey);
+        if (existing) {
+          existing.accepted.push(word);
+          continue;
+        }
+        const source = known.find(
+          (v) =>
+            v.part === "noun" &&
+            v.accepted.some((a) =>
+              family.data.noun.some(
+                (w) =>
+                  key(w) === key(a) && key(meanings[key(w)] ?? "") === groupKey,
+              ),
+            ),
+        );
+        groups.set(groupKey, {
+          id:
+            source && ![...groups.values()].some((v) => v.id === source.id)
+              ? source.id
+              : `noun-meaning:${key(word)}`,
+          part,
+          meaning_vi: meaning,
+          accepted: [word],
+          group: family.id,
+          ...(source && key(source.meaning_vi) === groupKey
+            ? { cefr: source.cefr }
+            : {}),
+        });
+      }
+      return [...groups.values()];
+    }
     const variants: RecallVariant[] = known.filter((v) => v.part === part);
     const remaining = family.data[part].filter(
       (word) =>
@@ -125,7 +208,7 @@ export function recallVariants(family: Family): RecallVariant[] {
       variants.push({
         id: `library-${part}`,
         part,
-        meaning_vi: "",
+        meaning_vi: part === "noun" ? family.data.meaning_vi : "",
         accepted: remaining,
         group: family.id,
       });
