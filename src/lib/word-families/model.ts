@@ -45,6 +45,10 @@ export const familySchema = z
     id: z.string().uuid(),
     data: familyInputSchema,
     updatedAt: z.number(),
+    nounMeanings: z
+      .record(z.string().min(1).max(120), z.string().trim().min(1).max(500))
+      .refine((v) => Object.keys(v).length <= 30)
+      .optional(),
   })
   .strict();
 export type Family = z.infer<typeof familySchema>;
@@ -78,16 +82,12 @@ export const questionSchema = z
     answers: answerSchema,
     checked: z.boolean(),
     verbGiven: z.boolean().optional(),
-    slots: z.array(semanticSlotSchema).min(1).max(12).optional(),
+    slots: z.array(semanticSlotSchema).min(1).max(120).optional(),
     variantAnswers: z.record(z.string(), z.string().max(500)).optional(),
   })
   .refine(
     (q) =>
-      !q.slots ||
-      (new Set(q.slots.map((s) => s.id)).size === q.slots.length &&
-        Object.keys(q.variantAnswers ?? {}).every((id) =>
-          q.slots!.some((s) => s.id === id),
-        )),
+      !q.slots || new Set(q.slots.map((s) => s.id)).size === q.slots.length,
     "Ô nghĩa không hợp lệ.",
   );
 export type Question = z.infer<typeof questionSchema>;
@@ -318,28 +318,34 @@ export function hasPracticeForms(family: Family) {
   return recallVariants(family).length > 0;
 }
 export function resumeRun(run: Run): Run {
-  return run.completed
-    ? run
-    : {
-        ...run,
-        questions: run.questions.map((q) =>
-          q.slots
-            ? q.checked
-              ? q
-              : {
-                  ...q,
-                  slots: recallVariants(q.family).map(
-                    ({ id, part, meaning_vi, accepted, cefr, group }) => ({
-                      id,
-                      part,
-                      meaning_vi,
-                      accepted,
-                      cefr,
-                      group,
-                    }),
-                  ),
-                }
-            : { ...q, verbGiven: true },
-        ),
-      };
+  if (run.completed) return run;
+  return {
+    ...run,
+    questions: run.questions.map((q) => {
+      if (!q.slots) return { ...q, verbGiven: true };
+      if (q.checked) return q;
+      const slots = recallVariants(q.family).map(
+        ({ id, part, meaning_vi, accepted, cefr, group }) => ({
+          id,
+          part,
+          meaning_vi,
+          accepted,
+          cefr,
+          group,
+        }),
+      );
+      const variantAnswers = { ...q.variantAnswers };
+      const oldNoun = variantAnswers["library-noun"];
+      if (oldNoun) {
+        const matched = slots.filter(
+          (s) =>
+            s.part === "noun" &&
+            s.accepted.some((a) => normalize(a) === normalize(oldNoun)),
+        );
+        if (matched.length === 1 && !variantAnswers[matched[0].id])
+          variantAnswers[matched[0].id] = oldNoun;
+      }
+      return { ...q, slots, variantAnswers };
+    }),
+  };
 }

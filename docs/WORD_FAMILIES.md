@@ -48,3 +48,14 @@ Existing `/api/word-families/context` origin/body/rate/provider guards, batches 
 ## Verification
 
 Unit tests cover source evidence completeness, 100-root scope, all 12 topics, every class, positive/negative and -ed/-ing distinctions, wrong-meaning rejection, explicit UK/US alternatives, absent forms, independent drafts/scoring/weaknesses, selection/CRUD/import/backup compatibility, legacy history, B1/B2 planning, C1/foreign variant rejection, cache and Worker guards. Browser tests cover actual import preview/confirmation, 375px fixed fields, separate Verb/Adverb senses, mobile overflow, feedback, original answers, results, retry, refresh, navigation, retained selections and zero AI requests in Recall. Mock-provider tests check orchestration and rejection rather than claiming to validate English grammar.
+
+
+## Complete Vietnamese prompts for imported nouns (2026-12-05)
+
+The actual imported library was exported through its existing UI and audited: 100 family prompts / 173 noun spellings. `reviewed-noun-meanings.json` contains original short Vietnamese teaching labels for every noun in that library, scoped to the family's Vietnamese heading. Ambiguous distinctions (e.g. evaluator, assessor, dependability, completeness, identifier, predictor, stabilizer) were checked against the linked Cambridge definitions. This is semantic coverage, not a new CEFR classification or expansion of the AI pool.
+
+At library load, an idempotent metadata backfill fills missing `Family.nounMeanings` while retaining stable IDs, all five imported fields, timestamps, selections and prior runs. User-entered translations take precedence. JSON/CSV vocabulary files retain the original five-field format; the existing full backup includes this optional family metadata. Import upserts and ordinary edits retain meanings for surviving noun spellings.
+
+Each separate Noun input has a non-empty Vietnamese prompt. UK/US aliases and genuinely synonymous nouns sharing a meaning use one input with explicit alternatives. An additional noun outside the reviewed coverage cannot become an unnamed compulsory field. The existing editor allows per-noun Vietnamese meanings for future custom imports. Ordinary Adjective/Adverb inputs remain present.
+
+Unchecked old semantic drafts rebuild named slots from their snapshot; matching text from the former unnamed noun slot is moved to the corresponding named slot while the original saved text is retained. Checked/completed questions and their scores remain unchanged. Recall-only metadata is stripped from AI payloads so the existing Worker contract and CEFR allowlist remain intact.

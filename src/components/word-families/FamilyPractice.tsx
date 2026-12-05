@@ -1,3 +1,4 @@
+import { missingNounMeanings } from "../../lib/word-families/vocabulary";
 import { Grid } from "@astryxdesign/core/Grid";
 import { Heading as UIHeading } from "../astryx/typography";
 import { HStack } from "@astryxdesign/core/HStack";
@@ -377,6 +378,14 @@ export function FamilyPractice({
               </>
             )}
           </UIHeading>
+          {q.slots && missingNounMeanings(q.family).length > 0 && (
+            <Text as="p" role="status">
+              Có Noun chưa có nghĩa tiếng Việt riêng nên chưa tạo ô phụ và không
+              tính điểm. Bạn có thể bổ sung trong Word Library → Sửa → Nghĩa
+              riêng của từng Noun, rồi tạo bài mới. Các ô Adjective/Adverb vẫn
+              giữ nguyên.
+            </Text>
+          )}
           {q.checked && q.slots && (
             <VStack gap={3} aria-label="Nhóm nghĩa sau kiểm tra">
               <Text as="p">

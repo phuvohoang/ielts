@@ -1,0 +1,692 @@
+{
+  "revision": 1,
+  "reviewed_on": "2026-12-05",
+  "scope": "Vietnamese teaching meanings for imported Recall nouns; not CEFR approval or AI-pool membership. Meanings are scoped to the library family prompt; spelling aliases and synonymous forms share a prompt.",
+  "references": [
+    "https://dictionary.cambridge.org/dictionary/english/evaluator",
+    "https://dictionary.cambridge.org/dictionary/english/assessor",
+    "https://dictionary.cambridge.org/dictionary/english/dependability",
+    "https://dictionary.cambridge.org/dictionary/english/completeness",
+    "https://dictionary.cambridge.org/dictionary/english/stabilization",
+    "https://dictionary.cambridge.org/us/dictionary/learner-english/equal",
+    "https://dictionary.cambridge.org/dictionary/english/manageability",
+    "https://dictionary.cambridge.org/dictionary/english/predictor",
+    "https://dictionary.cambridge.org/dictionary/english/identifier",
+    "https://dictionary.cambridge.org/us/dictionary/english/stabilizer"
+  ],
+  "families": [
+    {
+      "meaning_vi": "Sự đáng tin cậy / dựa vào",
+      "nouns": {
+        "reliability": "độ đáng tin cậy",
+        "reliance": "sự dựa vào / tin cậy vào"
+      }
+    },
+    {
+      "meaning_vi": "Sự từ chối",
+      "nouns": {
+        "refusal": "sự từ chối"
+      }
+    },
+    {
+      "meaning_vi": "Sự khác biệt / khác nhau",
+      "nouns": {
+        "difference": "sự khác biệt",
+        "differentiation": "sự phân biệt / phân hóa"
+      }
+    },
+    {
+      "meaning_vi": "Sự kiên nhẫn",
+      "nouns": {
+        "patience": "sự kiên nhẫn"
+      }
+    },
+    {
+      "meaning_vi": "Sự nhận diện",
+      "nouns": {
+        "identification": "sự nhận diện",
+        "identifier": "mã / tên định danh"
+      }
+    },
+    {
+      "meaning_vi": "Sự giảm sút",
+      "nouns": {
+        "decline": "sự giảm sút"
+      }
+    },
+    {
+      "meaning_vi": "Hiệu suất / hiệu quả sử dụng nguồn lực",
+      "nouns": {
+        "efficiency": "hiệu suất sử dụng nguồn lực"
+      }
+    },
+    {
+      "meaning_vi": "Sự tăng trưởng",
+      "nouns": {
+        "growth": "sự tăng trưởng"
+      }
+    },
+    {
+      "meaning_vi": "Sự giải thích",
+      "nouns": {
+        "explanation": "lời giải thích"
+      }
+    },
+    {
+      "meaning_vi": "Sự chịu trách nhiệm",
+      "nouns": {
+        "responsibility": "trách nhiệm"
+      }
+    },
+    {
+      "meaning_vi": "Sự đánh giá / thẩm định",
+      "nouns": {
+        "assessment": "sự đánh giá / thẩm định",
+        "assessor": "người đánh giá / thẩm định"
+      }
+    },
+    {
+      "meaning_vi": "Sự ổn định",
+      "nouns": {
+        "stability": "tình trạng ổn định",
+        "stabilisation": "quá trình làm ổn định",
+        "stabilization": "quá trình làm ổn định",
+        "stabiliser": "thiết bị / chất làm ổn định",
+        "stabilizer": "thiết bị / chất làm ổn định"
+      }
+    },
+    {
+      "meaning_vi": "Sự tổ chức",
+      "nouns": {
+        "organisation": "sự tổ chức",
+        "organization": "sự tổ chức",
+        "organiser": "người tổ chức",
+        "organizer": "người tổ chức"
+      }
+    },
+    {
+      "meaning_vi": "Sự hoàn thành",
+      "nouns": {
+        "completion": "việc hoàn thành",
+        "completeness": "sự đầy đủ / trọn vẹn"
+      }
+    },
+    {
+      "meaning_vi": "Sự ngạc nhiên",
+      "nouns": {
+        "surprise": "sự ngạc nhiên"
+      }
+    },
+    {
+      "meaning_vi": "Sự gia tăng",
+      "nouns": {
+        "increase": "sự gia tăng"
+      }
+    },
+    {
+      "meaning_vi": "Sự quản lý",
+      "nouns": {
+        "management": "việc quản lý",
+        "manager": "người quản lý",
+        "manageability": "mức độ dễ quản lý / xử lý"
+      }
+    },
+    {
+      "meaning_vi": "Sự cẩn thận / quan tâm",
+      "nouns": {
+        "care": "sự quan tâm / chăm sóc",
+        "carefulness": "sự cẩn thận",
+        "carer": "người chăm sóc"
+      }
+    },
+    {
+      "meaning_vi": "Sự tự tin",
+      "nouns": {
+        "confidence": "sự tự tin"
+      }
+    },
+    {
+      "meaning_vi": "Sự ô nhiễm",
+      "nouns": {
+        "pollution": "sự ô nhiễm",
+        "pollutant": "chất gây ô nhiễm",
+        "polluter": "người / đơn vị gây ô nhiễm"
+      }
+    },
+    {
+      "meaning_vi": "Sự thuận tiện",
+      "nouns": {
+        "convenience": "sự thuận tiện"
+      }
+    },
+    {
+      "meaning_vi": "Sự đánh giá",
+      "nouns": {
+        "evaluation": "sự đánh giá",
+        "evaluator": "người đánh giá"
+      }
+    },
+    {
+      "meaning_vi": "Sự nguy hiểm",
+      "nouns": {
+        "danger": "sự nguy hiểm"
+      }
+    },
+    {
+      "meaning_vi": "Sự giao tiếp",
+      "nouns": {
+        "communication": "sự giao tiếp / truyền đạt",
+        "communicator": "người truyền đạt / giao tiếp"
+      }
+    },
+    {
+      "meaning_vi": "Sự di cư",
+      "nouns": {
+        "migration": "sự di cư",
+        "migrant": "người di cư"
+      }
+    },
+    {
+      "meaning_vi": "Sự đóng góp",
+      "nouns": {
+        "contribution": "sự đóng góp",
+        "contributor": "người đóng góp"
+      }
+    },
+    {
+      "meaning_vi": "Sự đầu tư",
+      "nouns": {
+        "investment": "khoản / hoạt động đầu tư",
+        "investor": "nhà đầu tư"
+      }
+    },
+    {
+      "meaning_vi": "Sự cạnh tranh",
+      "nouns": {
+        "competition": "sự cạnh tranh / cuộc thi",
+        "competitor": "đối thủ / người dự thi",
+        "competitiveness": "khả năng cạnh tranh"
+      }
+    },
+    {
+      "meaning_vi": "Sự lo lắng",
+      "nouns": {
+        "anxiety": "sự lo lắng"
+      }
+    },
+    {
+      "meaning_vi": "Sự an toàn",
+      "nouns": {
+        "safety": "sự an toàn"
+      }
+    },
+    {
+      "meaning_vi": "Sự cải thiện",
+      "nouns": {
+        "improvement": "sự cải thiện"
+      }
+    },
+    {
+      "meaning_vi": "Sự đồng ý",
+      "nouns": {
+        "agreement": "sự đồng ý / thỏa thuận"
+      }
+    },
+    {
+      "meaning_vi": "Sự độc lập",
+      "nouns": {
+        "independence": "sự độc lập"
+      }
+    },
+    {
+      "meaning_vi": "Sự bối rối",
+      "nouns": {
+        "confusion": "sự bối rối / nhầm lẫn"
+      }
+    },
+    {
+      "meaning_vi": "Sự khám phá",
+      "nouns": {
+        "discovery": "sự khám phá / phát hiện",
+        "discoverer": "người khám phá / phát hiện"
+      }
+    },
+    {
+      "meaning_vi": "Sự thực hiện / hiệu suất thực hiện",
+      "nouns": {
+        "performance": "sự thực hiện / hiệu suất",
+        "performer": "người biểu diễn / thực hiện"
+      }
+    },
+    {
+      "meaning_vi": "Sự chính xác",
+      "nouns": {
+        "accuracy": "độ chính xác"
+      }
+    },
+    {
+      "meaning_vi": "Sự an ninh / bảo đảm",
+      "nouns": {
+        "security": "sự an ninh / bảo đảm"
+      }
+    },
+    {
+      "meaning_vi": "Sự chấp nhận",
+      "nouns": {
+        "acceptance": "sự chấp nhận",
+        "acceptability": "mức độ có thể chấp nhận"
+      }
+    },
+    {
+      "meaning_vi": "Ý nghĩa / tầm đáng kể",
+      "nouns": {
+        "significance": "tầm quan trọng / ý nghĩa"
+      }
+    },
+    {
+      "meaning_vi": "Sự phức tạp / làm phức tạp",
+      "nouns": {
+        "complexity": "sự phức tạp"
+      }
+    },
+    {
+      "meaning_vi": "Sự sẵn có",
+      "nouns": {
+        "availability": "tình trạng sẵn có"
+      }
+    },
+    {
+      "meaning_vi": "Sự xác nhận",
+      "nouns": {
+        "confirmation": "sự xác nhận"
+      }
+    },
+    {
+      "meaning_vi": "Sự đơn giản / đơn giản hóa",
+      "nouns": {
+        "simplicity": "tính đơn giản",
+        "simplification": "việc đơn giản hóa"
+      }
+    },
+    {
+      "meaning_vi": "Sự bình đẳng / làm ngang bằng",
+      "nouns": {
+        "equality": "sự bình đẳng",
+        "equalisation": "việc làm ngang bằng",
+        "equalization": "việc làm ngang bằng",
+        "equal": "người ngang hàng"
+      }
+    },
+    {
+      "meaning_vi": "Sự thích nghi",
+      "nouns": {
+        "adaptation": "sự thích nghi / điều chỉnh",
+        "adaptability": "khả năng thích nghi"
+      }
+    },
+    {
+      "meaning_vi": "Sự bảo tồn",
+      "nouns": {
+        "conservation": "sự bảo tồn",
+        "conservationist": "người bảo tồn thiên nhiên"
+      }
+    },
+    {
+      "meaning_vi": "Sự động viên / động lực",
+      "nouns": {
+        "motivation": "động lực",
+        "motivator": "người / yếu tố tạo động lực"
+      }
+    },
+    {
+      "meaning_vi": "Sự phản đối",
+      "nouns": {
+        "opposition": "sự phản đối / đối lập",
+        "opponent": "đối thủ / người phản đối"
+      }
+    },
+    {
+      "meaning_vi": "Thành công",
+      "nouns": {
+        "success": "sự thành công"
+      }
+    },
+    {
+      "meaning_vi": "Sự hỗ trợ",
+      "nouns": {
+        "support": "sự hỗ trợ",
+        "supporter": "người ủng hộ"
+      }
+    },
+    {
+      "meaning_vi": "Sự rõ ràng / làm rõ",
+      "nouns": {
+        "clarity": "sự rõ ràng",
+        "clarification": "việc làm rõ",
+        "clearness": "sự rõ ràng"
+      }
+    },
+    {
+      "meaning_vi": "Sự phụ thuộc",
+      "nouns": {
+        "dependence": "sự phụ thuộc",
+        "dependency": "sự phụ thuộc",
+        "dependability": "độ đáng tin cậy"
+      }
+    },
+    {
+      "meaning_vi": "Sự phát minh",
+      "nouns": {
+        "invention": "phát minh",
+        "inventor": "nhà phát minh",
+        "inventiveness": "khả năng nghĩ ra ý tưởng mới"
+      }
+    },
+    {
+      "meaning_vi": "Sự thoải mái",
+      "nouns": {
+        "comfort": "sự thoải mái"
+      }
+    },
+    {
+      "meaning_vi": "Sự dễ dàng",
+      "nouns": {
+        "ease": "sự dễ dàng"
+      }
+    },
+    {
+      "meaning_vi": "Sự hiệu quả / đạt kết quả mong muốn",
+      "nouns": {
+        "effectiveness": "hiệu quả đạt mục tiêu",
+        "effect": "tác động / kết quả"
+      }
+    },
+    {
+      "meaning_vi": "Sự dự đoán",
+      "nouns": {
+        "prediction": "lời dự đoán",
+        "predictability": "khả năng dự đoán trước",
+        "predictor": "yếu tố / dấu hiệu dự báo"
+      }
+    },
+    {
+      "meaning_vi": "Sự tham gia",
+      "nouns": {
+        "participation": "sự tham gia",
+        "participant": "người tham gia"
+      }
+    },
+    {
+      "meaning_vi": "Sự ứng dụng / áp dụng",
+      "nouns": {
+        "application": "việc áp dụng / ứng dụng",
+        "applicability": "khả năng áp dụng",
+        "applicant": "người nộp đơn"
+      }
+    },
+    {
+      "meaning_vi": "Sự phục hồi",
+      "nouns": {
+        "recovery": "sự phục hồi"
+      }
+    },
+    {
+      "meaning_vi": "Sự xấu hổ",
+      "nouns": {
+        "embarrassment": "sự xấu hổ / ngượng ngùng"
+      }
+    },
+    {
+      "meaning_vi": "Sự bền vững / duy trì",
+      "nouns": {
+        "sustainability": "khả năng duy trì bền vững"
+      }
+    },
+    {
+      "meaning_vi": "Sự đổi mới",
+      "nouns": {
+        "innovation": "sự đổi mới / sáng kiến",
+        "innovator": "người đổi mới / sáng tạo"
+      }
+    },
+    {
+      "meaning_vi": "Khả năng có thể xảy ra / tính khả dĩ",
+      "nouns": {
+        "possibility": "khả năng có thể xảy ra"
+      }
+    },
+    {
+      "meaning_vi": "Sự giảm bớt",
+      "nouns": {
+        "reduction": "sự giảm bớt"
+      }
+    },
+    {
+      "meaning_vi": "Sự khó khăn",
+      "nouns": {
+        "difficulty": "sự khó khăn"
+      }
+    },
+    {
+      "meaning_vi": "Sự bực bội",
+      "nouns": {
+        "frustration": "sự bực bội / nản lòng"
+      }
+    },
+    {
+      "meaning_vi": "Sự mở rộng",
+      "nouns": {
+        "expansion": "sự mở rộng"
+      }
+    },
+    {
+      "meaning_vi": "Sự đa dạng / đa dạng hóa",
+      "nouns": {
+        "diversity": "sự đa dạng",
+        "diversification": "việc đa dạng hóa"
+      }
+    },
+    {
+      "meaning_vi": "Tầm quan trọng",
+      "nouns": {
+        "importance": "tầm quan trọng"
+      }
+    },
+    {
+      "meaning_vi": "Sự quan tâm / hứng thú",
+      "nouns": {
+        "interest": "sự quan tâm / hứng thú"
+      }
+    },
+    {
+      "meaning_vi": "Sự chứng minh",
+      "nouns": {
+        "proof": "bằng chứng"
+      }
+    },
+    {
+      "meaning_vi": "Sự chuẩn bị",
+      "nouns": {
+        "preparation": "sự chuẩn bị",
+        "preparedness": "trạng thái sẵn sàng"
+      }
+    },
+    {
+      "meaning_vi": "Sự hài lòng",
+      "nouns": {
+        "satisfaction": "sự hài lòng"
+      }
+    },
+    {
+      "meaning_vi": "Sự giáo dục",
+      "nouns": {
+        "education": "sự giáo dục",
+        "educator": "nhà giáo dục"
+      }
+    },
+    {
+      "meaning_vi": "Sự tiếp cận",
+      "nouns": {
+        "access": "quyền / cơ hội tiếp cận",
+        "accessibility": "mức độ dễ tiếp cận"
+      }
+    },
+    {
+      "meaning_vi": "Sự phân tích",
+      "nouns": {
+        "analysis": "sự phân tích",
+        "analyst": "chuyên viên phân tích"
+      }
+    },
+    {
+      "meaning_vi": "Sự so sánh",
+      "nouns": {
+        "comparison": "sự so sánh",
+        "comparability": "khả năng so sánh với nhau"
+      }
+    },
+    {
+      "meaning_vi": "Sự quyết định / dứt khoát",
+      "nouns": {
+        "decision": "quyết định",
+        "decisiveness": "tính quyết đoán"
+      }
+    },
+    {
+      "meaning_vi": "Sự mô tả",
+      "nouns": {
+        "description": "sự mô tả"
+      }
+    },
+    {
+      "meaning_vi": "Sự linh hoạt",
+      "nouns": {
+        "flexibility": "sự linh hoạt"
+      }
+    },
+    {
+      "meaning_vi": "Sự hợp tác",
+      "nouns": {
+        "cooperation": "sự hợp tác",
+        "co-operation": "sự hợp tác"
+      }
+    },
+    {
+      "meaning_vi": "Sự cải cách",
+      "nouns": {
+        "reform": "sự cải cách",
+        "reformer": "người cải cách"
+      }
+    },
+    {
+      "meaning_vi": "Sự khuyến khích",
+      "nouns": {
+        "encouragement": "sự khuyến khích / động viên"
+      }
+    },
+    {
+      "meaning_vi": "Sự phổ biến",
+      "nouns": {
+        "popularity": "mức độ phổ biến / được yêu thích",
+        "popularisation": "việc phổ biến rộng rãi",
+        "popularization": "việc phổ biến rộng rãi"
+      }
+    },
+    {
+      "meaning_vi": "Sự sản xuất / tạo ra sản phẩm",
+      "nouns": {
+        "production": "quá trình sản xuất",
+        "product": "sản phẩm",
+        "producer": "nhà sản xuất",
+        "productivity": "năng suất"
+      }
+    },
+    {
+      "meaning_vi": "Sự công bằng",
+      "nouns": {
+        "fairness": "sự công bằng"
+      }
+    },
+    {
+      "meaning_vi": "Sự tiêu thụ",
+      "nouns": {
+        "consumption": "sự tiêu thụ",
+        "consumer": "người tiêu dùng"
+      }
+    },
+    {
+      "meaning_vi": "Sự phát triển",
+      "nouns": {
+        "development": "sự phát triển",
+        "developer": "người / đơn vị phát triển"
+      }
+    },
+    {
+      "meaning_vi": "Xác suất / khả năng có thể xảy ra",
+      "nouns": {
+        "probability": "xác suất / khả năng xảy ra"
+      }
+    },
+    {
+      "meaning_vi": "Sự thất vọng",
+      "nouns": {
+        "disappointment": "sự thất vọng"
+      }
+    },
+    {
+      "meaning_vi": "Sự cần thiết",
+      "nouns": {
+        "necessity": "sự cần thiết"
+      }
+    },
+    {
+      "meaning_vi": "Sự nghiên cứu",
+      "nouns": {
+        "research": "sự nghiên cứu",
+        "researcher": "nhà nghiên cứu"
+      }
+    },
+    {
+      "meaning_vi": "Sự đo lường",
+      "nouns": {
+        "measurement": "sự đo lường / số đo",
+        "measure": "biện pháp / thước đo"
+      }
+    },
+    {
+      "meaning_vi": "Sự sáng tạo / tạo ra",
+      "nouns": {
+        "creativity": "khả năng sáng tạo",
+        "creation": "sự tạo ra / tác phẩm được tạo ra",
+        "creator": "người sáng tạo / tạo ra",
+        "creativeness": "khả năng sáng tạo"
+      }
+    },
+    {
+      "meaning_vi": "Sự khả thi",
+      "nouns": {
+        "feasibility": "tính khả thi"
+      }
+    },
+    {
+      "meaning_vi": "Sự chắc chắn",
+      "nouns": {
+        "certainty": "sự chắc chắn"
+      }
+    },
+    {
+      "meaning_vi": "Sự bảo vệ",
+      "nouns": {
+        "protection": "sự bảo vệ",
+        "protector": "người / vật bảo vệ"
+      }
+    },
+    {
+      "meaning_vi": "Sự quan sát",
+      "nouns": {
+        "observation": "sự quan sát",
+        "observer": "người quan sát"
+      }
+    }
+  ]
+}

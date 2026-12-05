@@ -343,7 +343,7 @@ it("splits organization/organizer while retaining imported adjective/adverb inpu
     q = run.questions[0];
   expect(
     q.slots!.filter((s) => s.part === "noun").map((s) => s.meaning_vi),
-  ).toEqual(["cách tổ chức", "người tổ chức"]);
+  ).toEqual(["sự tổ chức", "người tổ chức"]);
   expect(q.slots!.find((s) => s.part === "adjective")).toMatchObject({
     id: "library-adjective",
     accepted: ["organized"],
